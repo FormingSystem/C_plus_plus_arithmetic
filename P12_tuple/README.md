@@ -165,6 +165,8 @@ auto [cost, u, v] = e.front();
 
 ## 相邻题型与其他接口
 
+- [C38 多路归并](../P03_queue/priority_queue/C38_多路归并/题目.md)　把数值、表号、表内下标放入三元组。堆顶给出最小值，另外两项告诉你接着从哪里取数。
+
 - [M12 分层最短路与半价券](../P03_queue/priority_queue/M12_分层最短路与半价券/题目.md)　堆里放费用、站点和用券状态。距离表也分两层。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
 - [A16 Dijkstra单源最短路](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
 
