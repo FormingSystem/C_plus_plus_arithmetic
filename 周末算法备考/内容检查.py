@@ -1,0 +1,177 @@
+"""核对随书题库与接口课。由自测.py 的 CHECK 和 ALL 模式调用。"""
+import re
+from collections import Counter
+from urllib.parse import unquote
+
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def require(ok, path, reason):
+    if not ok:
+        raise ValueError(f"{path}　{reason}")
+
+
+def check_links(root, pages):
+    count = 0
+    for path in pages:
+        body = re.sub(r"^```.*?^```[ \t]*$", "", read(path), flags=re.M | re.S)
+        body = re.sub(r"`[^`\n]*`", "", body)
+        for raw in re.findall(r"\]\(([^)\n]+)\)", body):
+            if raw.startswith(("http://", "https://", "#", "mailto:")):
+                continue
+            target = (path.parent / unquote(raw.split("#")[0])).resolve()
+            require(target.is_relative_to(root) and target.exists(), path, f"失效的本地链接 {raw}")
+            count += 1
+    return count
+
+
+def check_entries(page, body, key, directory, *, with_source=True):
+    """题号、题解、C++ 各有唯一目标。互换链接也必须失败。"""
+    expected = {key: "题目.md", "题解": "题解.md"}
+    if with_source:
+        expected["C++"] = key + ".cpp"
+    entries = []
+    for label, path in re.findall(r"\[([^\[\]\n]+)\]\(([^)\n]+)\)", body):
+        if label.startswith(key + " "):
+            label = key
+        if label in expected or path.endswith(("/题目.md", "/题解.md", ".cpp")):
+            entries.append((label, (page.parent / unquote(path)).resolve()))
+    required = [(label, directory / name) for label, name in expected.items()]
+    require(Counter(entries) == Counter(required), page, f"{key} 的链接文字与文件错配")
+
+
+def check_return_links(item, other, source):
+    text = read(item)
+    require(text.startswith("# " + source.stem + " "), item, "标题题号不一致")
+    labels = {
+        "题解.md": r"查看题解",
+        "题目.md": r"题面|返回题目",
+        source.name: r"完整 C\+\+17 程序|参考程序",
+        "../README.md": r"[^\[\]\n]*(?:接口与题型|用法与题型|接口课)",
+    }
+    for dest in (other.name, source.name, "../README.md"):
+        pattern = rf"\[(?:{labels[dest]})\]\({re.escape(dest)}\)"
+        require(re.search(pattern, text), item, f"缺少到 {dest} 的对应链接")
+    return text
+
+
+def check_calls(key, row, card, source, indices, level):
+    """归纳表、例题、题库和源码应展示同一组表达式。"""
+    parts = re.split(r"(?<!\\)\|", row)
+    require(len(parts) == 6, key, "归纳表应有四列，单元格内部的竖线要转义")
+    expression = re.search(r"`([^`]+)`", parts[3])
+    require(expression, key, "缺少核心调用")
+    calls = expression[1].replace(r"\|", "|")
+    # 适用于书中普通 C++ 表达式。忽略注释与空白，保留标识符边界。
+    def tokens(text):
+        return " " + " ".join(re.findall(r"\w+|::|->|\+\+|--|[<>!=+\-*/|&]=|<<|>>|\S", text)) + " "
+
+    code = tokens(re.sub(r"//[^\n]*|/\*.*?\*/", " ", read(source), flags=re.S))
+    for call in calls.split("、"):
+        require(call.strip() and tokens(call) in code, key, f"源码中未找到归纳表所列的 {call}")
+    require(f"**调用**　`{calls}`" in card, key, "卡片与归纳表的调用不一致")
+    for index, entries in indices.items():
+        if key in entries:
+            line = entries[key]
+            require(line.startswith("| " + level + " · ") and line.endswith(f"`{expression[1]}` |"),
+                    index, f"{key} 的难度或关键调用与归纳表不一致")
+
+
+def check_material(root, bank, read_examples):
+    """返回每个接口的独立示例，供自测脚本使用相同的编译器、超时和输出限制。"""
+    book = root / "周末算法备考"
+    catalogue = book / "题库.md"
+    classics = book / "04_经典/README.md"
+    guide = book / "01_标准库/README.md"
+    page_sets = [root / "README.md", *book.rglob("*.md")]
+    lessons = {}
+    paths = {}
+    for unit in root.glob("P[0-9][0-9]_*"):
+        if not unit.is_dir():
+            continue
+        for page in unit.rglob("*.md"):
+            page_sets.append(page)
+            if page.name == "README.md" and "## 接口起步" in read(page):
+                lessons[page.parent] = read(page)
+        for folder in unit.rglob("*_*"):
+            if not folder.is_dir() or not re.match(r"^[ACM]\d+_", folder.name):
+                continue
+            key = folder.name.partition("_")[0]
+            require(key not in paths, folder, f"{key} 题号重复")
+            paths[key] = folder
+
+    expected = {f"{c}{i:02d}" for c, last in (("C", 64), ("A", 36), ("M", 12))
+                for i in range(1, last + 1)}
+    for source, keys in (("题目目录", set(paths)), ("补测表", set(bank))):
+        require(keys == expected, source, f"题号与目录约定不符 {sorted(keys ^ expected)}")
+    require(len(lessons) == 23 and set(lessons) == {p.parent for p in paths.values()},
+            guide, "23 节接口课与题目归属不一致")
+    indices = {}
+    for index, keys in ((catalogue, expected), (classics, {k for k in expected if k[0] == "C"})):
+        content = read(index)
+        rows = [line for line in content.splitlines() if line.startswith("|") and "/题目.md)" in line]
+        require(len(rows) == len(keys), index, "题库行数与已收录题数不一致")
+        indices[index] = {}
+        for key in sorted(keys):
+            hits = [line for line in rows if f"[{key} " in line]
+            require(len(hits) == 1, index, f"{key} 入口缺漏或重复")
+            check_entries(index, hits[0], key, paths[key])
+            indices[index][key] = hits[0]
+
+    examples = []
+    for folder, doc in sorted(lessons.items()):
+        page = folder / "README.md"
+        for index in (guide, root / "README.md"):
+            require(page.relative_to(root).as_posix() in read(index), index, f"未关联 {folder.name}")
+        heads = re.findall(r"^## (接口起步|题型归纳|基础例题|进阶例题|综合例题)\b", doc, re.M)
+        require(heads == ["接口起步", "题型归纳", "基础例题", "进阶例题", "综合例题"],
+                page, "缺少起步、归纳、基础、进阶或综合例题，或顺序错误")
+        sample = re.search(r"## 接口起步\n(.*?)```cpp\n(.*?)\n```\s+\*\*程序输出\*\*　`([^`]+)`",
+                           doc, re.S)
+        require(sample, page, "起步程序缺少完整代码或预期输出")
+        data = re.search(r"输入 `([^`]+)`", sample[1])
+        examples.append((page, sample[2] + "\n", data[1] if data else "", sample[3]))
+        summary = doc.split("## 题型归纳", 1)[1].split("## 基础例题", 1)[0]
+        rows = [line for line in summary.splitlines() if re.match(r"^\| (基础|进阶|综合) \|", line)]
+        by_id = {k: p for k, p in paths.items() if p.parent == folder}
+        require(len(rows) == len(by_id), page, "归纳表必须逐题覆盖本节例题")
+        listed = re.findall(r"^### ([ACM]\d+)　", doc, re.M)
+        require(Counter(listed) == Counter(by_id.keys()), page, "例题与本目录题号不一致")
+        checked = set()
+        for level in ("基础", "进阶", "综合"):
+            block = doc.split(f"## {level}例题", 1)[1].split("\n## ", 1)[0]
+            cards = re.findall(r"^### ([ACM]\d+)　", block, re.M)
+            require(cards, page, f"{level}缺少例题")
+            for key in cards:
+                directory = by_id[key]
+                question, solution = directory / "题目.md", directory / "题解.md"
+                source = directory / (key + ".cpp")
+                for item in (question, solution, source):
+                    require(item.is_file(), item, "所需文件不存在")
+                prompt = check_return_links(question, solution, source).split("### 输入 1", 1)[0]
+                require("## 输入" in prompt and "输出" in prompt, question, "缺少输入输出说明")
+                answer = check_return_links(solution, question, source)
+                require("O(" in answer, solution, "请说明复杂度")
+                require(re.search(r"反例|复验|变式|自测|易错|如果|换成|条件|错误|若", answer),
+                        solution, "请补充边界、反例或变式")
+                require(re.search(r"样例|手推|过程|示例|例如|[0-9] .* [0-9]", answer),
+                        solution, "请给出具体的推演")
+                require(len(bank[key]) >= 1, key, "缺少补测")
+                prefix = directory.name + "/"
+                row = [line for line in rows
+                       if line.startswith("| " + level + " |") and f"]({prefix}题目.md)" in line]
+                require(len(row) == 1 and f"]({prefix}题解.md)" in row[0] and "`" in row[0],
+                        page, f"{key} 的难度、关键调用或答案入口不一致")
+                check_entries(page, row[0], key, directory, with_source=False)
+                card = block.split("### " + key + "　", 1)[1].split("\n### ", 1)[0]
+                check_entries(page, card, key, directory)
+                check_calls(key, row[0], card, source, indices, level)
+                samples = re.findall(r"```text\n(.*?)\n```", card, re.S)
+                require(samples == list(read_examples(question)[0]), page, f"{key} 首组样例与题面不符")
+                checked.add(key)
+        require(checked == set(by_id), page, f"例题未在所属难度下检查 {sorted(set(by_id) - checked)}")
+    links = check_links(root, page_sets)
+    print(f"教材检查通过　{len(lessons)} 节接口课，{len(paths)} 道题，{links} 处本地链接")
+    return examples

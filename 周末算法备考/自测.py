@@ -110,6 +110,7 @@ EXTRA = {
         ("aba\na", "0 2"),
     ],
     "C23": [
+        ("4 2\n1 -1 1 2", "3"),
         ("3 0\n0 0 0", "3"),
         ("3 3000000000\n1000000000 1000000000 1000000000", "3"),
         ("4 -2\n1 -1 -2 4", "3"),
@@ -554,6 +555,10 @@ def check(key, folder, source, compiler, cache):
     cases = read_examples(folder / "题目.md")
     samples = len(cases)
     cases += EXTRA[key]
+    return run_cases(key, source.read_bytes(), cases, samples, compiler, cache)
+
+
+def run_cases(key, code, cases, samples, compiler, cache):
     with tempfile.TemporaryDirectory(prefix="cpp17-" + key + "-", dir=cache) as dest:
         env = dict(os.environ, TEMP=dest, TMP=dest, TMPDIR=dest)
         exe = Path(dest) / ("answer.exe" if os.name == "nt" else "answer")
@@ -562,7 +567,7 @@ def check(key, folder, source, compiler, cache):
         try:
             # Windows 上 MinGW 从重定向的文件读取 CRLF 时可能误报源文件变短。
             # 只统一送给编译器的换行，保留原文件和真实编译警告。
-            code = source.read_bytes().replace(b"\r\n", b"\n")
+            code = code.replace(b"\r\n", b"\n")
             status, _, warnings = run_limited(cmd, code, dest, env, 60)
         except subprocess.TimeoutExpired:
             return False, f"{key} 编译超时"
@@ -595,14 +600,14 @@ def main():
         if not stream.isatty():
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description="编译并自测单个 C++17 源文件，需 Python 3.9+ 和 g++")
-    parser.add_argument("id", type=str.upper, help="题号，如 C01、A07、M01，或 C、A、M、ALL 批量验证参考程序")
+    parser.add_argument("id", type=str.upper, help="单题如 C01、A07、M01，C、A、M 批量验证，CHECK 检查教材和起步程序，ALL 运行全部")
     parser.add_argument("file", nargs="?", type=Path, help="自己的 .cpp 路径，省略则测试参考程序")
     args = parser.parse_args()
     compiler = shutil.which("g++")
     if not compiler:
         parser.error("未找到 g++，请确认它在 PATH 中")
     compiler = os.path.abspath(compiler)  # 编译时会切换到独立目录
-    batch = args.id in ("C", "A", "M", "ALL")
+    batch = args.id in ("C", "A", "M", "ALL", "CHECK")
     if batch and args.file:
         parser.error("批量模式只用于参考程序。测试自己的文件时请指定题号")
     if not batch and args.id not in EXTRA:
@@ -622,6 +627,28 @@ def main():
         parser.error("请保留仓库根目录下的接口目录。缺少题目 " + "、".join(missing))
     cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
+
+    if args.id in ("CHECK", "ALL"):
+        sys.dont_write_bytecode = True
+        from 内容检查 import check_material
+        try:
+            examples = check_material(ROOT, EXTRA, read_examples)
+        except (OSError, ValueError) as err:
+            parser.error(str(err))
+
+        def test_intro(example):
+            page, code, data, output = example
+            ok, detail = run_cases("intro", code.encode(), [(data, output)], 1, compiler, cache)
+            return None if ok else f"{page.relative_to(ROOT)}\n{detail}"
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            errors = [e for e in pool.map(test_intro, examples) if e]
+        print(f"起步程序通过 {len(examples) - len(errors)}/{len(examples)}")
+        if errors:
+            print("\n".join(errors))
+            return 1
+        if args.id == "CHECK":
+            return 0
 
     def test(key):
         folder = exercises[key]
