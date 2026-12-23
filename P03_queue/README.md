@@ -2,11 +2,11 @@
 
 [首页](../README.md)　·　[按接口学](../周末算法备考/01_标准库/README.md)　·　[按题名找](../周末算法备考/题库.md)　·　[图论与树](../周末算法备考/图论.md)　·　[模拟卷](../周末算法备考/03_模拟/README.md)
 
-| 打开接口课 | 先问自己 | 直接读题 |
-|---|---|---|
-| [queue](queue/README.md) | 同一步到达的格子，怎样排在下一层前面？ | [迷宫最短路](queue/A14_迷宫最短路/题目.md) |
-| [deque](deque/README.md) | 队头和队尾分别应该淘汰谁？ | [滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md) |
-| [priority_queue](priority_queue/README.md) | 先处理编号小的站，还是费用低的站？ | [Dijkstra单源最短路](priority_queue/A16_Dijkstra单源最短路/题目.md) |
+| 接口与数据结构 | 先判断什么 | 基础 | 进阶 | 综合 |
+|---|---|---|---|---|
+| [queue](queue/README.md) | 先发现就能确定最少步数吗？同一位置还需分状态吗？ | [C31 约瑟夫环报数出列](queue/C31_约瑟夫环报数出列/题目.md) | [A14 迷宫最短路](queue/A14_迷宫最短路/题目.md) | [C12 树的直径](queue/C12_树的直径/题目.md) |
+| [deque](deque/README.md) | 哪一端表示过期，哪一端表示不可能再赢？ | [C34 双端排队模拟](deque/C34_双端排队模拟/题目.md) | [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md) | [M11 和至少为K的最短子数组](deque/M11_和至少为K的最短子数组/题目.md) |
+| [priority_queue](priority_queue/README.md) | 每次拿走的是全局最小值，还是前 k 大里的最小值？ | [C36 合并果子](priority_queue/C36_合并果子/题目.md) | [C38 多路归并](priority_queue/C38_多路归并/题目.md) | [A16 Dijkstra单源最短路](priority_queue/A16_Dijkstra单源最短路/题目.md) |
 
 
 ## queue

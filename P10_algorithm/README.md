@@ -2,12 +2,12 @@
 
 [首页](../README.md)　·　[按接口学](../周末算法备考/01_标准库/README.md)　·　[按题名找](../周末算法备考/题库.md)　·　[图论与树](../周末算法备考/图论.md)　·　[模拟卷](../周末算法备考/03_模拟/README.md)
 
-| 打开接口课 | 先问自己 | 直接读题 |
-|---|---|---|
-| [sort 与 copy](sort/README.md) | 排序能保留相同元素原来的次序吗？ | [多关键字排名](sort/A02_多关键字排名/题目.md) |
-| [lower_bound 与 upper_bound](lower_upper_bound/README.md) | 分数恰好等于上限时，最后一个也算吗？ | [有序区间计数](lower_upper_bound/A09_有序区间计数/题目.md) |
-| [min 与 max](min_max/README.md) | 只想要最大值，为什么要保存两个量？ | [最大子数组和](min_max/C02_最大子数组和/题目.md) |
-| [next_permutation](next_permutation/README.md) | 输入已经是最大排列，还能列全吗？ | [含重复字符的全排列](next_permutation/C16_含重复字符的全排列/题目.md) |
+| 接口与数据结构 | 先判断什么 | 基础 | 进阶 | 综合 |
+|---|---|---|---|---|
+| [sort 与 copy](sort/README.md) | 排序后还能恢复题目要求的信息吗？ | [C52 排序去重](sort/C52_排序去重/题目.md) | [C64 救生艇最少数量](sort/C64_救生艇最少数量/题目.md) | [A33 归并统计逆序对](sort/A33_归并统计逆序对/题目.md) |
+| [lower_bound 与 upper_bound](lower_upper_bound/README.md) | 在有序表里，等于目标的元素应算在哪一边？ | [C53 有序数组的首末位置](lower_upper_bound/C53_有序数组的首末位置/题目.md) | [C63 最近的有序数](lower_upper_bound/C63_最近的有序数/题目.md) | [A19 最长递增子序列](lower_upper_bound/A19_最长递增子序列/题目.md) |
+| [min 与 max](min_max/README.md) | 最优值取决于过去最低点、上一步，还是左右两边？ | [C54 一次买卖的最大利润](min_max/C54_一次买卖的最大利润/题目.md) | [C02 最大子数组和](min_max/C02_最大子数组和/题目.md) | [C04 接雨水](min_max/C04_接雨水/题目.md) |
+| [next_permutation](next_permutation/README.md) | 从原顺序接着走，还是从字典序最小的顺序出发？ | [C55 下一个更大的数](next_permutation/C55_下一个更大的数/题目.md) | [C16 含重复字符的全排列](next_permutation/C16_含重复字符的全排列/题目.md) | [C56 最短巡回路线](next_permutation/C56_最短巡回路线/题目.md) |
 
 
 ## sort 与 copy
