@@ -1,3 +1,5 @@
+# `std::multiset` 重复元素与有序查询
+
 > **[multiset · 接口用法与配套题](multiset/README.md)**　窗口滑出一个 5，另一个 5 还能保留吗？
 >
 > 每次输出窗口中位数，偶数项取较小的中间项。用两个可重复集合维护较小一半和较大一半。传入迭代器，只删一个副本。
@@ -10,11 +12,11 @@
 
 ---
 
-# 第一章：`std::multiset` 底层逻辑与内存模型
+## 第一章：`std::multiset` 底层逻辑与内存模型
 
 `std::multiset` 定义在 `<set>` 头文件中。
 
-## 1.1 红黑树与等值节点
+### 1.1 红黑树与等值节点
 
 与 `std::set` 一样，`std::multiset` 的底层通常是**红黑树（Red-Black Tree）**。
 
@@ -22,18 +24,18 @@
 * **等价键顺序**　若比较器双向比较都为假，两个键等价。逐条无提示调用 `insert(value)` 或 `emplace(...)` 时，新元素排在已有等价元素之后。带位置提示的插入可能改变新元素的落点。
 * **复杂度**　无提示单项插入和 `find` 均为 $O(\log N)$。已有有效迭代器时，`erase(it)` 摊还 $O(1)$。若有 $K$ 个匹配项，`erase(key)` 的成本为 $O(\log N + K)$。
 
-## 1.2 迭代器行为
+### 1.2 迭代器行为
 
 * **双向迭代器：** 支持 `++it` 和 `--it`，但不支持 `it + n`（非随机访问）。
 * **有序性**　默认按非降序遍历，允许相邻元素相等。
 
 ---
 
-# 第二章：核心接口的“差异化”行为
+## 第二章：核心接口的“差异化”行为
 
 这是考试中最容易失分的地方，因为 `multiset` 的某些接口行为与 `set` 有显著区别。
 
-## 2.1 插入接口 (Insert)
+### 2.1 插入接口 (Insert)
 
 即使键已存在，单条 `ms.insert(value)` 仍会插入一份。正常返回时得到指向新元素的迭代器。
 
@@ -54,7 +56,7 @@ void insert_demo() {
 
 ```
 
-## 2.2 删除接口的坑 (Erase)
+### 2.2 删除接口的坑 (Erase)
 
 > **动手试试**　首窗有两个 5，怎样只移除离开的那一个？
 >
@@ -83,11 +85,11 @@ void erase_trap() {
 
 ---
 
-# 第三章：区间查询接口 (Range Operations)
+## 第三章：区间查询接口 (Range Operations)
 
 由于存在重复元素，查询单个值往往演变为查询一个**区间**。
 
-## 3.1 `equal_range` 接口
+### 3.1 `equal_range` 接口
 
 这是 `multiset` 的精华接口，它一次性返回 `lower_bound` 和 `upper_bound`。
 
@@ -110,7 +112,7 @@ void range_demo() {
 }
 ```
 
-## 3.2 计数接口 (Count)
+### 3.2 计数接口 (Count)
 
 在 `std::set` 中 `count` 只有 `0` 或 `1`。在 `multiset` 中，`count(key)` 返回按比较器判断与该键等价的元素总数。
 
@@ -118,9 +120,9 @@ void range_demo() {
 
 ---
 
-# 第四章：算法实战场景
+## 第四章：算法实战场景
 
-## 4.1 动态维护中位数 (Sliding Window Median)
+### 4.1 动态维护中位数 (Sliding Window Median)
 
 > **动手试试**　窗口长度为偶数时，返回较小中位数需要怎样分配两边的数量？
 >
@@ -146,7 +148,7 @@ void sliding_window_maintenance(std::multiset<int>& ms, int outdated_val) {
 
 ---
 
-# 第五章：`std::set` vs `std::multiset` 对照表
+## 第五章：`std::set` vs `std::multiset` 对照表
 
 | 特性                | `std::set`             | `std::multiset`      |
 | ------------------- | ---------------------- | -------------------- |
@@ -158,7 +160,7 @@ void sliding_window_maintenance(std::multiset<int>& ms, int outdated_val) {
 
 ---
 
-# 考前 Checklist：`std::multiset` 避坑指南
+## 考前 Checklist：`std::multiset` 避坑指南
 
 1. **[ ] 误删风险**　`ms.erase(val)` 删除全部匹配项。只删一份时写 `if (auto it = ms.find(val); it != ms.end()) ms.erase(it);`。
 2. **[ ] 查找性能**　`ms.find(val)` 按比较器判等价，用时 $O(\log N)$。`std::find` 逐项用 `==` 比较，最坏需 $O(N)$，自定义比较器下两者的匹配条件也可能不同。

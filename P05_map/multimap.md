@@ -1,3 +1,5 @@
+# `std::multimap` 同键记录与区间查询
+
 > **[multimap · 接口用法与配套题](multimap/README.md)**　课程号相同，怎样逐条读回报名记录？
 >
 > 按课程号找出所有报名记录，保留同键输入顺序和重复项。按单条无提示插入。同键范围是半开区间，找不到时两端相等。
@@ -10,11 +12,11 @@
 
 ------
 
-# 第一章：`std::multimap` 的底层逻辑与设计哲学
+## 第一章：`std::multimap` 的底层逻辑与设计哲学
 
 `std::multimap` 定义在 `<map>` 头文件中，它是一个允许**重复键**的关联容器。
 
-## 1.1 红黑树的“多值”演进
+### 1.1 红黑树的“多值”演进
 
 与 `std::map` 一样，`std::multimap` 常用红黑树实现，具体数据结构由实现选择。
 
@@ -23,7 +25,7 @@
 - **时间复杂度**　无提示单项插入、`find` 和 `equal_range` 定位均为 $O(\log N)$。已知位置时，`erase(it)` 摊还 $O(1)$。若有 $K$ 条匹配，`erase(key)` 需要 $O(\log N + K)$。
 - **存储单元：** 每个节点存储一个 `std::pair<const Key, Value>`。
 
-## 1.2 按键访问同一组记录
+### 1.2 按键访问同一组记录
 
 由于一个键可能对应多个值，`std::multimap` **没有**提供 `operator[]` 或 `at()` 接口。
 
@@ -32,9 +34,9 @@
 
 ------
 
-# 第二章：核心修改器接口
+## 第二章：核心修改器接口
 
-## 2.1 插入操作 (Insertion)
+### 2.1 插入操作 (Insertion)
 
 `std::multimap` 允许重复键。单条 `insert(value)` 正常返回时，容器大小增加 1，返回值指向新增记录。
 
@@ -57,7 +59,7 @@ void multimap_insert_demo()
 }
 ```
 
-## 2.2 精确删除与全量删除 (Deletion Trap)
+### 2.2 精确删除与全量删除 (Deletion Trap)
 
 下面两种删除各从相同数据开始。在同一份数据上先执行 `erase(1)`，之后就找不到键 1 了。
 
@@ -89,13 +91,13 @@ void erase_strategy_demo()
 
 ------
 
-# 第三章：区间查询矩阵 (Query Matrix)
+## 第三章：区间查询矩阵 (Query Matrix)
 
 由于存在重复键，查询的核心在于获取该键对应的**迭代器区间**。
 
 `multimap` 也有 `lower_bound()` 成员 和 `upper_bound()` 成员。
 
-## 3.1 `equal_range`：获取值序列
+### 3.1 `equal_range`：获取值序列
 
 > **动手试试**　同一门课收到三条记录，如何保留输入顺序和重复报名？
 >
@@ -127,16 +129,16 @@ void find_all_values() {
 }
 ```
 
-## 3.2 计数与边界检测
+### 3.2 计数与边界检测
 
 - **`count(key)`：** 返回该键出现的总频数。复杂度为 $O(\log N + K)$，其中 $K$ 是重复个数。
 - **`lower_bound` / `upper_bound`：** 同样适用于获取区间，但 `equal_range` 更为简便。
 
 ------
 
-# 第四章：算法实战场景
+## 第四章：算法实战场景
 
-## 4.1 任务调度与优先级 (Grouping)
+### 4.1 任务调度与优先级 (Grouping)
 
 当多个任务具有相同的优先级时，`multimap` 可以作为优先级队列的替代品，且支持遍历。
 
@@ -168,7 +170,7 @@ void schedule_tasks(const std::vector<kernel_task>& tasks)
 
 ------
 
-# 第五章：`std::map` vs `std::multimap` 对照
+## 第五章：`std::map` vs `std::multimap` 对照
 
 | **特性**            | **std::map**           | **std::multimap**        |
 | ------------------- | ---------------------- | ------------------------ |
@@ -180,7 +182,7 @@ void schedule_tasks(const std::vector<kernel_task>& tasks)
 
 ------
 
-# 考前 Checklist：`std::multimap` 避坑指南
+## 考前 Checklist：`std::multimap` 避坑指南
 
 1. **[ ] 单删与整删**　`m.erase(key)` 删除全部等价键。只删一条时，把指向该记录的有效迭代器传给 `erase`，不能传 `end()`。
 2. **[ ] 循环删除**　`erase` 只使指向被删记录的普通迭代器和引用失效。循环中可写 `it = m.erase(it)`，删除分支不要再执行 `++it`。反向迭代器要看 `base()` 是否仍有效、是否仍有前驱。删掉一组同键记录后，重新获取所需的反向迭代器再读。

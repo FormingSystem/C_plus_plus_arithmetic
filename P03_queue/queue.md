@@ -1,3 +1,5 @@
+# `std::queue` 队列与广度优先搜索
+
 > **[queue · 接口用法与配套题](queue/README.md)**　同一步到达的格子，怎样排在下一层前面？
 >
 > 每步代价相同，四向走到出口最少要几步。坐标入队时写距离。先把队首坐标拷贝出来，再弹出。
@@ -10,18 +12,18 @@
 
 ------
 
-# 第一章：`std::queue` 的设计哲学与适配器模式
+## 第一章：`std::queue` 的设计哲学与适配器模式
 
 `std::queue` 定义在 `<queue>` 头文件中。与 `vector` 不同，它不直接管理物理内存，而是一个**容器适配器 (Container Adapter)**。
 
-## 1.1 适配器逻辑 (The Wrapper Pattern)
+### 1.1 适配器逻辑 (The Wrapper Pattern)
 
 `std::queue` 封装现有容器，默认使用 `std::deque`。通过限制底层容器的接口，它按**先进先出 (FIFO, First-In-First-Out)** 的顺序处理元素。
 
 - **逻辑规则：** 第一个进入队列的元素必须是第一个被处理并移出的。
 - **接口限制：** 为了保证 FIFO 的严谨性，`std::queue` **不支持迭代器**，也不支持随机访问。这意味着你不能使用 `begin()`、`end()` 或 `operator[]`。
 
-## 1.2 时间复杂度
+### 1.2 时间复杂度
 
 默认底层是 `std::deque`。表中只计容器操作，元素的构造和复制另算。比如把长 L 的字符串左值 `s` 用 `q.push(s)` 入队，需要 O(L) 复制。读取 `q.front()` 的引用只需 O(1)，写成 `auto word = q.front();` 则又复制了一份。
 
@@ -31,9 +33,9 @@
 
 ------
 
-# 第二章：核心接口与 Kernel 风格示例
+## 第二章：核心接口与 Kernel 风格示例
 
-## 2.1 基础生命周期与操作
+### 2.1 基础生命周期与操作
 
 > **动手试试**　为什么开始一轮时要把队列长度记下来？
 >
@@ -70,7 +72,7 @@ void queue_lifecycle_demo() {
 }
 ```
 
-## 2.2 队尾访问 (Back)
+### 2.2 队尾访问 (Back)
 
 虽然不常用，但 `queue` 允许查看最新进入的元素。
 
@@ -91,7 +93,7 @@ void queue_back_access() {
 
 ------
 
-# 第三章：算法实战：广度优先搜索 (BFS) 模板
+## 第三章：算法实战：广度优先搜索 (BFS) 模板
 
 > **动手试试**　从哪个时刻开始，邻居就不应该再次入队？
 >
@@ -129,16 +131,16 @@ void bfs_kernel_search(int start_node, const std::vector<std::vector<int>>& adj)
 
 ------
 
-# 第四章：工程细节与性能考量
+## 第四章：工程细节与性能考量
 
-## 4.1 为什么默认底层是 `std::deque`？
+### 4.1 为什么默认底层是 `std::deque`？
 
 在定义 `std::queue<T>` 时，其完整声明是 `std::queue<T, std::deque<T>>`。
 
 - 默认的 `deque` 能在两端提供常数时间增删。它支持随机访问，`queue` 只公开队首、队尾等排队所需的操作。
 - 底层容器须支持 `front()`、`back()`、`push_back()` 和 `pop_front()`。`std::list` 满足这些要求，但链表节点不保证连续。`std::vector` 缺少 `pop_front()`，用它作底层容器时无法正常调用 `queue::pop()`。
 
-## 4.2 空间清理
+### 4.2 空间清理
 
 `std::queue` 没有 `clear()`。若要丢弃所有待处理项，可赋值一个新的空队列。旧元素仍需销毁，不能假设清空操作为常数时间。
 
@@ -153,7 +155,7 @@ void clear_queue(std::queue<int>& q) {
 
 ------
 
-# 考前 Checklist：`std::queue` 避坑指南
+## 考前 Checklist：`std::queue` 避坑指南
 
 1. **[ ] `pop()` 不返回值：** 永远记住 `val = q.pop()` 是语法错误。必须先 `val = q.front()` 再 `q.pop()`。
 2. **[ ] 空队列访问**　调用 `front()`、`back()` 或 `pop()` 的前提是队列非空。若前面的逻辑未保证这一点，先用 `empty()` 检查。
