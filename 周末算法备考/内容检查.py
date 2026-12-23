@@ -79,13 +79,19 @@ def check_calls(key, row, card, source, indices, level):
                     index, f"{key} 的难度或关键调用与归纳表不一致")
 
 
+def book_pages(book):
+    # 在原目录按教程生成工程后，build/_deps 内会出现 GoogleTest 自带的文档。
+    build = book / "00_环境" / "algo-lab" / "build"
+    return (p for p in book.rglob("*.md") if build not in p.parents)
+
+
 def check_material(root, bank, read_examples):
     """返回每个接口的独立示例，供自测脚本使用相同的编译器、超时和输出限制。"""
     book = root / "周末算法备考"
     catalogue = book / "题库.md"
     classics = book / "04_经典/README.md"
     guide = book / "01_标准库/README.md"
-    page_sets = [root / "README.md", *book.rglob("*.md")]
+    page_sets = [root / "README.md", *book_pages(book)]
     lessons = {}
     paths = {}
     for unit in root.glob("P[0-9][0-9]_*"):

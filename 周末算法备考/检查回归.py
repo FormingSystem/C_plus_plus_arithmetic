@@ -59,6 +59,14 @@ class MaterialTests(unittest.TestCase):
                 return
         self.fail("C23 的补测未排除只看前缀的错解")
 
+    def test_ignore_generated_google_docs_only(self):
+        book = ROOT / "周末算法备考"
+        lab = book / "00_环境" / "algo-lab"
+        generated = lab / "build/gcc-debug/_deps/googletest-src/README.md"
+        authored = [lab.parent / "README.md", book / "build/README.md"]
+        with patch.object(type(book), "rglob", return_value=[generated, *authored]):
+            self.assertEqual(list(内容检查.book_pages(book)), authored)
+
 
 if __name__ == "__main__":
     unittest.main()

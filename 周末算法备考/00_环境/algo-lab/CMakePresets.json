@@ -1,0 +1,56 @@
+{
+    "version": 5,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "BUILD_TESTING": "ON",
+                "CMAKE_CXX_COMPILER": "g++"
+            }
+        },
+        {
+            "name": "gcc-sample",
+            "inherits": "base",
+            "displayName": "1 - C++17 (offline)",
+            "cacheVariables": { "ALGO_GTEST": "OFF" }
+        },
+        {
+            "name": "gcc-debug",
+            "inherits": "base",
+            "displayName": "2 - GoogleTest (C++17)",
+            "cacheVariables": { "ALGO_GTEST": "ON" }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "gcc-sample",
+            "displayName": "1 - C++17 (offline)",
+            "configurePreset": "gcc-sample"
+        },
+        {
+            "name": "gcc-debug",
+            "displayName": "2 - GoogleTest (C++17)",
+            "configurePreset": "gcc-debug"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "gcc-sample",
+            "displayName": "1 - C++17 (offline)",
+            "configurePreset": "gcc-sample",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "gcc-debug",
+            "displayName": "2 - GoogleTest (C++17)",
+            "configurePreset": "gcc-debug",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        }
+    ]
+}
