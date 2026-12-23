@@ -2,7 +2,9 @@
 
 [上一节，编译和样例](02_编译与样例.md)　·　[学习路线](README.md)　·　[回到 C23 题解](../../P05_map/map/C23_和为K的最长子数组/题解.md)
 
-先在 **文件 → 打开文件夹** 选第一节建立的 C23 练习副本 `algo-lab`。确认 `main.cpp` 有 `solve` 函数和 `first.emplace(sum, i);`，`sample.out` 是 `3`。若仍是 `practice-A04`，先切回 C23。打开 [tests.cpp](algo-lab/tests.cpp) 和 [main.cpp](algo-lab/main.cpp)，双击文件名可防止预览标签互相替换。右键第二个文件的标签，选 **向右拆分**，两边就能对照阅读。
+先看资源管理器顶部的文件夹名。若仍是 `practice-A04`，用 **文件 → 打开文件夹…** 切回第一章建立的 C23 练习副本 `algo-lab`。确认 `main.cpp` 有 `solve` 函数和 `first.emplace(sum, i);`，`sample.out` 是 `3`。
+
+在资源管理器双击 [main.cpp](algo-lab/main.cpp)，右键它的标签，选 **向右拆分**。如果已有两栏，先点左侧编辑组再打开 `main.cpp`，跳过拆分。单击右侧编辑组，再在资源管理器双击 [tests.cpp](algo-lab/tests.cpp)。对照下图，左边是待提交的程序，右边是测试它的代码。
 
 ## 1　从一条测试读起
 
@@ -32,13 +34,13 @@ TEST(LongestSum, StartsInMiddle) {
 
 1. 选 **查看 → 命令面板… → CMake: 选择配置预设**，点击 **2 - GoogleTest (C++17)**。如果未自动配置，再执行 **CMake: 配置**。在 **查看 → 输出** 的 CMake 通道中等到配置完成，确认生成目录以 `build/gcc-debug` 结尾。
 2. 首次配置会从 `codeload.github.com` 获取 GoogleTest 1.17.0，核对 [CMakeLists.txt](algo-lab/CMakeLists.txt) 固定的 SHA-256 后在本工程中使用。网络超时先检查访问条件，再运行配置。校验不一致时核对下载来源，保留校验。赶时间可先回到离线预设继续练题。
-3. 选 **CMake: 选择生成预设 → 2 - GoogleTest (C++17)**，再点 **CMake: 生成**。如果曾把生成目标固定为 `algo`，把它改回 `all`。生成结束后展开 `build → gcc-debug`，应同时看到 `algo.exe` 和 `algo_tests.exe`。
+3. 选 **CMake: 选择生成预设 → 2 - GoogleTest (C++17)**。如果曾把生成目标固定为 `algo`，先在命令面板选择 **CMake: 设置生成目标**（`CMake: Set Build Target`），选 **all**，这样测试程序也会参与生成。再点 **CMake: 生成**。结束后展开 `build → gcc-debug`，应同时看到 `algo.exe` 和 `algo_tests.exe`。
 4. 选 **CMake: 选择测试预设 → 2 - GoogleTest (C++17)**，再执行 **CMake: 刷新测试**。若同名预设已经被自动选中，核对名称即可。点左侧 **测试** 烧杯，展开 `LongestSum` 和 `Algo`。若名称平铺，按表中的完整名字查找。
 5. 先把鼠标移到 `StartsInMiddle` 行，点三角形，确认它单独通过。再点测试视图顶部的 **运行所有测试**，检查 5 个叶节点。单点 `LongestSum` 只覆盖 4 项，`Algo.Stdio` 要单独算上。
 
 **为什么配置完成后可能还没有四个用例？** [CMake 的 GoogleTest 模块](https://cmake.org/cmake/help/latest/module/GoogleTest.html)通过 `gtest_discover_tests(algo_tests)` 询问编译完成的程序有哪些测试，再注册给 CTest。CMake Tools 把 CTest 的列表送到 VS Code。未生成测试程序时可能看到占位项或旧结果。
 
-**用文件核对。** 在资源管理器点开 `build → gcc-debug`，同时确认 `algo.exe` 和 `algo_tests.exe` 存在。若要查看完整日志，先生成当前预设，再在 `algo-lab` 的集成终端运行 `ctest --preset gcc-debug`。点开该目录下的 `ctest.log`，从 `1/5` 读到 `5/5`。下面的报告有四条 `LongestSum` 和一条 `Algo.Stdio`。
+**用文件核对。** 若要查看完整日志，在 `algo-lab` 的集成终端运行 `ctest --preset gcc-debug`。单击右侧编辑组，在资源管理器展开 `build → gcc-debug`，双击 `ctest.log`。从 `1/5` 读到 `5/5`。下面的报告有四条 `LongestSum` 和一条 `Algo.Stdio`。
 
 ![生成两个可执行文件后，右侧日志显示五项测试均通过](assets/14-pass.jpg)
 
@@ -67,13 +69,15 @@ TEST(LongestSum, StartsInMiddle) {
 
 **复算。** 键 1 最早出现在前缀位置 1，后来又出现在位置 3。`emplace` 保留 1，最长长度为 `4 - 1 = 3`。下标赋值覆盖成 3，长度只剩 `4 - 3 = 1`。全零数组中，位置 0 同样会被覆盖。另两项的前缀严格递增，触发不了这个错误。
 
-**恢复。** 把该行恢复为 `first.emplace(sum, i);`，按 `Ctrl+S`，重新生成，再点运行所有测试。确认 **5/5** 后再继续。不要为了绿色结果修改正确的断言。
+**恢复。** 把该行恢复为 `first.emplace(sum, i);`，按 `Ctrl+S`，重新生成，再点 **运行所有测试**。在 **测试** 视图确认本次 **5/5** 通过。不要为了绿色结果修改正确的断言。
+
+**要对照下图时**，在 `algo-lab` 的集成终端重跑 `ctest --preset gcc-debug`。从测试视图运行用例时，旧日志可能仍显示 3 项失败。打开 `build/gcc-debug/ctest.log`，核对工程路径和文件修改时间，确认读到的是恢复后的报告。
 
 ![恢复第 21 行并重新生成后，新一轮五项全部通过](assets/17-repaired.jpg)
 
 ## 4　独立添加一条测试
 
-把数组改成 `2 -2 2 -2 2`，目标为 0。先写出最早前缀位置、最长段长度，再试着向 `tests.cpp` 末尾追加一个名字不同的 `TEST`，保存并生成。点刷新测试，检查新名称能否单独运行。
+新用例的数组为 `2 -2 2 -2 2`，目标为 0。先写出每个前缀和最早出现的位置和最长段长度。只在 `tests.cpp` 末尾追加一个名字不同的 `TEST`，保持 `sample.in` 和 `sample.out` 不变。
 
 <details>
 <summary>核对手算与代码</summary>
@@ -86,9 +90,10 @@ TEST(LongestSum, AlternatingValues) {
 }
 ```
 
-这次应有 5 项 GoogleTest 加 1 项标准输入输出检查，共 6 项。要恢复随书版本，只移除刚才追加的测试，保存、生成并刷新。
-
 </details>
+
+1. 保存 `tests.cpp`，执行 **CMake: 生成** 和 **CMake: 刷新测试**。在烧杯视图里先单独运行新用例，再点 **运行所有测试**。5 条 GoogleTest 加 1 项 `Algo.Stdio`，应为 **6/6**。
+2. **进入下一步前恢复到 5 项。** 只移除刚才追加的 `TEST`，再保存、生成、刷新，点 **运行所有测试**，确认回到 **5/5**。若仍有第六项，下一步的通过数会和表格对不上。
 
 ## 5　同一行输出，换个位置会怎样？
 
@@ -102,9 +107,11 @@ TEST(LongestSum, AlternatingValues) {
 | 只在 `main` | 全部失败，分别得到没有换行的 `3`、`2`、`3`、`0` | 通过，最终输出仍是 `3\n` | 1/5 |
 | `solve` 和 `main` 各一次 | 全部通过，内存流里只有一个换行 | 失败，多出一个空行 | 4/5 |
 
-判断的关键是 `run` 只执行 `solve`。进程测试会经过 `main`，看到的是整个程序写出的内容。实验后恢复到只有 `solve` 输出换行，保存、生成、重跑。
+判断的关键是 `run` 只执行 `solve`。进程测试会经过 `main`，看到的是整个程序写出的内容。
 
 </details>
+
+**实验后**，恢复到只有 `solve` 输出换行，保存、生成并重跑所有测试，确认 **5/5** 后再换题。
 
 ## 6　把这套测试搬到下一道题
 
