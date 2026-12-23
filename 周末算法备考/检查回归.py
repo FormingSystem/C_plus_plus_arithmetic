@@ -45,6 +45,30 @@ class MaterialTests(unittest.TestCase):
         self.reject(ROOT / "周末算法备考/题库.md", "first.emplace(sum, i)",
                     "first[sum] = i", "C23 的难度或关键调用")
 
+    def test_page_hierarchy(self):
+        for bad, reason in (("# 讲义\n# 第一章", "重复一级标题"),
+                            ("# 讲义\n### 小节", "标题跳级"),
+                            ("# 第 1 章\n## 1.5 修改\n### 1.5.9 swap\n### 1.5.9.1 示例",
+                             "1.5.9.1 应为 H4")):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                内容检查.check_outline(self.page, bad)
+
+    def test_ignore_example_headings(self):
+        内容检查.check_outline(self.page, "# 页面\n````md\n# 示例\n```\n#### 示例\n````\n"
+                              "~~~cpp\n# include <iostream>\n~~~\n## 正文")
+
+    def test_samples_in_own_section(self):
+        self.reject(self.folders["C23"] / "题目.md", "## 样例\n", "", "应归入二级标题“样例”")
+
+    def test_lesson_promoted_to_chapter(self):
+        for index in ("题库.md", "04_经典/README.md"):
+            with self.subTest(index=index):
+                self.reject(ROOT / "周末算法备考" / index, "### [map](", "## [map](", "目录层级不一致")
+
+    def test_chapter_name_mismatch(self):
+        self.reject(ROOT / "周末算法备考/01_标准库/04_映射与集合.md", "# 04 映射与集合",
+                    "# 03 映射与集合", "第 4 章的编号、章名或正文一级标题不一致")
+
     def test_non_prefix_answer(self):
         # 错解只考虑从首元素开始的区间。至少一组补测必须让它失败。
         for data, expected in EXTRA["C23"]:

@@ -13,6 +13,89 @@ def require(ok, path, reason):
         raise ValueError(f"{path}　{reason}")
 
 
+def prose_lines(text):
+    """保持原行号，跳过围栏里的标题示例和代码。"""
+    fence = None
+    for number, line in enumerate(text.splitlines(), 1):
+        if fence:
+            if fence.fullmatch(line):
+                fence = None
+            continue
+        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            marker = opening[1]
+            fence = re.compile(rf" {{0,3}}{marker[0]}{{{len(marker)},}}[ \t]*")
+            continue
+        yield number, line
+
+
+def check_outline(path, text):
+    """检查教材使用的井号标题及带点编号的深度。"""
+    previous = 0
+    section = None
+    offset = None
+    for number, line in prose_lines(text):
+        match = re.match(r"^ {0,3}(#{1,6})[ \t]+(.+)", line)
+        if not match:
+            continue
+        level, title = len(match[1]), match[2].strip()
+        require(level != 1 or not previous, path, f"第 {number} 行重复一级标题")
+        require(level <= previous + 1, path, f"第 {number} 行标题跳级 H{previous} → H{level}")
+        previous = level
+        if level == 2:
+            section = title
+        if path.name == "题目.md" and level == 3:
+            require(section == "样例", path, f"第 {number} 行的输入输出应归入二级标题“样例”")
+        # 单章正文的 1.1 通常为 H2，包含多章的大纲中可为 H3。
+        parts = re.match(r"^(\d+(?:\.\d+)+)\s", title)
+        if parts:
+            depth = parts[1].count(".")
+            if offset is None:
+                offset = level - depth
+            require(level == offset + depth, path,
+                    f"第 {number} 行编号 {parts[1]} 应为 H{offset + depth}")
+    require(previous, path, "缺少一级标题")
+
+
+def check_chapters(guide, indexes, lessons):
+    """用七章目录的章名和表格第一列，核对各章正文及两份题目索引。"""
+    def entries(page, table):
+        result = []
+        for _, line in prose_lines(read(page)):
+            match = re.match(r"^(##|###|\|) \[([^\]]+)\]\(([^)]+)\)", line)
+            if not match:
+                continue
+            marks, name, url = match.groups()
+            if marks == "|":
+                if not table or not url.endswith("/README.md"):
+                    continue
+                level = 3
+            else:
+                level = len(marks)
+            result.append((level, name, (page.parent / unquote(url)).resolve()))
+        return result
+
+    outline = entries(guide, table=True)
+    chapters = [e for e in outline if e[0] == 2]
+    require(len(chapters) == 7, guide, "七章目录应包含 7 个二级章标题")
+    expected = []
+    courses = []
+    for i, (_, name, page) in enumerate(chapters, 1):
+        require(page.parent == guide.parent and name.startswith(f"{i:02} ") and page.is_file()
+                and read(page).splitlines()[:1] == ["# " + name],
+                guide, f"第 {i} 章的编号、章名或正文一级标题不一致")
+        expected.append((2, name, page))
+        chapter_rows = [e for e in entries(page, table=True) if e[0] == 3]
+        require(chapter_rows, page, "缺少接口课")
+        courses.extend(p.parent for _, _, p in chapter_rows)
+        expected.extend(chapter_rows)
+    require(outline == expected and Counter(courses) == Counter(lessons.keys()),
+            guide, "章节表与接口课的顺序或归属不一致")
+    for index in indexes:
+        require(entries(index, table=False) == expected, index,
+                "目录层级不一致，应按二级章名、三级接口课排列")
+
+
 def check_links(root, pages):
     count = 0
     for path in pages:
@@ -91,7 +174,7 @@ def check_material(root, bank, read_examples):
     catalogue = book / "题库.md"
     classics = book / "04_经典/README.md"
     guide = book / "01_标准库/README.md"
-    page_sets = [root / "README.md", *book_pages(book)]
+    page_sets = [root / "README.md", *book_pages(book), *(root / "Dynamic_Programming").glob("*.md")]
     lessons = {}
     paths = {}
     for unit in root.glob("P[0-9][0-9]_*"):
@@ -114,6 +197,9 @@ def check_material(root, bank, read_examples):
         require(keys == expected, source, f"题号与目录约定不符 {sorted(keys ^ expected)}")
     require(len(lessons) == 23 and set(lessons) == {p.parent for p in paths.values()},
             guide, "23 节接口课与题目归属不一致")
+    for page in page_sets:
+        check_outline(page, read(page))
+    check_chapters(guide, (catalogue, classics), lessons)
     indices = {}
     for index, keys in ((catalogue, expected), (classics, {k for k in expected if k[0] == "C"})):
         content = read(index)
