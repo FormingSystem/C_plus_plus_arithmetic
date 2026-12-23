@@ -42,14 +42,20 @@
             "name": "gcc-sample",
             "displayName": "1 - C++17 (offline)",
             "configurePreset": "gcc-sample",
-            "output": { "outputOnFailure": true },
+            "output": {
+                "outputOnFailure": true,
+                "outputLogFile": "${sourceDir}/build/${presetName}/ctest.log"
+            },
             "execution": { "noTestsAction": "error" }
         },
         {
             "name": "gcc-debug",
             "displayName": "2 - GoogleTest (C++17)",
             "configurePreset": "gcc-debug",
-            "output": { "outputOnFailure": true },
+            "output": {
+                "outputOnFailure": true,
+                "outputLogFile": "${sourceDir}/build/${presetName}/ctest.log"
+            },
             "execution": { "noTestsAction": "error" }
         }
     ]
