@@ -75,7 +75,7 @@ void priority_queue_basic_demo()
 >
 > [A21 拓扑排序](priority_queue/A21_拓扑排序/题目.md)　[题解](priority_queue/A21_拓扑排序/题解.md) · [C++](priority_queue/A21_拓扑排序/A21.cpp)
 
-下面直接写出模板参数。比较器位于第三个位置，选 `std::greater<int>` 时需要同时写出第二个参数 `std::vector<int>`。若已有 `std::vector<int> v`，也可以用 C++17 的类模板实参推导写 `std::priority_queue pq(v.begin(), v.end(), std::greater<int>{});`。
+下面直接写出模板参数。比较器位于第三个位置，选 `std::greater<int>` 时需要同时写出第二个参数 `std::vector<int>`。若已有 `std::vector<int> v`，也可以用类模板实参推导写 `std::priority_queue pq(v.begin(), v.end(), std::greater<int>{});`。
 
 ```c++
 #include <functional>

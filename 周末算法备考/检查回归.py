@@ -33,8 +33,8 @@ class MaterialTests(unittest.TestCase):
                     f"[题解]({folder}/C23.cpp) · [C++]({folder}/题解.md)",
                     "C23 的链接文字与文件错配")
         self.reject(self.folders["C23"] / "题目.md",
-                    "[查看题解](题解.md) · [完整 C++17 程序](C23.cpp)",
-                    "[查看题解](C23.cpp) · [完整 C++17 程序](题解.md)",
+                    "[查看题解](题解.md) · [完整 C++20 程序](C23.cpp)",
+                    "[查看题解](C23.cpp) · [完整 C++20 程序](题解.md)",
                     "缺少到 题解.md 的对应链接")
 
     def test_code_mentioned_only_in_comment(self):

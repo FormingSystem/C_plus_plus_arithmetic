@@ -111,7 +111,7 @@ void compare_demo() {
 
 ## 第三章：现代 C++ 增强特性
 
-### 3.1 C++17 结构化绑定 (Structured Bindings)
+### 3.1 结构化绑定 (Structured Bindings)
 
 > **动手试试**　按结束时间排序后，如何取回开始时间判断冲突？
 >
@@ -168,7 +168,7 @@ void sort_points() {
 >
 > [A16 Dijkstra单源最短路](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](../P03_queue/priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](../P03_queue/priority_queue/assets/A16.svg)
 
-使用 `std::pair<int, int>` 存储 `(终点, 权值)`。顶点数量 n 在运行时才确定时，标准 C++17 可以用外层 `vector` 创建 n 份邻接表，顶点编号为 0 到 n−1。局部数组 `adj[n]` 要求 n 是常量表达式，不能照搬运行时读入的长度。
+使用 `std::pair<int, int>` 存储 `(终点, 权值)`。顶点数量 n 在运行时才确定时，标准 C++20 可以用外层 `vector` 创建 n 份邻接表，顶点编号为 0 到 n−1。局部数组 `adj[n]` 要求 n 是常量表达式，不能照搬运行时读入的长度。
 
 ```c++
 #include <utility>
@@ -209,7 +209,7 @@ void map_pair_demo() {
 
 ## 考前 Checklist：`std::pair` 避坑指南
 
-1. **[ ] 类型匹配**　若两个成员分别可赋值，`pair` 可以跨类型赋值。例如 `std::pair<int,int> a{1,2};` 和 `std::pair<long long,long long> b;` 可以执行 `b = a;`。若要在 C++17 中比较这两种类型的值，先把双方转换成同一种 `pair` 类型，避免依赖编译器对异构比较的支持。
+1. **[ ] 类型匹配**　若两个成员分别可赋值，`pair` 可以跨类型赋值。例如 `std::pair<int,int> a{1,2};` 和 `std::pair<long long,long long> b;` 可以执行 `b = a;`。若要在 C++20 中比较这两种类型的值，先把双方转换成同一种 `pair` 类型，避免依赖编译器对异构比较的支持。
 2. **[ ] 嵌套深度：** 虽然 `pair<int, pair<int, int>>` 可以表示三元组，但如果维度更高，建议定义 `struct` 以提高代码可读性。
 3. **[ ] `make_pair` 的坑：** `std::make_pair(1, 2)` 会推导为 `pair<int, int>`。如果你需要 `long long`，请写成 `std::make_pair(1LL, 2LL)` 或 `auto p = std::pair{1LL, 2LL};`。只写 `auto p = {1LL, 2LL};` 得到的是 `std::initializer_list<long long>`，没有 `first` 与 `second`。
 4. **[ ] 比较运算：** 记住是先比较 `first` 再比较 `second`。如果题目要求第一个升序第二个降序，则需要自定义 `cmp` 函数。

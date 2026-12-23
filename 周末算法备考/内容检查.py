@@ -131,7 +131,7 @@ def check_return_links(item, other, source):
     labels = {
         "题解.md": r"查看题解",
         "题目.md": r"题面|返回题目",
-        source.name: r"完整 C\+\+17 程序|参考程序",
+        source.name: r"完整 C\+\+20 程序|参考程序",
         "../README.md": r"[^\[\]\n]*(?:接口与题型|用法与题型|接口课)",
     }
     for dest in (other.name, source.name, "../README.md"):

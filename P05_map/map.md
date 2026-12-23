@@ -20,7 +20,7 @@
 
 ### 1.1 红黑树 (Red-Black Tree) 实现
 
-`std::map` 常用红黑树等平衡二叉搜索树实现。C++17 规定了接口、有序性与复杂度，具体树形由实现选择。
+`std::map` 常用红黑树等平衡二叉搜索树实现。C++20 规定了接口、有序性与复杂度，具体树形由实现选择。
 
 - **有序性**　按键的比较器排列，默认使用 `std::less<Key>`，整数键按升序排列。
 - **唯一性**　若 `comp(a, b)` 和 `comp(b, a)` 都为假，两个键等价，只能保留一条记录。
@@ -63,7 +63,7 @@ void map_init_demo() {
         /* 插入成功逻辑 */
     }
 
-    /* 3. C++17 insert_or_assign 用于让新值覆盖旧值 */
+    /* 3. insert_or_assign 用于让新值覆盖旧值 */
     /* 如果键存在则更新，不存在则插入 */
     users.insert_or_assign(1, "admin");
 }
@@ -100,7 +100,7 @@ void access_danger(std::map<int, int>& counts) {
 
 ## 第三章：遍历与解构 (Modern C++)
 
-利用 C++17 的结构化绑定，可以极大地提高代码的可读性。
+用结构化绑定给键和值分别命名。
 
 ```c++
 #include <iostream>

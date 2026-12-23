@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="395" viewBox="0 0 740 395" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A01-title A01-desc">
   <title id="A01-title">从原文中提取小写检索词</title>
-  <desc id="A01-desc">样例一整行只保留字母和数字，先后形成 c、17、map、map、b2b 五个词。多个分隔符仅把待补空格标志设为真，等下一个词开始时一次性补空格。</desc>
+  <desc id="A01-desc">样例一整行只保留字母和数字，先后形成 c、20、map、map、b2b 五个词。多个分隔符仅把待补空格标志设为真，等下一个词开始时一次性补空格。</desc>
   <defs>
     <marker id="A01-9E5206" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9E5206"/></marker>
     <marker id="A01-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
@@ -34,13 +34,13 @@
   <text x="264" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">是</text>
   <text x="264" y="259" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">—</text>
   <rect x="297.5" y="63" width="55" height="40" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
-  <text x="325" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">17</text>
+  <text x="325" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">20</text>
   <path d="M325 108 L325 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
   <text x="325" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">是</text>
   <text x="325" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
   <path d="M264 216 V224 H325 V231" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-9E5206)"/>
   <rect x="296.5" y="234" width="57" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
-  <text x="325" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">·17</text>
+  <text x="325" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">·20</text>
   <rect x="358.5" y="63" width="55" height="40" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
   <text x="386" y="89" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">,·</text>
   <path d="M386 108 L386 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
@@ -90,5 +90,5 @@
   <text x="20" y="322" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">字母和数字逐个经 tolower 追加。开头还没有词，空格不会触发分隔。</text>
   <text x="20" y="367" text-anchor="start" font-size="17" font-weight="700" fill="#15304B">最终输出</text>
   <rect x="127" y="339" width="588" height="43" rx="6" fill="#DDF6EE" stroke="none" stroke-width="0"/>
-  <text x="421" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#006B5D">c 17 map map b2b</text>
+  <text x="421" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#006B5D">c 20 map map b2b</text>
 </svg>

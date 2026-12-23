@@ -1,4 +1,4 @@
-"""C++17 单文件练习。用法见 README。只对自己信任的代码执行本地测试。"""
+"""C++20 单文件练习。用法见 README。只对自己信任的代码执行本地测试。"""
 import argparse
 import os
 from pathlib import Path
@@ -559,10 +559,10 @@ def check(key, folder, source, compiler, cache):
 
 
 def run_cases(key, code, cases, samples, compiler, cache):
-    with tempfile.TemporaryDirectory(prefix="cpp17-" + key + "-", dir=cache) as dest:
+    with tempfile.TemporaryDirectory(prefix="cpp20-" + key + "-", dir=cache) as dest:
         env = dict(os.environ, TEMP=dest, TMP=dest, TMPDIR=dest)
         exe = Path(dest) / ("answer.exe" if os.name == "nt" else "answer")
-        cmd = [compiler, "-std=c++17", "-O2", "-Wall", "-Wextra", "-pedantic",
+        cmd = [compiler, "-std=c++20", "-O2", "-Wall", "-Wextra", "-pedantic",
                "-x", "c++", "-", "-o", exe.name]
         try:
             # Windows 上 MinGW 从重定向的文件读取 CRLF 时可能误报源文件变短。
@@ -599,7 +599,7 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         if not stream.isatty():
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
-    parser = argparse.ArgumentParser(description="编译并自测单个 C++17 源文件，需 Python 3.9+ 和 g++")
+    parser = argparse.ArgumentParser(description="编译并自测单个 C++20 源文件，需 Python 3.9+ 和 g++")
     parser.add_argument("id", type=str.upper, help="单题如 C01、A07、M01，C、A、M 批量验证，CHECK 检查教材和起步程序，ALL 运行全部")
     parser.add_argument("file", nargs="?", type=Path, help="自己的 .cpp 路径，省略则测试参考程序")
     args = parser.parse_args()
