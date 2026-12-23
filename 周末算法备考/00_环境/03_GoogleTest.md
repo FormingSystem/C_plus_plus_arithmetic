@@ -1,12 +1,12 @@
-# 三　用 GoogleTest 区分算法错误和输入输出错误
+# 03 用 GoogleTest 区分算法错误和输入输出错误
 
-[上一节，编译和样例](02_编译与样例.md)　·　[学习路线](README.md)　·　[回到 C23 题解](../../P05_map/map/C23_和为K的最长子数组/题解.md)
+[环境目录](README.md) · [备考总览](../README.md) · [上一章 02 从 VS Code 生成程序，核对标准输入输出](02_编译与样例.md) · [回到 C23 题解](../../P05_map/map/C23_和为K的最长子数组/题解.md)
 
 先看资源管理器顶部的文件夹名。若仍是 `practice-A04`，用 **文件 → 打开文件夹…** 切回第一章建立的 C23 练习副本 `algo-lab`。确认 `main.cpp` 有 `solve` 函数和 `first.emplace(sum, i);`，`sample.out` 是 `3`。
 
 在资源管理器双击 [main.cpp](algo-lab/main.cpp)，右键它的标签，选 **向右拆分**。如果已有两栏，先点左侧编辑组再打开 `main.cpp`，跳过拆分。单击右侧编辑组，再在资源管理器双击 [tests.cpp](algo-lab/tests.cpp)。对照下图，左边是待提交的程序，右边是测试它的代码。
 
-## 1　从一条测试读起
+## 1 从一条测试读起
 
 ![左侧是可直接提交的 main.cpp，右侧是调用相同 solve 的四项 GoogleTest](assets/11-gtest.jpg)
 
@@ -30,7 +30,7 @@ TEST(LongestSum, StartsInMiddle) {
 
 上表中，`StartsInMiddle` 与 `Stdio` 用了相同输入。它们走过的路径不同。若只把 `sample.out` 改错，四条内存测试仍会通过。若两条同时算出同一个错误值，就先查它们共用的 `solve`。
 
-## 2　切换工程配置，生成测试程序
+## 2 切换工程配置，生成测试程序
 
 1. 选 **查看 → 命令面板… → CMake: 选择配置预设**，点击 **2 - GoogleTest (C++17)**。如果未自动配置，再执行 **CMake: 配置**。在 **查看 → 输出** 的 CMake 通道中等到配置完成，确认生成目录以 `build/gcc-debug` 结尾。
 2. 首次配置会从 `codeload.github.com` 获取 GoogleTest 1.17.0，核对 [CMakeLists.txt](algo-lab/CMakeLists.txt) 固定的 SHA-256 后在本工程中使用。网络超时先检查访问条件，再运行配置。校验不一致时核对下载来源，保留校验。赶时间可先回到离线预设继续练题。
@@ -44,7 +44,7 @@ TEST(LongestSum, StartsInMiddle) {
 
 ![生成两个可执行文件后，右侧日志显示五项测试均通过](assets/14-pass.jpg)
 
-## 3　改错一行，先预测，再运行
+## 3 改错一行，先预测，再运行
 
 在练习副本操作。先确定上一步是 5 项全通过，把以下语句从左边的写法换成右边的写法。只改循环内登记当前前缀的那一行，保留前面的 `first.emplace(0, 0)`。
 
@@ -63,7 +63,7 @@ TEST(LongestSum, StartsInMiddle) {
 3. 单击失败的 `StartsInMiddle`，展开失败详情或打开测试输出。找到 `tests.cpp` 中对应的 `EXPECT_EQ`。`"3\n"` 是期望值，`Which is: "1\n"` 是新程序的结果。断言行指出哪个观察不符，改动的根源在 `main.cpp`。
 4. 再检查 `KeepsFirstPrefix` 和 `Algo.Stdio`。前者期望 2、实际 1。后者期望 3、实际 1。`Uses64BitSum` 和 `NoSolution` 仍通过。
 
-需要与截图对照时，像上节一样重跑 `ctest --preset gcc-debug`，检查 `build/gcc-debug/ctest.log`。下图右边的 `tests.cpp:15` 指向断言，左边第 21 行才是写入错误位置的语句。
+需要与截图对照时，像第 2 步一样重跑 `ctest --preset gcc-debug`，检查 `build/gcc-debug/ctest.log`。下图右边的 `tests.cpp:15` 指向断言，左边第 21 行才是写入错误位置的语句。
 
 ![左侧下标赋值覆盖最早位置，右侧第一项测试期望 3 实际为 1](assets/16-fail.jpg)
 
@@ -75,7 +75,7 @@ TEST(LongestSum, StartsInMiddle) {
 
 ![恢复第 21 行并重新生成后，新一轮五项全部通过](assets/17-repaired.jpg)
 
-## 4　独立添加一条测试
+## 4 独立添加一条测试
 
 新用例的数组为 `2 -2 2 -2 2`，目标为 0。先写出每个前缀和最早出现的位置和最长段长度。只在 `tests.cpp` 末尾追加一个名字不同的 `TEST`，保持 `sample.in` 和 `sample.out` 不变。
 
@@ -95,7 +95,7 @@ TEST(LongestSum, AlternatingValues) {
 1. 保存 `tests.cpp`，执行 **CMake: 生成** 和 **CMake: 刷新测试**。在烧杯视图里先单独运行新用例，再点 **运行所有测试**。5 条 GoogleTest 加 1 项 `Algo.Stdio`，应为 **6/6**。
 2. **进入下一步前恢复到 5 项。** 只移除刚才追加的 `TEST`，再保存、生成、刷新，点 **运行所有测试**，确认回到 **5/5**。若仍有第六项，下一步的通过数会和表格对不上。
 
-## 5　同一行输出，换个位置会怎样？
+## 5 同一行输出，换个位置会怎样？
 
 原工程的 5 项已经通过。若 `solve` 只执行 `out << best;`，把 `std::cout << '\n';` 移到 `main` 调用 `solve` 之后，两种测试会分别得到什么？再想一想，若两个位置都保留换行呢？
 
@@ -113,7 +113,7 @@ TEST(LongestSum, AlternatingValues) {
 
 **实验后**，恢复到只有 `solve` 输出换行，保存、生成并重跑所有测试，确认 **5/5** 后再换题。
 
-## 6　把这套测试搬到下一道题
+## 6 把这套测试搬到下一道题
 
 [工程定义](algo-lab/CMakeLists.txt)生成两个目标。`algo` 只编译 `main.cpp`，保留标准输入输出入口。`algo_tests` 编译 `tests.cpp` 和同一个 `main.cpp`，仅为这个目标定义 `ALGO_TEST`，跳过 `#ifndef ALGO_TEST` 里的入口，使用 `GTest::gtest_main` 提供的入口。这样测试不会和提交程序争用同一个 `main`。
 
@@ -133,4 +133,4 @@ TEST(LongestSum, AlternatingValues) {
 
 参考 [GoogleTest 与 CMake 官方入门](https://google.github.io/googletest/quickstart-cmake.html)、[CMake Tools 预设](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/cmake-presets.md) 与 [VS Code 测试视图](https://code.visualstudio.com/docs/debugtest/testing)。
 
-[回到 map 接口与题型](../../P05_map/map/README.md)　·　[继续学习标准库](../01_标准库/README.md)　·　[环境目录](README.md)
+[回到 map 接口与题型](../../P05_map/map/README.md) · [继续学习标准库](../01_标准库/README.md) · [环境目录](README.md)
