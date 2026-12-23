@@ -15,32 +15,32 @@
         {
             "name": "gcc-sample",
             "inherits": "base",
-            "displayName": "1 - C++17 (offline)",
+            "displayName": "1 - C++20 (offline)",
             "cacheVariables": { "ALGO_GTEST": "OFF" }
         },
         {
             "name": "gcc-debug",
             "inherits": "base",
-            "displayName": "2 - GoogleTest (C++17)",
+            "displayName": "2 - GoogleTest (C++20)",
             "cacheVariables": { "ALGO_GTEST": "ON" }
         }
     ],
     "buildPresets": [
         {
             "name": "gcc-sample",
-            "displayName": "1 - C++17 (offline)",
+            "displayName": "1 - C++20 (offline)",
             "configurePreset": "gcc-sample"
         },
         {
             "name": "gcc-debug",
-            "displayName": "2 - GoogleTest (C++17)",
+            "displayName": "2 - GoogleTest (C++20)",
             "configurePreset": "gcc-debug"
         }
     ],
     "testPresets": [
         {
             "name": "gcc-sample",
-            "displayName": "1 - C++17 (offline)",
+            "displayName": "1 - C++20 (offline)",
             "configurePreset": "gcc-sample",
             "output": {
                 "outputOnFailure": true,
@@ -50,7 +50,7 @@
         },
         {
             "name": "gcc-debug",
-            "displayName": "2 - GoogleTest (C++17)",
+            "displayName": "2 - GoogleTest (C++20)",
             "configurePreset": "gcc-debug",
             "output": {
                 "outputOnFailure": true,

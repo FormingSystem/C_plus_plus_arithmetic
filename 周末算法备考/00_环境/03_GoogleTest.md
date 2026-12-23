@@ -32,10 +32,10 @@ TEST(LongestSum, StartsInMiddle) {
 
 ## 2 切换工程配置，生成测试程序
 
-1. 选 **查看 → 命令面板… → CMake: 选择配置预设**，点击 **2 - GoogleTest (C++17)**。如果未自动配置，再执行 **CMake: 配置**。在 **查看 → 输出** 的 CMake 通道中等到配置完成，确认生成目录以 `build/gcc-debug` 结尾。
+1. 选 **查看 → 命令面板… → CMake: 选择配置预设**，点击 **2 - GoogleTest (C++20)**。如果未自动配置，再执行 **CMake: 配置**。在 **查看 → 输出** 的 CMake 通道中等到配置完成，确认生成目录以 `build/gcc-debug` 结尾。
 2. 首次配置会从 `codeload.github.com` 获取 GoogleTest 1.17.0，核对 [CMakeLists.txt](algo-lab/CMakeLists.txt) 固定的 SHA-256 后在本工程中使用。网络超时先检查访问条件，再运行配置。校验不一致时核对下载来源，保留校验。赶时间可先回到离线预设继续练题。
-3. 选 **CMake: 选择生成预设 → 2 - GoogleTest (C++17)**。如果曾把生成目标固定为 `algo`，先在命令面板选择 **CMake: 设置生成目标**（`CMake: Set Build Target`），选 **all**，这样测试程序也会参与生成。再点 **CMake: 生成**。结束后展开 `build → gcc-debug`，应同时看到 `algo.exe` 和 `algo_tests.exe`。
-4. 选 **CMake: 选择测试预设 → 2 - GoogleTest (C++17)**，再执行 **CMake: 刷新测试**。若同名预设已经被自动选中，核对名称即可。点左侧 **测试** 烧杯，展开 `LongestSum` 和 `Algo`。若名称平铺，按表中的完整名字查找。
+3. 选 **CMake: 选择生成预设 → 2 - GoogleTest (C++20)**。如果曾把生成目标固定为 `algo`，先在命令面板选择 **CMake: 设置生成目标**（`CMake: Set Build Target`），选 **all**，这样测试程序也会参与生成。再点 **CMake: 生成**。结束后展开 `build → gcc-debug`，应同时看到 `algo.exe` 和 `algo_tests.exe`。
+4. 选 **CMake: 选择测试预设 → 2 - GoogleTest (C++20)**，再执行 **CMake: 刷新测试**。若同名预设已经被自动选中，核对名称即可。点左侧 **测试** 烧杯，展开 `LongestSum` 和 `Algo`。若名称平铺，按表中的完整名字查找。
 5. 先把鼠标移到 `StartsInMiddle` 行，点三角形，确认它单独通过。再点测试视图顶部的 **运行所有测试**，检查 5 个叶节点。单点 `LongestSum` 只覆盖 4 项，`Algo.Stdio` 要单独算上。
 
 **为什么配置完成后可能还没有四个用例？** [CMake 的 GoogleTest 模块](https://cmake.org/cmake/help/latest/module/GoogleTest.html)通过 `gtest_discover_tests(algo_tests)` 询问编译完成的程序有哪些测试，再注册给 CTest。CMake Tools 把 CTest 的列表送到 VS Code。未生成测试程序时可能看到占位项或旧结果。
@@ -116,6 +116,8 @@ TEST(LongestSum, AlternatingValues) {
 ## 6 把这套测试搬到下一道题
 
 [工程定义](algo-lab/CMakeLists.txt)生成两个目标。`algo` 只编译 `main.cpp`，保留标准输入输出入口。`algo_tests` 编译 `tests.cpp` 和同一个 `main.cpp`，仅为这个目标定义 `ALGO_TEST`，跳过 `#ifndef ALGO_TEST` 里的入口，使用 `GTest::gtest_main` 提供的入口。这样测试不会和提交程序争用同一个 `main`。
+
+下图用于对照两个目标，左侧仍显示升级前的标准值 17。当前 [CMakeLists.txt](algo-lab/CMakeLists.txt) 使用 `set(CMAKE_CXX_STANDARD 20)`，配置输出为 `C++20 compiler`。打开 **build → gcc-debug → compile_commands.json**，查找 `tests.cpp` 和 `main.cpp`，两者的编译命令都应含 `-std=c++20`。下载地址里的 `v1.17.0` 是 GoogleTest 的版本号，保持不变。
 
 ![左边 CMakeLists.txt 的目标定义和右边 tests.cpp 用例相互对应](assets/12-cmake-targets.jpg)
 
