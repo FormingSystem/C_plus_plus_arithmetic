@@ -16,7 +16,7 @@ int main() {
     for (int i = 0; i < m; ++i) {
         int x;
         std::cin >> x;
-        if (left.find(x) != left.end()) common.insert(x);
+        if (left.contains(x)) common.insert(x);
     }
 
     if (common.empty()) std::cout << "EMPTY";

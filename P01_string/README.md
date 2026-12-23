@@ -11,17 +11,24 @@
 ```cpp
 #include <iostream>
 #include <string>
+#include <string_view>
 
 int main() {
     std::string s = "abc";
-    auto pos = (s + s).find("bca");
+    std::string doubled = s + s;
+    std::string_view target = "bca";
+    std::cout << doubled.starts_with(target) << ' '
+              << doubled.ends_with(target) << ' ';
+    auto pos = doubled.find(target);
     if (pos != std::string::npos) std::cout << pos;
 }
 ```
 
-**程序输出**　`1`
+**程序输出**　`0 0 1`
 
-`abcabc` 中匹配起点为 1。`find` 返回下标或 `npos`，起点 0 也算命中，不能直接拿返回值当真假。对应练习是 [C18 字符串旋转判定](C18_字符串旋转判定/题目.md)。
+`abcabc` 的前三个和后三个字符都是 `abc`。C++20 的 `starts_with` 和 `ends_with` 只判断指定的一端，结果都为假。不过 `bca` 从下标 1 开始确实出现了，所以 [C18 字符串旋转判定](C18_字符串旋转判定/题目.md) 需要在等长的前提下用 `find` 搜整段。
+
+把目标换成 `"abc"`，输出变为 `1 1 0`。下标 0 也算命中，判断存在要写 `pos != std::string::npos`。这里 `std::string_view` 只借用字面量的字符。若写成 `std::string_view view = s + s;`，临时串在这条语句结束时销毁，后续访问视图就不安全了。
 
 ## substr 的第二个参数是长度还是结束下标？
 
@@ -216,6 +223,6 @@ yabd
 - [A08 无重复字符的最长子串](../P08_array/A08_无重复字符的最长子串/题目.md)　把26个最近下标填成−1。重复时跳过旧位置，左端只能右移。 [array 用法与题型](../P08_array/README.md)
 - [A34 最长公共子序列](../P07_vector/动态规划/A34_最长公共子序列/题目.md)　把较短字符串放在列上，复用一行 `dp`。用 `diagonal` 保存匹配所需的旧左上角。 [vector 与动态规划 用法与题型](../P07_vector/动态规划/README.md)
 - [C01 有效括号](../P09_stack/C01_有效括号/题目.md)　右括号只能匹配最后一个未闭合的左括号。访问栈顶前先判空。 [stack 用法与题型](../P09_stack/README.md)
-- [C16 含重复字符的全排列](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md)　从最小排列起步，先输出再调用。返回假时排列已经回到最小。 [next_permutation 用法与题型](../P10_algorithm/next_permutation/README.md)
+- [C16 含重复字符的全排列](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md)　从最小排列起步，先输出再调用。`std::ranges::next_permutation(s).found` 为假时排列已经回到最小。 [next_permutation 用法与题型](../P10_algorithm/next_permutation/README.md)
 
 [03 字符与字符串](../周末算法备考/01_标准库/03_字符串与字符.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

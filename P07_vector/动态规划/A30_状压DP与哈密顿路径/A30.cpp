@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <bit>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -26,8 +27,12 @@ int main() {
         for (int u = 0; u < n; ++u) {
             long long cost = at(mask, u);
             if (cost == INF) continue;
-            for (int v = 0; v < n; ++v) {
-                if ((mask & (1 << v)) || w[u][v] < 0) continue;
+            // full 只覆盖低 n 位。每轮取出一个还没去过的站点。
+            unsigned unused = static_cast<unsigned>(full ^ mask);
+            while (unused != 0) {
+                int v = std::countr_zero(unused);
+                unused &= unused - 1;
+                if (w[u][v] < 0) continue;
                 int next = mask | (1 << v);
                 if (v == n - 1 && next != full) continue;
                 at(next, v) = min(at(next, v), cost + w[u][v]);

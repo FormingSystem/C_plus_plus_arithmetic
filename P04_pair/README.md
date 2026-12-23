@@ -28,7 +28,7 @@ int main() {
 
 ```cpp
 std::vector<std::pair<int,int>> a{{5, 1}, {3, 2}};
-std::sort(a.begin(), a.end());
+std::ranges::sort(a);
 auto [finish, start] = a.front();
 ```
 
@@ -44,6 +44,7 @@ auto [finish, start] = a.front();
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
+| `std::ranges::unique(points)` | 每组相邻的相同坐标只留一个。返回待删尾段，`erase` 后才能读去重后的大小。 | [C41 坐标排序去重](C41_坐标排序去重/题目.md) · [源码](C41_坐标排序去重/C41.cpp) |
 | `auto [finish,start] = item` | 按存入顺序复制两个字段。结束时间在前，就能按最早结束优先扫描。 | [A13 活动选择](A13_活动选择/题目.md) · [源码](A13_活动选择/A13.cpp) |
 | `merged.back().second` | 非空时访问最后一段的右端。对它赋值会直接改变结果，不能缩短已有区间。 | [C03 合并区间](C03_合并区间/题目.md) · [源码](C03_合并区间/C03.cpp) |
 
@@ -55,7 +56,7 @@ auto [finish, start] = a.front();
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 按横纵坐标依次升序，重复位置只留一次。 | `std::sort(points.begin(), points.end())` | [C41 坐标排序去重](C41_坐标排序去重/题目.md) · [题解](C41_坐标排序去重/题解.md) |
+| 基础 | 按横纵坐标依次升序，重复位置只留一次。 | `std::ranges::sort(points)、std::ranges::unique(points)` | [C41 坐标排序去重](C41_坐标排序去重/题目.md) · [题解](C41_坐标排序去重/题解.md) |
 | 进阶 | 合并所有相交的闭区间，共用端点也要合并。 | `merged.emplace_back(l, r)、merged.back().second` | [C03 合并区间](C03_合并区间/题目.md) · [题解](C03_合并区间/题解.md) |
 | 综合 | 每个闭区间都要命中，求最少的整数标记数。 | `segments.emplace_back(r, l)` | [C42 区间最少放点](C42_区间最少放点/题目.md) · [题解](C42_区间最少放点/题解.md) |
 | 综合 | 允许会议首尾相接，求最多能举行几场。 | `auto [finish, start] : meetings、std::sort(meetings.begin(), meetings.end())` | [A13 活动选择](A13_活动选择/题目.md) · [题解](A13_活动选择/题解.md) |
@@ -70,7 +71,7 @@ auto [finish, start] = a.front();
 
 [C41 坐标排序去重](C41_坐标排序去重/题目.md)　[题解](C41_坐标排序去重/题解.md) · [C++](C41_坐标排序去重/C41.cpp)
 
-**调用**　`std::sort(points.begin(), points.end())`。pair 先比第一项再比第二项，排序后相同坐标必定相邻。两项都相等才算同一点，用 `unique` 得到逻辑末尾，再用 `erase` 删掉尾段。
+**调用**　`std::ranges::sort(points)、std::ranges::unique(points)`。pair 先比第一项再比第二项，排序后相同坐标必定相邻。两项都相等才算同一点，用 `auto tail = std::ranges::unique(points);` 得到尾段，再用 `points.erase(tail.begin(), tail.end())` 删除。
 
 样例输入
 

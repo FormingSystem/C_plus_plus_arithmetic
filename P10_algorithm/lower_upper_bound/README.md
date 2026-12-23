@@ -15,14 +15,14 @@
 
 int main() {
     std::vector<int> a{1, 3, 3, 5};
-    auto [l, r] = std::equal_range(a.begin(), a.end(), 3);
+    auto [l, r] = std::ranges::equal_range(a, 3);
     std::cout << l - a.begin() << ' ' << r - a.begin();
 }
 ```
 
 **程序输出**　`1 3`
 
-打印 `1 3`。区间从下标 1 开始，到下标 3 之前结束。目标换成 4 时打印 `3 3`，长度为零。对应练习是 [C53 有序数组的首末位置](C53_有序数组的首末位置/题目.md)。
+`std::ranges::equal_range` 返回匹配段 `[l,r)`，用结构化绑定取出两个迭代器。打印 `1 3`，表示从下标 1 开始，到下标 3 之前结束。目标换成 4 时打印 `3 3`，长度为零。对应练习是 [C53 有序数组的首末位置](C53_有序数组的首末位置/题目.md)。
 
 ## 分数恰好等于上限时，最后一个也算吗？
 
@@ -30,8 +30,8 @@ int main() {
 
 ```cpp
 std::vector<int> a{1, 3, 3, 6};
-auto lo = std::lower_bound(a.begin(), a.end(), 3);
-auto hi = std::upper_bound(a.begin(), a.end(), 3);
+auto lo = std::ranges::lower_bound(a, 3);
+auto hi = std::ranges::upper_bound(a, 3);
 auto count = hi - lo;
 ```
 
@@ -47,7 +47,8 @@ auto count = hi - lo;
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::lower_bound(first,last,L)` | 返回首个不小于 L 的位置。用首个大于 R 的位置减去它，得到闭区间内的元素个数。 | [A09 有序区间计数](A09_有序区间计数/题目.md) · [源码](A09_有序区间计数/A09.cpp) |
+| `std::ranges::equal_range(a,x)` | 返回等于 x 的半开区间。两端相等表示未找到，即使两端都没到 `end()`。 | [C53 有序数组的首末位置](C53_有序数组的首末位置/题目.md) · [源码](C53_有序数组的首末位置/C53.cpp) |
+| `std::ranges::lower_bound(a,L)`、`std::ranges::upper_bound(a,R)` | 分别返回首个不小于 L 和首个大于 R 的位置。若 L ≤ R，后者减前者就是闭区间内的元素个数。 | [A09 有序区间计数](A09_有序区间计数/题目.md) · [源码](A09_有序区间计数/A09.cpp) |
 | `std::lower_bound(first,last,x)` | 若返回末尾就延长序列，否则替换该位置。相等的数不增加严格递增长度。 | [A19 最长递增子序列](A19_最长递增子序列/题目.md) · [源码](A19_最长递增子序列/A19.cpp) |
 | `std::upper_bound(first,last,start)` | 在已处理的结束时间中找首个大于 start 的位置。它之前的订单都能按时结束。 | [M08 带权区间调度](M08_带权区间调度/题目.md) · [源码](M08_带权区间调度/M08.cpp) |
 
@@ -61,8 +62,8 @@ auto count = hi - lo;
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 在非递减数组里查找一个数的首次和末次出现位置。 | `std::equal_range(a.begin(), a.end(), x)` | [C53 有序数组的首末位置](C53_有序数组的首末位置/题目.md) · [题解](C53_有序数组的首末位置/题解.md) |
-| 基础 | 已排序的分数中有多少项落在闭区间内，重复也计入。 | `std::lower_bound(a.begin(), a.end(), low)、std::upper_bound(a.begin(), a.end(), high)` | [A09 有序区间计数](A09_有序区间计数/题目.md) · [题解](A09_有序区间计数/题解.md) |
+| 基础 | 在非递减数组里查找一个数的首次和末次出现位置。 | `std::ranges::equal_range(a, x)` | [C53 有序数组的首末位置](C53_有序数组的首末位置/题目.md) · [题解](C53_有序数组的首末位置/题解.md) |
+| 基础 | 已排序的分数中有多少项落在闭区间内，重复也计入。 | `std::ranges::lower_bound(a, low)、std::ranges::upper_bound(a, high)` | [A09 有序区间计数](A09_有序区间计数/题目.md) · [题解](A09_有序区间计数/题解.md) |
 | 进阶 | 对每次查询，在固定的升序表中找到距离最近的数。 | `std::lower_bound(a.begin(), a.end(), x)` | [C63 最近的有序数](C63_最近的有序数/题目.md) · [题解](C63_最近的有序数/题解.md) |
 | 进阶 | 多次给出不同预算，先求最多件数，再求最低花费。 | `upper_bound(cost.begin(), cost.end(), budget)` | [M06 最多能买几件](M06_最多能买几件/题目.md) · [题解](M06_最多能买几件/题解.md) |
 | 综合 | 可删去任意位置的元素，保持其余元素的原相对顺序，求最长严格递增子序列的长度。 | `std::lower_bound(tails.begin(), tails.end(), x)、tails.push_back(x)` | [A19 最长递增子序列](A19_最长递增子序列/题目.md) · [题解](A19_最长递增子序列/题解.md) |
@@ -78,7 +79,7 @@ auto count = hi - lo;
 
 [C53 有序数组的首末位置](C53_有序数组的首末位置/题目.md)　[题解](C53_有序数组的首末位置/题解.md) · [C++](C53_有序数组的首末位置/C53.cpp)
 
-**调用**　`std::equal_range(a.begin(), a.end(), x)`。有序序列中相等元素连成一段，可以一次取得这段的两个边界。零基区间 `[1,4)` 转为一基首末位置 `2 4`，空区间输出 `-1 -1`。
+**调用**　`std::ranges::equal_range(a, x)`。有序序列中相等元素连成一段，可以一次取得这段的两个边界。零基区间 `[1,4)` 转为一基首末位置 `2 4`，空区间输出 `-1 -1`。
 
 样例输入
 
@@ -101,7 +102,7 @@ auto count = hi - lo;
 
 [A09 有序区间计数](A09_有序区间计数/题目.md)　[题解](A09_有序区间计数/题解.md) · [C++](A09_有序区间计数/A09.cpp) · [图解](assets/A09.svg)
 
-**调用**　`std::lower_bound(a.begin(), a.end(), low)、std::upper_bound(a.begin(), a.end(), high)`。首个大于 high 的位置减去首个不小于 low 的位置。无需计算上界加一。
+**调用**　`std::ranges::lower_bound(a, low)、std::ranges::upper_bound(a, high)`。首个大于 high 的位置减去首个不小于 low 的位置。无需计算上界加一。
 
 样例输入
 
@@ -257,16 +258,16 @@ auto count = hi - lo;
 
 ```cpp
 auto desc = std::greater<int>{};
-auto after = std::upper_bound(t.begin(), t.end(), 5, desc);
-auto half = after - std::upper_bound(t.begin(), t.end(), 17, desc);
-auto closed = after - std::lower_bound(t.begin(), t.end(), 17, desc);
+auto after = std::ranges::upper_bound(t, 5, desc);
+auto half = after - std::ranges::upper_bound(t, 17, desc);
+auto closed = after - std::ranges::lower_bound(t, 17, desc);
 ```
 
 [回到第 6 章推导依据](../../周末算法备考/01_标准库/06_排序与常用算法.md)
 
 ## 相邻题型与其他接口
 
-- [A10 二分答案求最低运力](../../P11_numeric/A10_二分答案求最低运力/题目.md)　最重一件给下界，总重量给上界。累加从0LL开始，避免先以int溢出。 [gcd、accumulate 与 iota 用法与题型](../../P11_numeric/README.md)
+- [A10 二分答案求最低运力](../../P11_numeric/A10_二分答案求最低运力/题目.md)　最重一件给下界，总重量给上界。用 `0LL` 累加总重，再用 `std::midpoint(lo, hi)` 取中点。 [gcd、accumulate 与 iota 用法与题型](../../P11_numeric/README.md)
 - [A28 埃氏筛与区间计数](../../P07_vector/vector/A28_埃氏筛与区间计数/题目.md)　提前筛掉合数，另存前缀个数。查询区间左端可以是0。 [vector 用法与题型](../../P07_vector/vector/README.md)
 - [A13 活动选择](../../P04_pair/A13_活动选择/题目.md)　把结束时间放到first，默认排序后优先试最早结束的会议。 [pair 用法与题型](../../P04_pair/README.md)
 

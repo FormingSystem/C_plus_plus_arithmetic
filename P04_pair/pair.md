@@ -91,7 +91,7 @@ void access_demo() {
 1. 先比较 `first`。
 2. 如果 `first` 相等，再比较 `second`。
 
-这一特性使得 `std::pair` 在放入 `std::vector` 并调用 `std::sort` 时，不需要手写比较函数即可实现“首项为主关键字，次项为次关键字”的排序。
+这一特性使得 `std::pair` 在放入 `std::vector` 并调用 `std::ranges::sort` 时，不需要手写比较函数即可实现“首项为主关键字，次项为次关键字”的排序。
 
 ```c++
 #include <utility>
@@ -156,11 +156,13 @@ void sort_points() {
     points.push_back({3, 1});
 
     /* 直接排序，利用 pair 默认的字典序比较规则 */
-    std::sort(points.begin(), points.end());
+    std::ranges::sort(points);
 
     /* 排序后结果为: {1, 2}, {3, 1}, {3, 4} */
 }
 ```
+
+如果再读入一个 `(3,1)`，排序后这两项会紧挨着。去重时要同时比较两个坐标，见 [C41 坐标排序去重](C41_坐标排序去重/题解.md)。
 
 ### 4.2 图论中的邻接表 (带权边)
 

@@ -25,9 +25,9 @@
 
 | 题目与要求 | 数据结构与接口 | 判断依据和易错点 | 时间与实现 |
 |---|---|---|---|
-| [A02 多关键字排名](../../P10_algorithm/sort/A02_多关键字排名/题目.md) | [`vector · sort · 比较器`](../../P10_algorithm/sort/README.md) | 第一个不同字段决定先后。若同分保留输入次序，考虑 `stable_sort` | O(n log n) · [解](../../P10_algorithm/sort/A02_多关键字排名/题解.md) [码](../../P10_algorithm/sort/A02_多关键字排名/A02.cpp) |
-| [A09 分数段人数](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) | [`lower_bound · upper_bound`](../../P10_algorithm/lower_upper_bound/README.md) | 有序 vector 的闭区间计数用右边界减左边界。上界取最大整数也不用加一 | 每次 O(log n) · [解](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/题解.md) [码](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/A09.cpp) |
-| [A10 最小运输容量](../../P11_numeric/A10_二分答案求最低运力/题目.md) | [`max_element · accumulate`](../../P11_numeric/README.md) | 最大单件到总重 S 间二分。不能重排，装得下就接着装，累加初值 `0LL` | O(n log(S+1)) · [解](../../P11_numeric/A10_二分答案求最低运力/题解.md) [码](../../P11_numeric/A10_二分答案求最低运力/A10.cpp) |
+| [A02 多关键字排名](../../P10_algorithm/sort/A02_多关键字排名/题目.md) | [`vector · ranges::sort · 比较器`](../../P10_algorithm/sort/README.md) | 第一个不同字段决定先后。若同分保留输入次序，考虑 `stable_sort` | O(n log n) · [解](../../P10_algorithm/sort/A02_多关键字排名/题解.md) [码](../../P10_algorithm/sort/A02_多关键字排名/A02.cpp) |
+| [A09 分数段人数](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) | [`ranges::lower_bound · ranges::upper_bound`](../../P10_algorithm/lower_upper_bound/README.md) | 有序 vector 的闭区间计数用右边界减左边界。上界取最大整数也不用加一 | 每次 O(log n) · [解](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/题解.md) [码](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/A09.cpp) |
+| [A10 最小运输容量](../../P11_numeric/A10_二分答案求最低运力/题目.md) | [`ranges::max · accumulate · midpoint`](../../P11_numeric/README.md) | 最大单件到总重 S 间二分。不能重排，装得下就接着装，累加初值 `0LL` | O(n log(S+1)) · [解](../../P11_numeric/A10_二分答案求最低运力/题解.md) [码](../../P11_numeric/A10_二分答案求最低运力/A10.cpp) |
 | [A32 去重三数之和](../../P10_algorithm/sort/A32_三数之和/题目.md) | [`sort · vector 下标`](../../P10_algorithm/sort/README.md) | 固定最小值，左右指针相向移动。去掉重复答案时要保留可用的重复元素 | O(n²) · [解](../../P10_algorithm/sort/A32_三数之和/题解.md) [码](../../P10_algorithm/sort/A32_三数之和/A32.cpp) |
 | [A33 逆序对](../../P10_algorithm/sort/A33_归并统计逆序对/题目.md) | [`vector · copy`](../../P10_algorithm/sort/README.md) | 按原位置分治，归并时右值严格更小才累加剩余左段长度。答案用 64 位 | O(n log n) · [解](../../P10_algorithm/sort/A33_归并统计逆序对/题解.md) [码](../../P10_algorithm/sort/A33_归并统计逆序对/A33.cpp) |
 | [A13 最多场会议](../../P04_pair/A13_活动选择/题目.md) | [`sort · pair`](../../P04_pair/README.md) | 按结束时间贪心。半开区间端点相等可衔接。若改成收益最大要重做决策 | O(n log n) · [解](../../P04_pair/A13_活动选择/题解.md) [码](../../P04_pair/A13_活动选择/A13.cpp) |
@@ -82,11 +82,11 @@
 | [A19 严格递增子序列](../../P10_algorithm/lower_upper_bound/A19_最长递增子序列/题目.md) | [`lower_bound · push_back`](../../P10_algorithm/lower_upper_bound/README.md) | 维护每种长度的最小末值。等值替换，最终表未必是实际子序列 | O(n log n) · [解](../../P10_algorithm/lower_upper_bound/A19_最长递增子序列/题解.md) [码](../../P10_algorithm/lower_upper_bound/A19_最长递增子序列/A19.cpp) |
 | [A34 两串公共子序列](../../P07_vector/动态规划/A34_最长公共子序列/题目.md) | [`string · vector · swap`](../../P07_vector/动态规划/README.md) | 滚动数组需保留旧左上角。允许跳过，两串不匹配时取上或左的最大值 | O(nm) · [解](../../P07_vector/动态规划/A34_最长公共子序列/题解.md) [码](../../P07_vector/动态规划/A34_最长公共子序列/A34.cpp) |
 | [A29 相邻石堆合并](../../P07_vector/动态规划/A29_区间DP合并石堆/题目.md) | [`二维 vector · min`](../../P07_vector/动态规划/README.md) | 区间 DP 枚举最后一次合并的分界。短区间先算，费用用前缀和取 | O(n³) · [解](../../P07_vector/动态规划/A29_区间DP合并石堆/题解.md) [码](../../P07_vector/动态规划/A29_区间DP合并石堆/A29.cpp) |
-| [A30 每站恰好一次](../../P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) | [`位掩码 · vector · min`](../../P07_vector/动态规划/README.md) | 状态压缩保存访问集合和终点。只从可达状态转移，先算 2ⁿ×n 的内存 | O(2ⁿ·n²) · [解](../../P07_vector/动态规划/A30_状压DP与哈密顿路径/题解.md) [码](../../P07_vector/动态规划/A30_状压DP与哈密顿路径/A30.cpp) |
+| [A30 每站恰好一次](../../P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) | [`位掩码 · countr_zero · min`](../../P07_vector/动态规划/README.md) | 状态压缩保存访问集合和终点。只从可达状态转移，先算 2ⁿ×n 的内存 | O(2ⁿ·n²) · [解](../../P07_vector/动态规划/A30_状压DP与哈密顿路径/题解.md) [码](../../P07_vector/动态规划/A30_状压DP与哈密顿路径/A30.cpp) |
 
 ## 从一道题迁移到另一道
 
-- [A09](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/题解.md) 的 `lower_bound` 数出小于阈值的人数。[A19](../../P10_algorithm/lower_upper_bound/A19_最长递增子序列/题解.md) 用相同的返回位置决定这次能改进哪种长度的末值。
+- [A09](../../P10_algorithm/lower_upper_bound/A09_有序区间计数/题解.md) 用 `ranges::lower_bound` 找到第一个不小于阈值的位置，减去 `a.begin()` 才得到小于阈值的人数。[A19](../../P10_algorithm/lower_upper_bound/A19_最长递增子序列/题解.md) 用相同的返回位置决定这次能改进哪种长度的末值。
 - [A11](../../P09_stack/A11_每日温度/题解.md) 的候选只等一个更高值，[A12](../../P03_queue/deque/A12_滑动窗口最大值/题解.md) 的候选还会从左侧过期。只允许从一端取出的栈无法直接处理第二个要求。
 - [A15](../../P11_numeric/A15_并查集动态连通/题解.md) 只关心能否互达，[A22](../../P12_tuple/A22_Kruskal最小生成树/题解.md) 最小化选中边的总费，[A16](../../P03_queue/priority_queue/A16_Dijkstra单源最短路/题解.md) 最小化从一个源点到每个终点的路程。
 

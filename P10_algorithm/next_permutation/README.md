@@ -15,14 +15,14 @@
 
 int main() {
     std::string s = "132";
-    bool ok = std::next_permutation(s.begin(), s.end());
+    bool ok = std::ranges::next_permutation(s).found;
     std::cout << ok << ' ' << s;
 }
 ```
 
 **程序输出**　`1 213`
 
-打印 `1 213`。`ok` 表示是否存在后继，排列本身写回原串。输入若为 `321`，则打印 `0 123`。对应练习是 [C55 下一个更大的数](C55_下一个更大的数/题目.md)。
+打印 `1 213`。`std::ranges::next_permutation(s)` 返回含两个成员的结果。`.in` 指向串尾，`.found` 表示是否存在后继。排列本身写回原串。输入若为 `321`，则打印 `0 123`。对应练习是 [C55 下一个更大的数](C55_下一个更大的数/题目.md)。
 
 ## 输入已经是最大排列，还能列全吗？
 
@@ -30,14 +30,14 @@ int main() {
 
 ```cpp
 std::string s = "baa";
-std::sort(s.begin(), s.end());
+std::ranges::sort(s);
 std::vector<std::string> out;
 do {
     out.push_back(s);
-} while (std::next_permutation(s.begin(), s.end()));
+} while (std::ranges::next_permutation(s).found);
 ```
 
-依次写入 aab、aba、baa。最后一次调用返回 false，同时序列变回最小排列 aab。
+依次写入 aab、aba、baa。最后一次调用的 `.found` 为 `false`，同时序列变回最小排列 aab。
 
 单次操作最坏 O(n)。输出所有不同排列时从升序开始。正式提交可逐行输出以免额外保存整个结果集。
 
@@ -49,19 +49,19 @@ do {
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::sort(s.begin(),s.end())` | 原地升序，无返回值。必须先输出首个排列。 | [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md) · [源码](C16_含重复字符的全排列/C16.cpp) |
-| `std::next_permutation(first,last)` | 成功时返回真且已改成下一排列。返回假时区间恢复为最小排列。 | [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md) · [源码](C16_含重复字符的全排列/C16.cpp) |
+| `std::ranges::sort(s)` | 原地升序，返回 `s.end()`。必须先输出首个排列。 | [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md) · [源码](C16_含重复字符的全排列/C16.cpp) |
+| `std::ranges::next_permutation(s).found` | 为真时已改成下一排列。为假时区间恢复为最小排列。 | [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md) · [源码](C16_含重复字符的全排列/C16.cpp) |
 
 ## 题型归纳
 
 **从原顺序接着走，还是从字典序最小的顺序出发？**
 
-`211` 没有更大排列，调用一次会返回 false 并把串重排为 `112`。如果要枚举全部排列，先排序并先处理第一项，就能得到 `112 121 211`。要求固定起点的巡回路线，只排列其余城市，每轮仍需补上从末站返回的费用。
+`211` 没有更大排列，调用一次，`.found` 为假，串重排为 `112`。如果要枚举全部排列，先排序并先处理第一项，就能得到 `112 121 211`。要求固定起点的巡回路线，只排列其余城市，每轮仍需补上从末站返回的费用。
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 重排一个正整数的全部数字，求严格更大的最小结果。 | `std::next_permutation(s.begin(), s.end())` | [C55 下一个更大的数](C55_下一个更大的数/题目.md) · [题解](C55_下一个更大的数/题解.md) |
-| 进阶 | 按字典序输出所有不同的排列。 | `std::sort(s.begin(), s.end())、std::next_permutation(s.begin(), s.end())` | [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md) · [题解](C16_含重复字符的全排列/题解.md) |
+| 基础 | 重排一个正整数的全部数字，求严格更大的最小结果。 | `std::ranges::next_permutation(s).found` | [C55 下一个更大的数](C55_下一个更大的数/题目.md) · [题解](C55_下一个更大的数/题解.md) |
+| 进阶 | 按字典序输出所有不同的排列。 | `std::ranges::sort(s)、std::ranges::next_permutation(s).found` | [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md) · [题解](C16_含重复字符的全排列/题解.md) |
 | 综合 | 从 1 号城市出发，每个其他城市恰好访问一次再返回 1，求最小总费用。 | `std::next_permutation(order.begin(), order.end())` | [C56 最短巡回路线](C56_最短巡回路线/题目.md) · [题解](C56_最短巡回路线/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C55`，替换末尾题号即可换题。
@@ -74,7 +74,7 @@ do {
 
 [C55 下一个更大的数](C55_下一个更大的数/题目.md)　[题解](C55_下一个更大的数/题解.md) · [C++](C55_下一个更大的数/C55.cpp)
 
-**调用**　`std::next_permutation(s.begin(), s.end())`。等长数字串的字典序与数值次序相同，只需要原排列的直接后继。
+**调用**　`std::ranges::next_permutation(s).found`。等长数字串的字典序与数值次序相同，只需要原排列的直接后继。
 
 样例输入
 
@@ -99,7 +99,7 @@ do {
 
 [C16 含重复字符的全排列](C16_含重复字符的全排列/题目.md)　[题解](C16_含重复字符的全排列/题解.md) · [C++](C16_含重复字符的全排列/C16.cpp) · [图解](assets/C16.svg)
 
-**调用**　`std::sort(s.begin(), s.end())、std::next_permutation(s.begin(), s.end())`。从最小排列起步，先输出再调用。返回假时排列已经回到最小。
+**调用**　`std::ranges::sort(s)、std::ranges::next_permutation(s).found`。从最小排列起步，先输出再调用。`.found` 为假时排列已经回到最小。
 
 样例输入
 
@@ -130,7 +130,7 @@ baa 已经最大。先排序到 aab，再逐次得到 aba 和 baa，两个 a 互
 
 [C56 最短巡回路线](C56_最短巡回路线/题目.md)　[题解](C56_最短巡回路线/题解.md) · [C++](C56_最短巡回路线/C56.cpp)
 
-**调用**　`std::next_permutation(order.begin(), order.end())`。起点和终点已定，只有中间城市的访问顺序需要枚举。
+**调用**　`std::next_permutation(order.begin(), order.end())`。这里用传统的 `std::next_permutation`，直接返回 `bool`，无需取 `.found`。起点和终点已定，只有中间城市的访问顺序需要枚举。
 
 样例输入
 

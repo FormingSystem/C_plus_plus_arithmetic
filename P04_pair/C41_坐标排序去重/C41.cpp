@@ -13,9 +13,9 @@ int main() {
     for (auto& [x, y] : points) std::cin >> x >> y;
 
     // pair 默认先比较横坐标，再比较纵坐标。
-    std::sort(points.begin(), points.end());
-    auto stop = std::unique(points.begin(), points.end());
-    points.erase(stop, points.end());
+    std::ranges::sort(points);
+    auto tail = std::ranges::unique(points);
+    points.erase(tail.begin(), tail.end());
 
     std::cout << points.size() << '\n';
     for (auto [x, y] : points) std::cout << x << ' ' << y << '\n';

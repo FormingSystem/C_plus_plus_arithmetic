@@ -12,8 +12,8 @@ int main() {
     while (q--) {
         int low, high;
         std::cin >> low >> high;
-        auto begin = std::lower_bound(a.begin(), a.end(), low);
-        auto end = std::upper_bound(a.begin(), a.end(), high);
+        auto begin = std::ranges::lower_bound(a, low);
+        auto end = std::ranges::upper_bound(a, high);
         std::cout << end - begin << '\n';
     }
 }

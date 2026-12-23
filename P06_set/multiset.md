@@ -116,7 +116,7 @@ void range_demo() {
 
 在 `std::set` 中 `count` 只有 `0` 或 `1`。在 `multiset` 中，`count(key)` 返回按比较器判断与该键等价的元素总数。
 
-* **复杂度注意**　`count(key)` 需要 $O(\log N + K)$。`equal_range` 只定位两端需 $O(\log N)$，再用 `std::distance` 数出这段的长度仍需 $O(K)$。只问是否存在，用 `find(key) != end()` 即可。
+* **复杂度注意**　`count(key)` 需要 $O(\log N + K)$。`equal_range` 只定位两端需 $O(\log N)$，再用 `std::distance` 数出这段的长度仍需 $O(K)$。只问是否存在时，C++20 的 `ms.contains(key)` 用时 $O(\log N)$。要删一份就用 `ms.find(key)` 获取位置，先检查返回值。
 
 ---
 

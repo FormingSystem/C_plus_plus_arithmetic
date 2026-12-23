@@ -83,17 +83,13 @@ void set_init_demo() {
 
 ### 2.2 元素查询与计数
 
-由于 `std::set` 的元素唯一，`count()` 接口在算法题中常被当作布尔判断使用。
+对 `std::set<int> s{2, 2, 5};`，要回答的问题决定返回值的类型。以下三个接口都按比较器判断键是否等价。
 
-`count(key)` 返回集合中与 `key` 等价的元素个数。
-
-* **如果元素存在**：返回 $1$。
-
-* **如果元素不存在**：返回 $0$。
-
-[!NOTE]
-
-这与 `std::multiset` 不同，在 `std::multiset` 中 `count()` 可能会返回大于 $1$ 的值。而在 `std::set` 中，它本质上是一个**布尔查询**。
+| 想知道什么 | 调用和结果 | 何时选 |
+|---|---|---|
+| 有没有 2 | `s.contains(2)` 返回 `true` | C++20 的只读查询，适合 [C27 集合交集去重](set/C27_集合交集去重/题目.md) |
+| 2 在哪里 | `s.find(2)` 返回指向 2 的迭代器 | 后续要访问或删除，未命中时先排除 `s.end()` |
+| 有几份 2 | `s.count(2)` 返回整数 1 | `set` 只保留一个等价键，用 `multiset` 保存这批输入时才会得到 2 |
 
 ```c++
 #include <iostream>
@@ -106,8 +102,8 @@ void search_demo(std::set<int>& s) {
         std::cout << "Element found: " << *it << std::endl;
     }
 
-    /* 2. 使用 count 判断是否存在 (O(log N)) */
-    if (s.count(10)) {
+    /* 2. 只判断是否存在 */
+    if (s.contains(10)) {
         std::cout << "10 exists in set" << std::endl;
     }
 }

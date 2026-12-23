@@ -47,6 +47,7 @@ sum 为 3000000000。parent 为 [0,1,2,3]，用作并查集时每个点初始指
 |---|---|---|
 | `std::gcd(g,x)` | 返回两个整数的非负最大公约数。两者都为 0 时返回 0，绝对值须能用公共类型表示。 | [C49 多个整数的最大公约数](C49_多个整数的最大公约数/题目.md) · [源码](C49_多个整数的最大公约数/C49.cpp) |
 | `std::accumulate(first,last,0LL)` | 返回 long long 累加结果。用途是给二分搜索确定可行的运力上界。 | [A10 二分答案求最低运力](A10_二分答案求最低运力/题目.md) · [源码](A10_二分答案求最低运力/A10.cpp) |
+| `std::midpoint(lo, hi)` | 两个同类型整数的中点，结果非整数时向第一个实参取整。二分最小可行值时令 `lo < hi`，保证中点小于 `hi`。 | [A10 二分答案求最低运力](A10_二分答案求最低运力/题目.md) · [源码](A10_二分答案求最低运力/A10.cpp) |
 | `std::iota(first,last,0)` | 顺序写入从 0 起的连续编号，无返回值。并查集的初始父亲就是自己。 | [A15 并查集动态连通](A15_并查集动态连通/题目.md) · [源码](A15_并查集动态连通/A15.cpp) |
 
 ## 题型归纳
@@ -59,7 +60,7 @@ sum 为 3000000000。parent 为 [0,1,2,3]，用作并查集时每个点初始指
 |---|---|---|---|
 | 基础 | 一组可含零和负数的整数，求非负最大公约数。 | `std::gcd(g, x)` | [C49 多个整数的最大公约数](C49_多个整数的最大公约数/题目.md) · [题解](C49_多个整数的最大公约数/题解.md) |
 | 基础 | 找到第一个左右元素和相等、中心值不参与求和的位置。 | `std::accumulate(a.begin(), a.end(), 0LL)` | [C48 寻找平衡下标](C48_寻找平衡下标/题目.md) · [题解](C48_寻找平衡下标/题解.md) |
-| 进阶 | 保持包裹顺序，求D天内运完所需的最小载重。 | `*std::max_element(weights.begin(), weights.end())、std::accumulate(weights.begin(), weights.end(), 0LL)` | [A10 二分答案求最低运力](A10_二分答案求最低运力/题目.md) · [题解](A10_二分答案求最低运力/题解.md) |
+| 进阶 | 保持包裹顺序，求D天内运完所需的最小载重。 | `std::ranges::max(weights)、std::accumulate(weights.begin(), weights.end(), 0LL)、std::midpoint(lo, hi)` | [A10 二分答案求最低运力](A10_二分答案求最低运力/题目.md) · [题解](A10_二分答案求最低运力/题解.md) |
 | 进阶 | 陆续接通线路，每次询问两个站是否已经连通。 | `std::iota(parent.begin(), parent.end(), 0)、std::swap(a, b)` | [A15 并查集动态连通](A15_并查集动态连通/题目.md) · [题解](A15_并查集动态连通/题解.md) |
 | 综合 | 道路按时刻开放，求最早能让所有站互达的时刻。 | `iota(parent.begin(), parent.end(), 0)` | [M07 最早全线连通](M07_最早全线连通/题目.md) · [题解](M07_最早全线连通/题解.md) |
 
@@ -122,7 +123,7 @@ sum 为 3000000000。parent 为 [0,1,2,3]，用作并查集时每个点初始指
 
 [A10 二分答案求最低运力](A10_二分答案求最低运力/题目.md)　[题解](A10_二分答案求最低运力/题解.md) · [C++](A10_二分答案求最低运力/A10.cpp)
 
-**调用**　`*std::max_element(weights.begin(), weights.end())、std::accumulate(weights.begin(), weights.end(), 0LL)`。最重一件给下界，总重量给上界。累加从0LL开始，避免先以int溢出。
+**调用**　`std::ranges::max(weights)、std::accumulate(weights.begin(), weights.end(), 0LL)、std::midpoint(lo, hi)`。`<algorithm>` 的 `std::ranges::max` 直接返回非空数组里的最大值。用 `0LL` 累加总重量得到上界，再用 `<numeric>` 的 `std::midpoint` 取中点。
 
 样例输入
 

@@ -75,17 +75,17 @@ void map_init_demo() {
 >
 > [A07 和为K的子数组](map/A07_和为K的子数组/题目.md)　[题解](map/A07_和为K的子数组/题解.md) · [C++](map/A07_和为K的子数组/A07.cpp) · [图解](map/assets/A07.svg)
 
-这是算法考试中最常见的**性能坑点**。
+`counts.contains(100)` 只问键是否存在。若用 `counts[100]` 检查，原来不存在的键会连同默认值 0 一起写入表，后续统计种数就会多算一类。
 
 ```c++
 #include <map>
 #include <stdexcept>
 
 void access_danger(std::map<int, int>& counts) {
-    /* 先查是否已有这个键，find 不会插入 */
-    [[maybe_unused]] bool existed = counts.find(100) != counts.end();
+    /* C++20 的 contains 不会插入 */
+    [[maybe_unused]] bool existed = counts.contains(100);
     [[maybe_unused]] int val = counts[100];
-    /* 若原来不存在，existed 为假，val 为 0，现在再 find 已经会命中 */
+    /* 若原来不存在，existed 为假，val 为 0，现在再用 contains 已经会命中 */
 
     /* at() 接口会进行边界检查，找不到则抛出 std::out_of_range */
     try {
@@ -189,7 +189,7 @@ std::optional<int> find_closest(const std::map<int, std::string>& m, int target)
 
 ## 考前 Checklist：`std::map` 避坑指南
 
-1. **[ ] `operator[]` 风险**　在 `const std::map` 上不能使用 `[]`。只读查询可用 `find()`，明确键存在时也可用 `at()`。
+1. **[ ] `operator[]` 风险**　在 `const std::map` 上不能使用 `[]`。只问有没有键用 `contains`，还需读值用 `find` 并检查结果，明确键存在时也可用 `at`。
 2. **[ ] 迭代器失效**　`erase(it)` 要求 `it` 指向现存元素。删除只使指向被删元素的普通迭代器和引用失效。反向迭代器 `r` 依赖 `r.base()`，若删除的是基迭代器所指的元素，`r` 也失效。反过来，删去正向迭代的末项后，原 `rbegin()` 的基迭代器仍是 `end()`。表非空时，它会读到新的末项，默认升序下即当前最大键对应的记录。
 3. **[ ] 比较准则**　默认比较器可使用键的 `operator<`。也可显式提供 `std::map<Key, Value, Compare>`，此时键无须重载 `<`，`Compare` 须满足严格弱序。
 4. **[ ] 空间开销**　常见红黑树节点还要保存父子指针与颜色信息，实际开销取决于实现。

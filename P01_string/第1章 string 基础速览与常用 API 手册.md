@@ -1303,7 +1303,22 @@ int main()
 
 这正是字符串原地删除最容易错的地方。
 
-##### 写法三：std::remove()
+##### 写法三　按值删除所有匹配字符
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string s = "axbxxcdx";
+    auto removed = std::erase(s, 'x');
+    std::cout << removed << ' ' << s << '\n';
+}
+```
+
+C++20 的 `std::erase` 返回删除的数量，原串的大小随之改变。程序输出 `4 abcd`。若换成 `"abc"`，输出 `0 abc`。换成整型序列练习 [C43 原地删除指定值](../P07_vector/vector/C43_原地删除指定值/题目.md)，题目若要剩余个数，应读 `size()`。
+
+##### 写法四　先用 `std::remove` 移动字符，再删除尾段
 
 ```cpp
 #include <algorithm>
@@ -1763,16 +1778,15 @@ s.resize(6, '0');
 >
 > [C05 最小覆盖子串](C05_最小覆盖子串/题目.md)　[题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
 
-这一节是字符串题里的核心高频区。
-因为很多题都逃不开：
+同一个串 `std::string s = "data.csv.bak";`，三种需求对应三种不同的返回值。
 
-- 找某个字符
-- 找某个子串
-- 判断是否存在
-- 截取某一段
-- 比较两个字符串关系
+| 要判断什么 | C++20 调用 | 结果 |
+|---|---|---|
+| 文件名以 data 开头吗 | `s.starts_with("data")` | 真 |
+| 扩展名是 .csv 吗 | `s.ends_with(".csv")` | 假，末尾是 .bak |
+| .csv 在哪里第一次出现 | `s.find(".csv")` | 下标 4，取出这一段用 `s.substr(4, 4)` |
 
-这里一定要把语义记准。
+`starts_with` 和 `ends_with` 直接给出真假。要找中间出现的片段或记录位置时，用 `find` 并检查 `npos`。回到 [string 起步程序](README.md#接口起步) 试试只在中间出现的旋转串。
 
 ------
 

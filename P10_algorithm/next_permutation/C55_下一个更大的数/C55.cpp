@@ -8,6 +8,6 @@ int main() {
 
     std::string s;
     std::cin >> s;
-    if (std::next_permutation(s.begin(), s.end())) std::cout << s << '\n';
+    if (std::ranges::next_permutation(s).found) std::cout << s << '\n';
     else std::cout << "-1\n";
 }

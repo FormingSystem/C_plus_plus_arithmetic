@@ -10,8 +10,9 @@ int main() {
     std::cin >> n;
     std::vector<int> a(n);
     for (int& x : a) std::cin >> x;
-    std::sort(a.begin(), a.end());
-    a.erase(std::unique(a.begin(), a.end()), a.end());
+    std::ranges::sort(a);
+    auto tail = std::ranges::unique(a);
+    a.erase(tail.begin(), tail.end());
     for (int i = 0; i < static_cast<int>(a.size()); ++i)
         std::cout << (i ? " " : "") << a[i];
     std::cout << '\n';

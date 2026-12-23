@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <iostream>
 #include <vector>
 
@@ -11,9 +10,8 @@ int main() {
     std::vector<int> a(n);
     for (int& value : a) std::cin >> value;
 
-    // remove 保持其余元素的相对次序，erase 真正缩短数组。
-    auto stop = std::remove(a.begin(), a.end(), x);
-    a.erase(stop, a.end());
+    // std::erase 的返回值是删除数，题目要求输出剩余数。
+    std::erase(a, x);
 
     std::cout << a.size();
     for (int value : a) std::cout << ' ' << value;

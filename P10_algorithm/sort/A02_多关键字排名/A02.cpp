@@ -19,7 +19,7 @@ int main() {
     std::cin >> n;
     std::vector<Player> a(n);
     for (auto& p : a) std::cin >> p.id >> p.score >> p.penalty;
-    std::sort(a.begin(), a.end(), ahead);
+    std::ranges::sort(a, ahead);
     for (int i = 0; i < n; ++i) {
         if (i) std::cout << ' ';
         std::cout << a[i].id;

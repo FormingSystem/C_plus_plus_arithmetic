@@ -25,10 +25,10 @@ int main() {
         return true;
     };
 
-    long long lo = *std::max_element(weights.begin(), weights.end());
+    long long lo = std::ranges::max(weights);
     long long hi = std::accumulate(weights.begin(), weights.end(), 0LL);
     while (lo < hi) {
-        long long mid = lo + (hi - lo) / 2;
+        long long mid = std::midpoint(lo, hi);
         if (feasible(mid)) hi = mid;
         else lo = mid + 1;
     }

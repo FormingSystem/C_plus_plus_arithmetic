@@ -23,7 +23,7 @@ C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/q
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
-| 基础 · 连续存储与按下标查表 | [C43 原地删除指定值](../../P07_vector/vector/C43_原地删除指定值/题目.md)　[题解](../../P07_vector/vector/C43_原地删除指定值/题解.md) · [C++](../../P07_vector/vector/C43_原地删除指定值/C43.cpp) | 删除所有等于 x 的项，原地保留其余项的先后顺序。 | `a.erase(stop, a.end())` |
+| 基础 · 连续存储与按下标查表 | [C43 原地删除指定值](../../P07_vector/vector/C43_原地删除指定值/题目.md)　[题解](../../P07_vector/vector/C43_原地删除指定值/题解.md) · [C++](../../P07_vector/vector/C43_原地删除指定值/C43.cpp) | 删除所有等于 x 的项，原地保留其余项的先后顺序。 | `std::erase(a, x)` |
 | 基础 · 连续存储与按下标查表 | [C44 按输入顺序构建邻接表](../../P07_vector/vector/C44_按输入顺序构建邻接表/题目.md)　[题解](../../P07_vector/vector/C44_按输入顺序构建邻接表/题解.md) · [C++](../../P07_vector/vector/C44_按输入顺序构建邻接表/C44.cpp) | 有向边按起点分组，每组保留原始顺序、重边和自环。 | `graph[u].push_back(v)` |
 | 综合 · 多点对最短路 | [C10 Floyd多点对最短路](../../P07_vector/vector/C10_Floyd多点对最短路/题目.md)　[题解](../../P07_vector/vector/C10_Floyd多点对最短路/题解.md) · [C++](../../P07_vector/vector/C10_Floyd多点对最短路/C10.cpp) · [图解](../../P07_vector/vector/assets/C10.svg) | 小规模有向图边权非负，反复询问任意两点最短费用。 | `std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]` |
 | 综合 · 负权单源最短路与负环 | [C11 Bellman-Ford与负环](../../P07_vector/vector/C11_Bellman-Ford与负环/题目.md)　[题解](../../P07_vector/vector/C11_Bellman-Ford与负环/题解.md) · [C++](../../P07_vector/vector/C11_Bellman-Ford与负环/C11.cpp) · [图解](../../P07_vector/vector/assets/C11.svg) | 单源有负权，区分有限费用、不可达及可无限降低。 | `graph[e.from].push_back(e.to)、dist.swap(next)` |
@@ -43,7 +43,7 @@ C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/q
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
-| 基础 · 两个字段的次序 | [C41 坐标排序去重](../../P04_pair/C41_坐标排序去重/题目.md)　[题解](../../P04_pair/C41_坐标排序去重/题解.md) · [C++](../../P04_pair/C41_坐标排序去重/C41.cpp) | 按横纵坐标依次升序，重复位置只留一次。 | `std::sort(points.begin(), points.end())` |
+| 基础 · 两个字段的次序 | [C41 坐标排序去重](../../P04_pair/C41_坐标排序去重/题目.md)　[题解](../../P04_pair/C41_坐标排序去重/题解.md) · [C++](../../P04_pair/C41_坐标排序去重/C41.cpp) | 按横纵坐标依次升序，重复位置只留一次。 | `std::ranges::sort(points)、std::ranges::unique(points)` |
 | 进阶 · 按左端合并 | [C03 合并区间](../../P04_pair/C03_合并区间/题目.md)　[题解](../../P04_pair/C03_合并区间/题解.md) · [C++](../../P04_pair/C03_合并区间/C03.cpp) · [图解](../../P04_pair/assets/C03.svg) | 合并所有相交的闭区间，共用端点也要合并。 | `merged.emplace_back(l, r)、merged.back().second` |
 | 综合 · 按右端贪心 | [C42 区间最少放点](../../P04_pair/C42_区间最少放点/题目.md)　[题解](../../P04_pair/C42_区间最少放点/题解.md) · [C++](../../P04_pair/C42_区间最少放点/C42.cpp) | 每个闭区间都要命中，求最少的整数标记数。 | `segments.emplace_back(r, l)` |
 
@@ -86,7 +86,7 @@ C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/q
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
-| 进阶 · 交集去重 | [C27 集合交集去重](../../P06_set/set/C27_集合交集去重/题目.md)　[题解](../../P06_set/set/C27_集合交集去重/题解.md) · [C++](../../P06_set/set/C27_集合交集去重/C27.cpp) | 两批整数可重复，公共值按升序各输出一次。 | `left.find(x)、common.insert(x)` |
+| 进阶 · 交集去重 | [C27 集合交集去重](../../P06_set/set/C27_集合交集去重/题目.md)　[题解](../../P06_set/set/C27_集合交集去重/题解.md) · [C++](../../P06_set/set/C27_集合交集去重/C27.cpp) | 两批整数可重复，公共值按升序各输出一次。 | `left.contains(x)、common.insert(x)` |
 | 综合 · 按值连接相邻段 | [C28 最长连续整数序列](../../P06_set/set/C28_最长连续整数序列/题目.md)　[题解](../../P06_set/set/C28_最长连续整数序列/题解.md) · [C++](../../P06_set/set/C28_最长连续整数序列/C28.cpp) | 顺序不限，忽略重复，找连续整数值最多能有几个。 | `values.insert(x)、values.begin()` |
 
 ### [map](../../P05_map/map/README.md)
@@ -170,7 +170,7 @@ C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/q
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
-| 基础 · 相等项与主次关键字 | [C52 排序去重](../../P10_algorithm/sort/C52_排序去重/题目.md)　[题解](../../P10_algorithm/sort/C52_排序去重/题解.md) · [C++](../../P10_algorithm/sort/C52_排序去重/C52.cpp) | 把无序整数去重，按升序输出每个不同值。 | `std::unique(a.begin(), a.end())` |
+| 基础 · 相等项与主次关键字 | [C52 排序去重](../../P10_algorithm/sort/C52_排序去重/题目.md)　[题解](../../P10_algorithm/sort/C52_排序去重/题解.md) · [C++](../../P10_algorithm/sort/C52_排序去重/C52.cpp) | 把无序整数去重，按升序输出每个不同值。 | `std::ranges::sort(a)、std::ranges::unique(a)` |
 | 进阶 · 排序后从两端取值 | [C64 救生艇最少数量](../../P10_algorithm/sort/C64_救生艇最少数量/题目.md)　[题解](../../P10_algorithm/sort/C64_救生艇最少数量/题解.md) · [C++](../../P10_algorithm/sort/C64_救生艇最少数量/C64.cpp) | 每条船至多坐两人且有总重量上限，求运走所有人最少需要几条船。 | `std::sort(a.begin(), a.end())` |
 
 ### [lower_bound 与 upper_bound](../../P10_algorithm/lower_upper_bound/README.md)
@@ -179,7 +179,7 @@ C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/q
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
-| 基础 · 首末位置和区间计数 | [C53 有序数组的首末位置](../../P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题目.md)　[题解](../../P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题解.md) · [C++](../../P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/C53.cpp) | 在非递减数组里查找一个数的首次和末次出现位置。 | `std::equal_range(a.begin(), a.end(), x)` |
+| 基础 · 首末位置和区间计数 | [C53 有序数组的首末位置](../../P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题目.md)　[题解](../../P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题解.md) · [C++](../../P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/C53.cpp) | 在非递减数组里查找一个数的首次和末次出现位置。 | `std::ranges::equal_range(a, x)` |
 | 进阶 · 邻居与预算边界 | [C63 最近的有序数](../../P10_algorithm/lower_upper_bound/C63_最近的有序数/题目.md)　[题解](../../P10_algorithm/lower_upper_bound/C63_最近的有序数/题解.md) · [C++](../../P10_algorithm/lower_upper_bound/C63_最近的有序数/C63.cpp) | 对每次查询，在固定的升序表中找到距离最近的数。 | `std::lower_bound(a.begin(), a.end(), x)` |
 
 ### [min 与 max](../../P10_algorithm/min_max/README.md)
@@ -209,8 +209,8 @@ C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/q
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
-| 基础 · 只推进一步 | [C55 下一个更大的数](../../P10_algorithm/next_permutation/C55_下一个更大的数/题目.md)　[题解](../../P10_algorithm/next_permutation/C55_下一个更大的数/题解.md) · [C++](../../P10_algorithm/next_permutation/C55_下一个更大的数/C55.cpp) | 重排一个正整数的全部数字，求严格更大的最小结果。 | `std::next_permutation(s.begin(), s.end())` |
-| 进阶 · 枚举全部不同次序 | [C16 含重复字符的全排列](../../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md)　[题解](../../P10_algorithm/next_permutation/C16_含重复字符的全排列/题解.md) · [C++](../../P10_algorithm/next_permutation/C16_含重复字符的全排列/C16.cpp) · [图解](../../P10_algorithm/next_permutation/assets/C16.svg) | 按字典序输出所有不同的排列。 | `std::sort(s.begin(), s.end())、std::next_permutation(s.begin(), s.end())` |
+| 基础 · 只推进一步 | [C55 下一个更大的数](../../P10_algorithm/next_permutation/C55_下一个更大的数/题目.md)　[题解](../../P10_algorithm/next_permutation/C55_下一个更大的数/题解.md) · [C++](../../P10_algorithm/next_permutation/C55_下一个更大的数/C55.cpp) | 重排一个正整数的全部数字，求严格更大的最小结果。 | `std::ranges::next_permutation(s).found` |
+| 进阶 · 枚举全部不同次序 | [C16 含重复字符的全排列](../../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md)　[题解](../../P10_algorithm/next_permutation/C16_含重复字符的全排列/题解.md) · [C++](../../P10_algorithm/next_permutation/C16_含重复字符的全排列/C16.cpp) · [图解](../../P10_algorithm/next_permutation/assets/C16.svg) | 按字典序输出所有不同的排列。 | `std::ranges::sort(s)、std::ranges::next_permutation(s).found` |
 | 综合 · 评估每条候选路线 | [C56 最短巡回路线](../../P10_algorithm/next_permutation/C56_最短巡回路线/题目.md)　[题解](../../P10_algorithm/next_permutation/C56_最短巡回路线/题解.md) · [C++](../../P10_algorithm/next_permutation/C56_最短巡回路线/C56.cpp) | 从 1 号城市出发，每个其他城市恰好访问一次再返回 1，求最小总费用。 | `std::next_permutation(order.begin(), order.end())` |
 
 ### [list 与 unordered_map](../../P13_list/README.md)
