@@ -1,8 +1,8 @@
 # 64 道经典题 · 从接口到解法
 
-[首页](../../README.md)　·　[按接口学](../01_标准库/README.md)　·　[按题名找](../题库.md)　·　[图论与树](../图论.md)　·　[模拟卷](../03_模拟/README.md)
+[首页](../../README.md)　·　[按题意选方法](../选型与反例.md)　·　[按接口学](../01_标准库/README.md)　·　[按题名找](../题库.md)　·　[图论与树](../图论.md)　·　[模拟卷](../03_模拟/README.md)
 
-从每节的第一道题开始。能说明当前条件为什么成立，再往下做。难度按所在接口课的顺序标注，完整进阶题还包括[专项](../02_专项/README.md)和[模拟](../03_模拟/README.md)。
+本页只列经典题，难度沿用各接口课的标注。第一次学某个接口，点节标题看“接口起步”。若首题已是进阶，或从基础直接跳到综合，先回接口课补中间的例题。也可按题型练[专项](../02_专项/README.md)，再做[限时模拟](../03_模拟/README.md)。
 
 ## [cin 与 getline](../../P15_iostream/README.md)
 
@@ -15,14 +15,14 @@
 
 ## [vector](../../P07_vector/vector/README.md)
 
-数据是一次建好、批量修改，还是边改边查？
+C44 练的是存图。做完后，先用 [A14 迷宫最短路](../../P03_queue/queue/A14_迷宫最短路/题目.md) 练每步等价的搜索，再用 [A16 从仓库出发](../../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md) 练非负边权的单源最短路。回到 C10、C11 时，先看起点是否固定、边权能否为负。
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
 | 基础 · 连续存储与按下标查表 | [C43 原地删除指定值](../../P07_vector/vector/C43_原地删除指定值/题目.md)　[题解](../../P07_vector/vector/C43_原地删除指定值/题解.md) · [C++](../../P07_vector/vector/C43_原地删除指定值/C43.cpp) | 删除所有等于 x 的项，原地保留其余项的先后顺序。 | `a.erase(stop, a.end())` |
 | 基础 · 连续存储与按下标查表 | [C44 按输入顺序构建邻接表](../../P07_vector/vector/C44_按输入顺序构建邻接表/题目.md)　[题解](../../P07_vector/vector/C44_按输入顺序构建邻接表/题解.md) · [C++](../../P07_vector/vector/C44_按输入顺序构建邻接表/C44.cpp) | 有向边按起点分组，每组保留原始顺序、重边和自环。 | `graph[u].push_back(v)` |
-| 综合 · 动态区间与多轮松弛 | [C10 Floyd多点对最短路](../../P07_vector/vector/C10_Floyd多点对最短路/题目.md)　[题解](../../P07_vector/vector/C10_Floyd多点对最短路/题解.md) · [C++](../../P07_vector/vector/C10_Floyd多点对最短路/C10.cpp) · [图解](../../P07_vector/vector/assets/C10.svg) | 小规模有向图边权非负，反复询问任意两点最短费用。 | `std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]` |
-| 综合 · 动态区间与多轮松弛 | [C11 Bellman-Ford与负环](../../P07_vector/vector/C11_Bellman-Ford与负环/题目.md)　[题解](../../P07_vector/vector/C11_Bellman-Ford与负环/题解.md) · [C++](../../P07_vector/vector/C11_Bellman-Ford与负环/C11.cpp) · [图解](../../P07_vector/vector/assets/C11.svg) | 单源有负权，区分有限费用、不可达及可无限降低。 | `graph[e.from].push_back(e.to)、dist.swap(next)` |
+| 综合 · 多点对最短路 | [C10 Floyd多点对最短路](../../P07_vector/vector/C10_Floyd多点对最短路/题目.md)　[题解](../../P07_vector/vector/C10_Floyd多点对最短路/题解.md) · [C++](../../P07_vector/vector/C10_Floyd多点对最短路/C10.cpp) · [图解](../../P07_vector/vector/assets/C10.svg) | 小规模有向图边权非负，反复询问任意两点最短费用。 | `std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]` |
+| 综合 · 负权单源最短路与负环 | [C11 Bellman-Ford与负环](../../P07_vector/vector/C11_Bellman-Ford与负环/题目.md)　[题解](../../P07_vector/vector/C11_Bellman-Ford与负环/题解.md) · [C++](../../P07_vector/vector/C11_Bellman-Ford与负环/C11.cpp) · [图解](../../P07_vector/vector/assets/C11.svg) | 单源有负权，区分有限费用、不可达及可无限降低。 | `graph[e.from].push_back(e.to)、dist.swap(next)` |
 
 ## [array](../../P08_array/README.md)
 
@@ -74,7 +74,7 @@
 
 ## [set](../../P06_set/set/README.md)
 
-重复出现还会改变答案吗？
+先在 [set 接口起步](../../P06_set/set/README.md#接口起步) 里试着插入两个相同的值。第二次插入时，返回值的 `second` 和集合大小各是什么？再想 C27 中两组数据都出现多次的值应输出几次。
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
@@ -131,7 +131,7 @@
 | 进阶 · 按层扩散与计数 | [C08 腐烂的橘子](../../P03_queue/queue/C08_腐烂的橘子/题目.md)　[题解](../../P03_queue/queue/C08_腐烂的橘子/题解.md) · [C++](../../P03_queue/queue/C08_腐烂的橘子/C08.cpp) · [图解](../../P03_queue/queue/assets/C08.svg) | 多个源同时向四周传播，求全部变坏的最早分钟数。 | `q.size()、q.emplace(x, y)` |
 | 进阶 · 按层扩散与计数 | [C33 无权图最短路径计数](../../P03_queue/queue/C33_无权图最短路径计数/题目.md)　[题解](../../P03_queue/queue/C33_无权图最短路径计数/题解.md) · [C++](../../P03_queue/queue/C33_无权图最短路径计数/C33.cpp) | 无权图上求从同一起点到各点的最短路线条数。 | `q.push(v)、q.front()、q.pop()` |
 | 进阶 · 按层扩散与计数 | [C09 二分图判定](../../P03_queue/queue/C09_二分图判定/题目.md)　[题解](../../P03_queue/queue/C09_二分图判定/题解.md) · [C++](../../P03_queue/queue/C09_二分图判定/C09.cpp) · [图解](../../P03_queue/queue/assets/C09.svg) | 每条无向边要求两端分属不同组，判断能否满足。 | `q.front()、q.push(v)` |
-| 综合 · 给节点补充状态 | [C12 树的直径](../../P03_queue/queue/C12_树的直径/题目.md)　[题解](../../P03_queue/queue/C12_树的直径/题解.md) · [C++](../../P03_queue/queue/C12_树的直径/C12.cpp) · [图解](../../P03_queue/queue/assets/C12.svg) | 无权树上最远的两点相隔几条边。 | `q.push(start)、q.front()` |
+| 综合 · 树上两遍 BFS | [C12 树的直径](../../P03_queue/queue/C12_树的直径/题目.md)　[题解](../../P03_queue/queue/C12_树的直径/题解.md) · [C++](../../P03_queue/queue/C12_树的直径/C12.cpp) · [图解](../../P03_queue/queue/assets/C12.svg) | 无权树上最远的两点相隔几条边。 | `q.push(start)、q.front()` |
 
 ## [deque](../../P03_queue/deque/README.md)
 
@@ -180,9 +180,9 @@
 | 进阶 · 以当前位置结尾的最优和 | [C02 最大子数组和](../../P10_algorithm/min_max/C02_最大子数组和/题目.md)　[题解](../../P10_algorithm/min_max/C02_最大子数组和/题解.md) · [C++](../../P10_algorithm/min_max/C02_最大子数组和/C02.cpp) · [图解](../../P10_algorithm/min_max/assets/C02.svg) | 求一段非空连续区间的最大和，允许全部为负。 | `max(x, ending + x)、max(best, ending)` |
 | 综合 · 两侧边界 | [C04 接雨水](../../P10_algorithm/min_max/C04_接雨水/题目.md)　[题解](../../P10_algorithm/min_max/C04_接雨水/题解.md) · [C++](../../P10_algorithm/min_max/C04_接雨水/C04.cpp) · [图解](../../P10_algorithm/min_max/assets/C04.svg) | 单位宽的柱间下雨后能留下多少水。 | `max(leftMax, h[left])、max(rightMax, h[right])` |
 
-## [accumulate 与 iota](../../P11_numeric/README.md)
+## [gcd、accumulate 与 iota](../../P11_numeric/README.md)
 
-累加器保存的是和、公约数，还是给另一算法的初值？
+求和、求最大公约数，还是填入连续编号？
 
 | 题型 | 题面、解答与程序 | 题目要求 | 关键接口 |
 |---|---|---|---|
