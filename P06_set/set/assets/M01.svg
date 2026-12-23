@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="399" viewBox="0 0 740 399" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="M01-title M01-desc">
+  <title id="M01-title">set 插入是否成功，决定本条签到是否重复</title>
+  <desc id="M01-desc">样例一的七个编号统一为小写。第三条 a7 与第一条重复，第一次插入失败锁定位置 3。之后记录仍然继续插入，y-2 和 y-02 分别占一个键。最终共 4 人，首次重复位置 3。</desc>
+  <defs>
+    <marker id="M01-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
+    <marker id="M01-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
+  </defs>
+  <rect width="740" height="399" fill="#fff"/>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">第 3 条已经重复，为什么还要继续读？</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">seen.insert(id).second</text>
+  <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="75" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">签到位置</text>
+  <text x="21" y="108" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">原编号</text>
+  <text x="21" y="173" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">统一小写</text>
+  <text x="21" y="221" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">插入成功？</text>
+  <text x="21" y="271" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">不同人数</text>
+  <text x="21" y="316" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">首次重复</text>
+  <text x="160" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">1</text>
+  <rect x="125" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="160" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">A7</text>
+  <path d="M160 123 L160 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="125" y="149" width="70" height="36" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="160" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">a7</text>
+  <text x="160" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">true</text>
+  <text x="160" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">1</text>
+  <text x="160" y="316" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">0</text>
+  <text x="246" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">2</text>
+  <rect x="211" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="246" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">bx</text>
+  <path d="M246 123 L246 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="211" y="149" width="70" height="36" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="246" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">bx</text>
+  <text x="246" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">true</text>
+  <text x="246" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">2</text>
+  <text x="246" y="316" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">0</text>
+  <path d="M186 265 L221 265" fill="none" stroke="#006B5D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-006B5D)"/>
+  <text x="332" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">3</text>
+  <rect x="297" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="332" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">a7</text>
+  <path d="M332 123 L332 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="297" y="149" width="70" height="36" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="332" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#9E5206">a7</text>
+  <text x="332" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#9E5206">false</text>
+  <text x="332" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">2</text>
+  <rect x="302" y="293" width="60" height="34" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="332" y="316" text-anchor="middle" font-size="17" font-weight="700" fill="#9E5206">3</text>
+  <text x="418" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">4</text>
+  <rect x="383" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="418" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">BX</text>
+  <path d="M418 123 L418 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="383" y="149" width="70" height="36" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="418" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#9E5206">bx</text>
+  <text x="418" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#9E5206">false</text>
+  <text x="418" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">2</text>
+  <text x="418" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#9E5206">3</text>
+  <path d="M367 310 L396 310" fill="none" stroke="#9E5206" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="504" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">5</text>
+  <rect x="469" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="504" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">Y-2</text>
+  <path d="M504 123 L504 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="469" y="149" width="70" height="36" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="504" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">y-2</text>
+  <text x="504" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">true</text>
+  <text x="504" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">3</text>
+  <text x="504" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#9E5206">3</text>
+  <path d="M444 265 L479 265" fill="none" stroke="#006B5D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-006B5D)"/>
+  <path d="M453 310 L482 310" fill="none" stroke="#9E5206" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="590" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">6</text>
+  <rect x="555" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="590" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">y-02</text>
+  <path d="M590 123 L590 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="555" y="149" width="70" height="36" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="590" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">y-02</text>
+  <text x="590" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">true</text>
+  <text x="590" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">4</text>
+  <text x="590" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#9E5206">3</text>
+  <path d="M530 265 L565 265" fill="none" stroke="#006B5D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-006B5D)"/>
+  <path d="M539 310 L568 310" fill="none" stroke="#9E5206" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="676" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">7</text>
+  <rect x="641" y="84" width="70" height="36" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="676" y="108" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">Y-2</text>
+  <path d="M676 123 L676 144" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#M01-50667C)"/>
+  <rect x="641" y="149" width="70" height="36" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="676" y="173" text-anchor="middle" font-size="17" font-weight="700" fill="#9E5206">y-2</text>
+  <text x="676" y="221" text-anchor="middle" font-size="16" font-weight="600" fill="#9E5206">false</text>
+  <text x="676" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">4</text>
+  <text x="676" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#9E5206">3</text>
+  <path d="M625 310 L654 310" fill="none" stroke="#9E5206" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M22 240 L718 240" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 345 L718 345" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="378" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">第 5、6 条都插入成功，连字符和前导零均保留。</text>
+  <text x="714" y="378" text-anchor="end" font-size="18" font-weight="700" fill="#006B5D">输出  4 3</text>
+</svg>

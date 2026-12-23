@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="313" viewBox="0 0 720 313" role="img" aria-labelledby="A22t A22d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="A22t">A22 · Kruskal · 每次只连接两个不同的分量</title>
+<desc id="A22d">工程报价1和2先后接通1、2、3，跳过3后选5，总费8。</desc>
+<rect x="1" y="1" width="718" height="311" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">A22</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">Kruskal · 每次只连接两个不同的分量</text>
+<path d="M80 109 L207 109" fill="none" stroke="#007664" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="133.5" y="97" width="20" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="143.5" y="115" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<path d="M229 131 L229 195" fill="none" stroke="#007664" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="219" y="151" width="20" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="229" y="169" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">2</text>
+<path d="M207 217 L80 217" fill="none" stroke="#007664" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="133.5" y="205" width="20" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="143.5" y="223" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">5</text>
+<path d="M77 121 L210 205" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="133.5" y="151" width="20" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="143.5" y="169" fill="#435e74" font-size="17" font-weight="650" text-anchor="middle">3</text>
+<path d="M58 131 L58 195" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="48" y="151" width="20" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="58" y="169" fill="#435e74" font-size="17" font-weight="650" text-anchor="middle">9</text>
+<path d="M73 92 Q146 34 214 92" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="135" y="52" width="20" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="145" y="70" fill="#435e74" font-size="17" font-weight="650" text-anchor="middle">8</text>
+<circle cx="58" cy="109" r="21" stroke="#007664" stroke-width="2.4" fill="#d9f5ea"/>
+<text x="58" y="115" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<circle cx="229" cy="109" r="21" stroke="#007664" stroke-width="2.4" fill="#d9f5ea"/>
+<text x="229" y="115" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<circle cx="229" cy="217" r="21" stroke="#007664" stroke-width="2.4" fill="#d9f5ea"/>
+<text x="229" y="223" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<circle cx="58" cy="217" r="21" stroke="#007664" stroke-width="2.4" fill="#d9f5ea"/>
+<text x="58" y="223" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">4</text>
+<text x="308" y="82" fill="#102d46" font-size="17" font-weight="700" text-anchor="start">先按 (费用, u, v) 排序</text>
+<text x="308" y="107" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">实线取 1—2 和 2—3，已接通三个点。</text>
+<text x="308" y="141" fill="#9f4706" font-size="17" font-weight="700" text-anchor="start">报价 3 · 两端都在同一分量</text>
+<text x="308" y="166" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">加上 1—3 会形成环，跳过。</text>
+<text x="308" y="200" fill="#007664" font-size="17" font-weight="700" text-anchor="start">报价 5 · 接入 4 号点</text>
+<text x="308" y="225" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">选满 3 条边，剩下的高价工程不必选。</text>
+<rect x="16" y="260" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="286" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">4 个顶点，选中 3 条实线。最低总费用为 1 + 2 + 5 = 8。</text>
+</svg>

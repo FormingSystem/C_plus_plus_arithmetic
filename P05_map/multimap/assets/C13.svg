@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259" viewBox="0 0 720 259" role="img" aria-labelledby="C13t C13d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C13t">C13 · equal_range(2) · 同一个键下保留每次报名</title>
+<desc id="C13d">课程1有两条记录，课程2有三条。第二个迭代器恰好指向end。</desc>
+<rect x="1" y="1" width="718" height="257" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C13</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">equal_range(2) · 同一个键下保留每次报名</text>
+<text x="26" y="93" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">课程号</text>
+<text x="26" y="146" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">学员号</text>
+<rect x="125" y="66" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="166" y="93" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<rect x="211" y="66" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="252" y="93" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<rect x="297" y="66" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="338" y="93" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<rect x="383" y="66" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="424" y="93" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<rect x="469" y="66" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="510" y="93" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<rect x="125" y="119" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="166" y="146" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">9</text>
+<rect x="211" y="119" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="252" y="146" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">7</text>
+<rect x="297" y="119" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="338" y="146" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">30</text>
+<rect x="383" y="119" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="424" y="146" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">10</text>
+<rect x="469" y="119" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="510" y="146" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">30</text>
+<path d="M292 59 L292 169" fill="none" stroke="#007664" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M554 59 L554 169" fill="none" stroke="#9f4706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="292" y="188" fill="#007664" font-size="17" font-weight="500" text-anchor="middle">first</text>
+<text x="561" y="188" fill="#9f4706" font-size="17" font-weight="500" text-anchor="middle">last = end()</text>
+<rect x="16" y="206" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="232" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">从 first 走到 last 之前，依次读出 30、10、30。共 3 条，重复报名也要保留。</text>
+</svg>

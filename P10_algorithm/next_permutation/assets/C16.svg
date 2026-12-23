@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="246" viewBox="0 0 720 246" role="img" aria-labelledby="C16t C16d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C16t">C16 · next_permutation · 当前排列的下一种是什么？</title>
+<desc id="C16d">先对baa升序排序，再依次输出aab、aba、baa。</desc>
+<defs>
+<marker id="C16007664" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#007664"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="244" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C16</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">next_permutation · 当前排列的下一种是什么？</text>
+<rect x="35" y="98" width="50" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="60" y="125" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">a</text>
+<rect x="89" y="98" width="50" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="114" y="125" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">a</text>
+<rect x="143" y="98" width="50" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="168" y="125" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">b</text>
+<text x="114" y="79" fill="#102d46" font-size="17" font-weight="500" text-anchor="middle">先排序</text>
+<path d="M205 119 L252 119" fill="none" stroke="#007664" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#C16007664)"/>
+<rect x="268" y="98" width="50" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="293" y="125" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">a</text>
+<rect x="322" y="98" width="50" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="347" y="125" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">b</text>
+<rect x="376" y="98" width="50" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="401" y="125" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">a</text>
+<text x="347" y="79" fill="#102d46" font-size="17" font-weight="500" text-anchor="middle">第一次成功</text>
+<path d="M438 119 L485 119" fill="none" stroke="#007664" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#C16007664)"/>
+<rect x="501" y="98" width="50" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="526" y="125" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">b</text>
+<rect x="555" y="98" width="50" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="580" y="125" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">a</text>
+<rect x="609" y="98" width="50" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="634" y="125" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">a</text>
+<text x="580" y="79" fill="#102d46" font-size="17" font-weight="500" text-anchor="middle">第二次成功</text>
+<text x="360" y="173" fill="#102d46" font-size="17" font-weight="500" text-anchor="middle">两个 a 不可区分。最后一次调用返回 false，序列恢复到 aab。</text>
+<rect x="16" y="193" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="219" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">先输出，再尝试生成下一个排列。三种排列各输出一次。</text>
+</svg>

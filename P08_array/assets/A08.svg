@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="405" viewBox="0 0 740 405" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A08-title A08-desc">
+  <title id="A08-title">abba 的窗口左端只能向右移动</title>
+  <desc id="A08-desc">四轮窗口依次为 a、ab、b、ba。第二个 b 迫使左端从 0 变到 2。读到最后一个 a 时，它的上次位置 0 已在窗口之外，左端留在 2。若退到 1 就会错误地包含两个 b。</desc>
+  <defs>
+    <marker id="A08-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
+  </defs>
+  <rect width="740" height="405" fill="#fff"/>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">读到最后一个 a，左端还能退回去吗？</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">abba  ·  下标从 0 开始</text>
+  <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">右端 r</text>
+  <text x="147" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">0</text>
+  <text x="220" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">1</text>
+  <text x="293" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">2</text>
+  <text x="366" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">3</text>
+  <text x="425" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">左端更新</text>
+  <text x="675" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">长度</text>
+  <text x="52" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">0</text>
+  <rect x="114" y="87" width="66" height="44" rx="7" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="147" y="115" text-anchor="middle" font-size="19" font-weight="700" fill="#155FA3">a</text>
+  <path d="M138 123 L156 123" fill="none" stroke="#155FA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="191" y="90" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="220" y="115" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">b</text>
+  <rect x="264" y="90" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="293" y="115" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">b</text>
+  <rect x="337" y="90" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="366" y="115" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
+  <text x="425" y="115" text-anchor="start" font-size="17" font-weight="500" fill="#15304B">max(0, 0) = 0</text>
+  <text x="675" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#15304B">1</text>
+  <text x="52" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">1</text>
+  <rect x="114" y="147" width="139" height="44" rx="7" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="147" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#006B5D">a</text>
+  <text x="220" y="175" text-anchor="middle" font-size="19" font-weight="700" fill="#155FA3">b</text>
+  <path d="M211 183 L229 183" fill="none" stroke="#155FA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="264" y="150" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="293" y="175" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">b</text>
+  <rect x="337" y="150" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="366" y="175" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
+  <text x="425" y="175" text-anchor="start" font-size="17" font-weight="500" fill="#15304B">max(0, 0) = 0</text>
+  <text x="675" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#15304B">2</text>
+  <text x="52" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">2</text>
+  <rect x="260" y="207" width="66" height="44" rx="7" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <rect x="118" y="210" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="147" y="235" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
+  <rect x="191" y="210" width="58" height="38" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="220" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#9E5206">b</text>
+  <text x="293" y="235" text-anchor="middle" font-size="19" font-weight="700" fill="#155FA3">b</text>
+  <path d="M284 243 L302 243" fill="none" stroke="#155FA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="337" y="210" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="366" y="235" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
+  <text x="425" y="235" text-anchor="start" font-size="17" font-weight="700" fill="#006B5D">max(0, 2) = 2</text>
+  <text x="675" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#15304B">1</text>
+  <text x="52" y="295" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">3</text>
+  <rect x="260" y="267" width="139" height="44" rx="7" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <rect x="118" y="270" width="58" height="38" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="147" y="295" text-anchor="middle" font-size="18" font-weight="700" fill="#9E5206">a</text>
+  <rect x="191" y="270" width="58" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="220" y="295" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">b</text>
+  <text x="293" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#006B5D">b</text>
+  <text x="366" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#155FA3">a</text>
+  <path d="M357 303 L375 303" fill="none" stroke="#155FA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="425" y="295" text-anchor="start" font-size="17" font-weight="700" fill="#006B5D">max(2, 1) = 2</text>
+  <text x="675" y="295" text-anchor="middle" font-size="18" font-weight="700" fill="#15304B">2</text>
+  <path d="M114 193 v6 H260" fill="none" stroke="#006B5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A08-006B5D)"/>
+  <path d="M22 324 L718 324" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="22" y="366" text-anchor="start" font-size="16" font-weight="700" fill="#9E5206">若回退</text>
+  <rect x="187" y="339" width="212" height="42" rx="7" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="147" y="366" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
+  <text x="220" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#9E5206">b</text>
+  <text x="293" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#9E5206">b</text>
+  <text x="366" y="366" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
+  <path d="M220 378 v9 H293 v-9" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="425" y="366" text-anchor="start" font-size="17" font-weight="600" fill="#9E5206">left = 1，两个 b 同时在窗内</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="395" viewBox="0 0 740 395" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A01-title A01-desc">
+  <title id="A01-title">从原文中提取小写检索词</title>
+  <desc id="A01-desc">样例一整行只保留字母和数字，先后形成 c、17、map、map、b2b 五个词。多个分隔符仅把待补空格标志设为真，等下一个词开始时一次性补空格。</desc>
+  <defs>
+    <marker id="A01-9E5206" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9E5206"/></marker>
+    <marker id="A01-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
+  </defs>
+  <rect width="740" height="395" fill="#fff"/>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">连续两个加号，为什么只输出一个空格？</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">· 表示一个空格</text>
+  <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="89" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">输入分组</text>
+  <text x="18" y="148" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">isalnum</text>
+  <text x="18" y="202" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">待补空格</text>
+  <text x="18" y="259" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">新增输出</text>
+  <rect x="114.5" y="63" width="55" height="40" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="142" y="89" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">··</text>
+  <path d="M142 108 L142 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="142" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <text x="142" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <text x="142" y="259" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">—</text>
+  <rect x="175.5" y="63" width="55" height="40" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="203" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">C</text>
+  <path d="M203 108 L203 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="203" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">是</text>
+  <text x="203" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <rect x="174.5" y="234" width="57" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="203" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">c</text>
+  <rect x="236.5" y="63" width="55" height="40" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="264" y="89" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">++</text>
+  <path d="M264 108 L264 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="264" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <rect x="240" y="179" width="48" height="34" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="264" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">是</text>
+  <text x="264" y="259" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">—</text>
+  <rect x="297.5" y="63" width="55" height="40" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="325" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">17</text>
+  <path d="M325 108 L325 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="325" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">是</text>
+  <text x="325" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <path d="M264 216 V224 H325 V231" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-9E5206)"/>
+  <rect x="296.5" y="234" width="57" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="325" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">·17</text>
+  <rect x="358.5" y="63" width="55" height="40" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="386" y="89" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">,·</text>
+  <path d="M386 108 L386 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="386" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <rect x="362" y="179" width="48" height="34" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="386" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">是</text>
+  <text x="386" y="259" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">—</text>
+  <rect x="419.5" y="63" width="55" height="40" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="447" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">Map</text>
+  <path d="M447 108 L447 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="447" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">是</text>
+  <text x="447" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <path d="M386 216 V224 H447 V231" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-9E5206)"/>
+  <rect x="418.5" y="234" width="57" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="447" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">·map</text>
+  <rect x="480.5" y="63" width="55" height="40" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="508" y="89" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">__</text>
+  <path d="M508 108 L508 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="508" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <rect x="484" y="179" width="48" height="34" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="508" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">是</text>
+  <text x="508" y="259" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">—</text>
+  <rect x="541.5" y="63" width="55" height="40" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="569" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">map</text>
+  <path d="M569 108 L569 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="569" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">是</text>
+  <text x="569" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <path d="M508 216 V224 H569 V231" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-9E5206)"/>
+  <rect x="540.5" y="234" width="57" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="569" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">·map</text>
+  <rect x="602.5" y="63" width="55" height="40" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="630" y="89" text-anchor="middle" font-size="17" font-weight="400" fill="#50667C">!··</text>
+  <path d="M630 108 L630 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="630" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <rect x="606" y="179" width="48" height="34" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="630" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">是</text>
+  <text x="630" y="259" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">—</text>
+  <rect x="663.5" y="63" width="55" height="40" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="691" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#155FA3">B2B</text>
+  <path d="M691 108 L691 121" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-50667C)"/>
+  <text x="691" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">是</text>
+  <text x="691" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">否</text>
+  <path d="M630 216 V224 H691 V231" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A01-9E5206)"/>
+  <rect x="662.5" y="234" width="57" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="691" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">·b2b</text>
+  <path d="M20 290 L720 290" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="322" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">字母和数字逐个经 tolower 追加。开头还没有词，空格不会触发分隔。</text>
+  <text x="20" y="367" text-anchor="start" font-size="17" font-weight="700" fill="#15304B">最终输出</text>
+  <rect x="127" y="339" width="588" height="43" rx="6" fill="#DDF6EE" stroke="none" stroke-width="0"/>
+  <text x="421" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#006B5D">c 17 map map b2b</text>
+</svg>

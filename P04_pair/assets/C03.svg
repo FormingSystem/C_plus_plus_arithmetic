@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="343" viewBox="0 0 720 343" role="img" aria-labelledby="C03t C03d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C03t">C03 · 先按左端点排序，再和当前右端点比较</title>
+<desc id="C03d">闭区间在5和7相接，归并为1至9。10至12保持独立。</desc>
+<rect x="1" y="1" width="718" height="341" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C03</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">先按左端点排序，再和当前右端点比较</text>
+<text x="165" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">1</text>
+<path d="M165 88 L165 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="211" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">2</text>
+<path d="M211 88 L211 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="257" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">3</text>
+<path d="M257 88 L257 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="303" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">4</text>
+<path d="M303 88 L303 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="349" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">5</text>
+<path d="M349 88 L349 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="395" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">6</text>
+<path d="M395 88 L395 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="441" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">7</text>
+<path d="M441 88 L441 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="487" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">8</text>
+<path d="M487 88 L487 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="533" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">9</text>
+<path d="M533 88 L533 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="579" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">10</text>
+<path d="M579 88 L579 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="625" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">11</text>
+<path d="M625 88 L625 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="671" y="76" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">12</text>
+<path d="M671 88 L671 270" fill="none" stroke="#b8cad9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="36" y="104" fill="#2257a0" font-size="17" font-weight="500" text-anchor="start">[1, 4]</text>
+<path d="M165 98 L303 98" fill="none" stroke="#2257a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="160" y="93" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<rect x="298" y="93" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<text x="36" y="128" fill="#2257a0" font-size="17" font-weight="500" text-anchor="start">[2, 2]</text>
+<path d="M211 122 L211 122" fill="none" stroke="#2257a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="206" y="117" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<rect x="206" y="117" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<text x="36" y="152" fill="#2257a0" font-size="17" font-weight="500" text-anchor="start">[3, 5]</text>
+<path d="M257 146 L349 146" fill="none" stroke="#2257a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="252" y="141" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<rect x="344" y="141" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<text x="36" y="176" fill="#2257a0" font-size="17" font-weight="500" text-anchor="start">[5, 7]</text>
+<path d="M349 170 L441 170" fill="none" stroke="#2257a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="344" y="165" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="165" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<text x="36" y="200" fill="#2257a0" font-size="17" font-weight="500" text-anchor="start">[7, 9]</text>
+<path d="M441 194 L533 194" fill="none" stroke="#2257a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436" y="189" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<rect x="528" y="189" width="10" height="10" rx="5" fill="#2257a0" stroke="none" stroke-width="1.5"/>
+<text x="36" y="224" fill="#9f4706" font-size="17" font-weight="500" text-anchor="start">[10, 12]</text>
+<path d="M579 218 L671 218" fill="none" stroke="#9f4706" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="574" y="213" width="10" height="10" rx="5" fill="#9f4706" stroke="none" stroke-width="1.5"/>
+<rect x="666" y="213" width="10" height="10" rx="5" fill="#9f4706" stroke="none" stroke-width="1.5"/>
+<text x="36" y="265" fill="#007664" font-size="17" font-weight="700" text-anchor="start">合并后</text>
+<path d="M165 259 L533 259" fill="none" stroke="#007664" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="314" y="247" width="70" height="24" rx="5" fill="#d9f5ea" stroke="none" stroke-width="1.5"/>
+<text x="349" y="265" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">[1, 9]</text>
+<path d="M579 259 L671 259" fill="none" stroke="#007664" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="580" y="247" width="90" height="24" rx="5" fill="#d9f5ea" stroke="none" stroke-width="1.5"/>
+<text x="625" y="265" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">[10, 12]</text>
+<rect x="16" y="290" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="316" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">左端点 5 等于当前右端点 5，可以合并。10 大于 9，另开一段。</text>
+</svg>

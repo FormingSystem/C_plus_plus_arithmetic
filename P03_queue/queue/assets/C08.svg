@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="C08t C08d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C08t">C08 · 多源 BFS · 哪个橘子最后变坏？</title>
+<desc id="C08d">两个源点从第0分钟同时出发，最后一格距离为4。</desc>
+<rect x="1" y="1" width="718" height="298" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C08</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">多源 BFS · 哪个橘子最后变坏？</text>
+<rect x="48" y="73" width="49" height="42" rx="5" fill="#ffedce" stroke="#9f4706" stroke-width="1"/>
+<text x="72" y="100" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">0</text>
+<rect x="102" y="73" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="126" y="100" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<rect x="156" y="73" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="180" y="100" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<rect x="210" y="73" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="234" y="100" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<rect x="264" y="73" width="49" height="42" rx="5" fill="#ffedce" stroke="#9f4706" stroke-width="1"/>
+<text x="288" y="100" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">0</text>
+<rect x="48" y="120" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="72" y="147" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<rect x="102" y="120" width="49" height="42" rx="5" fill="#f1f5f9" stroke="#435e74" stroke-width="1"/>
+<text x="126" y="147" fill="#435e74" font-size="19" font-weight="700" text-anchor="middle">×</text>
+<rect x="156" y="120" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="180" y="147" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<rect x="210" y="120" width="49" height="42" rx="5" fill="#f1f5f9" stroke="#435e74" stroke-width="1"/>
+<text x="234" y="147" fill="#435e74" font-size="19" font-weight="700" text-anchor="middle">×</text>
+<rect x="264" y="120" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="288" y="147" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<rect x="48" y="167" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="72" y="194" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<rect x="102" y="167" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="126" y="194" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<rect x="156" y="167" width="49" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1"/>
+<text x="180" y="194" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">4</text>
+<rect x="210" y="167" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="234" y="194" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<rect x="264" y="167" width="49" height="42" rx="5" fill="#dfedff" stroke="#2257a0" stroke-width="1"/>
+<text x="288" y="194" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<text x="362" y="79" fill="#9f4706" font-size="17" font-weight="700" text-anchor="start">0 分钟 · 两个源同时入队</text>
+<text x="362" y="104" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">数字是首次变坏的分钟，× 是空格。</text>
+<text x="362" y="138" fill="#2257a0" font-size="17" font-weight="700" text-anchor="start">1 分钟 · 两边各向外扩一圈</text>
+<text x="362" y="163" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">新格入队即标记，避免重复。</text>
+<text x="362" y="197" fill="#007664" font-size="17" font-weight="700" text-anchor="start">4 分钟 · 下排中间格</text>
+<text x="362" y="222" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">离最近的源也要走 4 步。</text>
+<rect x="16" y="247" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="273" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">所有新鲜橘子都已到达，取最晚时间 4。若仍有遗漏则返回 −1。</text>
+</svg>

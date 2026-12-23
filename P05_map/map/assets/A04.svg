@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="409" viewBox="0 0 740 409" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A04-title A04-desc">
+  <title id="A04-title">查补数，再保存最早下标</title>
+  <desc id="A04-desc">目标是 9。前两个数 4 和 2 登记后，第三个数仍是 2，查 7 失败，try_emplace 保留第一次出现的位置 2。读到第四个数 7，查 2 得到位置 2，直接返回 2 和 4。</desc>
+  <defs>
+    <marker id="A04-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
+    <marker id="A04-9E5206" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9E5206"/></marker>
+    <marker id="A04-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
+  </defs>
+  <rect width="740" height="409" fill="#fff"/>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">两个 2 都能和 7 配对，应该选谁？</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">目标 T = 9</text>
+  <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">位置 j</text>
+  <text x="21" y="114" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">输入 x</text>
+  <text x="171" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">1</text>
+  <rect x="135" y="89" width="72" height="38" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="171" y="114" text-anchor="middle" font-size="18" font-weight="500" fill="#15304B">4</text>
+  <text x="267" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">2</text>
+  <rect x="231" y="89" width="72" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="267" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">2</text>
+  <text x="363" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">3</text>
+  <rect x="327" y="89" width="72" height="38" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="363" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#9E5206">2</text>
+  <text x="459" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">4</text>
+  <rect x="423" y="89" width="72" height="38" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="459" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">7</text>
+  <text x="555" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">5</text>
+  <rect x="519" y="89" width="72" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="555" y="114" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">5</text>
+  <text x="651" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">6</text>
+  <rect x="615" y="89" width="72" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
+  <text x="651" y="114" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">7</text>
+  <path d="M267 132 v10 H459 v-10" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="169" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">前两步已登记 4 → 1 和 2 → 2，键是数值，右边是首次出现的位置。</text>
+  <path d="M21 184 L719 184" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="215" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">当前数</text>
+  <text x="257" y="215" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">先查  T − x</text>
+  <text x="551" y="215" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">按查询结果决定下一步</text>
+  <rect x="21" y="230" width="114" height="42" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="78" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">j = 3，x = 2</text>
+  <path d="M142 251 L175 251" fill="none" stroke="#50667C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-50667C)"/>
+  <rect x="184" y="230" width="148" height="42" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="258" y="257" text-anchor="middle" font-size="16" font-weight="500" fill="#15304B">find(7) 未找到</text>
+  <path d="M339 251 L376 251" fill="none" stroke="#9E5206" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-9E5206)"/>
+  <rect x="21" y="302" width="114" height="42" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
+  <text x="78" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#155FA3">j = 4，x = 7</text>
+  <path d="M142 323 L175 323" fill="none" stroke="#50667C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-50667C)"/>
+  <rect x="184" y="302" width="148" height="42" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="258" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">find(2) 命中</text>
+  <path d="M339 323 L376 323" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-006B5D)"/>
+  <rect x="384.5" y="230" width="183" height="42" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
+  <text x="476" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">try_emplace(2, 3)</text>
+  <rect x="384.5" y="302" width="183" height="42" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
+  <text x="476" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">取得最早位置 2</text>
+  <path d="M575 251 L597 251" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-9E5206)"/>
+  <path d="M575 323 L597 323" fill="none" stroke="#006B5D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-006B5D)"/>
+  <text x="660" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">保留 2 → 2</text>
+  <text x="660" y="329" text-anchor="middle" font-size="17" font-weight="700" fill="#006B5D">输出 2 4</text>
+  <path d="M21 362 L719 362" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="389" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">先命中的右端是 4。若第三步覆盖旧位置，就会错选第 3、4 项。</text>
+</svg>

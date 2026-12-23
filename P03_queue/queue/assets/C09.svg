@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="311" viewBox="0 0 720 311" role="img" aria-labelledby="C09t C09d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C09t">C09 · 二分图 · 每条边的两端能否分到不同组？</title>
+<desc id="C09d">方环可以交替染色，三角形的两名邻居会同色。独立边也要另起搜索。</desc>
+<rect x="1" y="1" width="718" height="309" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C09</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">二分图 · 每条边的两端能否分到不同组？</text>
+<path d="M350 65 L350 238" fill="none" stroke="#b8cad9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 105 L155 105" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 127 L66 179" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 201 L155 201" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177 179 L177 127" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274 127 L274 179" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M401 127 L401 179" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M558 118 L519 182" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580 118 L619 182" fill="none" stroke="#435e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530 201 L608 201" fill="none" stroke="#a12c40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="547" y="189" width="44" height="24" rx="5" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="569" y="207" fill="#a12c40" font-size="17" font-weight="650" text-anchor="middle">冲突</text>
+<circle cx="66" cy="105" r="21" stroke="#2257a0" stroke-width="2.4" fill="#dfedff"/>
+<text x="66" y="111" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<circle cx="177" cy="105" r="21" stroke="#9f4706" stroke-width="2.4" fill="#ffedce"/>
+<text x="177" y="111" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<circle cx="177" cy="201" r="21" stroke="#2257a0" stroke-width="2.4" fill="#dfedff"/>
+<text x="177" y="207" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<circle cx="66" cy="201" r="21" stroke="#9f4706" stroke-width="2.4" fill="#ffedce"/>
+<text x="66" y="207" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">4</text>
+<circle cx="274" cy="105" r="21" stroke="#2257a0" stroke-width="2.4" fill="#dfedff"/>
+<text x="274" y="111" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">5</text>
+<circle cx="274" cy="201" r="21" stroke="#9f4706" stroke-width="2.4" fill="#ffedce"/>
+<text x="274" y="207" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">6</text>
+<circle cx="401" cy="105" r="21" stroke="#2257a0" stroke-width="2.4" fill="#dfedff"/>
+<text x="401" y="111" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<circle cx="401" cy="201" r="21" stroke="#9f4706" stroke-width="2.4" fill="#ffedce"/>
+<text x="401" y="207" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<circle cx="569" cy="99" r="21" stroke="#2257a0" stroke-width="2.4" fill="#dfedff"/>
+<text x="569" y="105" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<circle cx="508" cy="201" r="21" stroke="#9f4706" stroke-width="2.4" fill="#ffedce"/>
+<text x="508" y="207" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">4</text>
+<circle cx="630" cy="201" r="21" stroke="#9f4706" stroke-width="2.4" fill="#ffedce"/>
+<text x="630" y="207" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">5</text>
+<text x="171" y="71" fill="#007664" font-size="17" font-weight="700" text-anchor="middle">样例 1　四边环 + 独立边</text>
+<text x="527" y="64" fill="#a12c40" font-size="17" font-weight="700" text-anchor="middle">样例 2　独立边 + 三角形</text>
+<rect x="16" y="258" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="284" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">左图蓝色为 0 组，橙色为 1 组。右图 4、5 必须同组又必须异组，无解。</text>
+</svg>

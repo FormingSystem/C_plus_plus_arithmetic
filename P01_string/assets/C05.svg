@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="307" viewBox="0 0 720 307" role="img" aria-labelledby="C05t C05d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C05t">C05 · 覆盖 AAB 必须有两个 A，长度相同时保留左解</title>
+<desc id="C05d">在 CAxBBAAB 中，第5至7位的BAA是最左最短解。</desc>
+<rect x="1" y="1" width="718" height="305" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C05</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">覆盖 AAB 必须有两个 A，长度相同时保留左解</text>
+<text x="155" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">1</text>
+<text x="204" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">2</text>
+<text x="253" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">3</text>
+<text x="302" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">4</text>
+<text x="351" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">5</text>
+<text x="400" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">6</text>
+<text x="449" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">7</text>
+<text x="498" y="73" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">8</text>
+<text x="32" y="110" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">[2, 6]</text>
+<rect x="132" y="83" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="154.5" y="110" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">C</text>
+<rect x="181" y="83" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="203.5" y="110" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="230" y="83" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="252.5" y="110" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">x</text>
+<rect x="279" y="83" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="301.5" y="110" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<rect x="328" y="83" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="350.5" y="110" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<rect x="377" y="83" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="399.5" y="110" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="426" y="83" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="448.5" y="110" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">A</text>
+<rect x="475" y="83" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="497.5" y="110" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">B</text>
+<text x="552" y="110" fill="#007664" font-size="17" font-weight="500" text-anchor="start">长度 5</text>
+<text x="32" y="164" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">[5, 7]</text>
+<rect x="132" y="137" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="154.5" y="164" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">C</text>
+<rect x="181" y="137" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="203.5" y="164" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">A</text>
+<rect x="230" y="137" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="252.5" y="164" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">x</text>
+<rect x="279" y="137" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="301.5" y="164" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">B</text>
+<rect x="328" y="137" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="350.5" y="164" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<rect x="377" y="137" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="399.5" y="164" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="426" y="137" width="45" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
+<text x="448.5" y="164" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="475" y="137" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="497.5" y="164" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">B</text>
+<text x="552" y="164" fill="#007664" font-size="17" font-weight="500" text-anchor="start">长度 3，更新</text>
+<text x="32" y="218" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">[6, 8]</text>
+<rect x="132" y="191" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="154.5" y="218" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">C</text>
+<rect x="181" y="191" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="203.5" y="218" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">A</text>
+<rect x="230" y="191" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="252.5" y="218" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">x</text>
+<rect x="279" y="191" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="301.5" y="218" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">B</text>
+<rect x="328" y="191" width="45" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
+<text x="350.5" y="218" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">B</text>
+<rect x="377" y="191" width="45" height="42" rx="5" fill="#ffedce" stroke="#9f4706" stroke-width="1.3"/>
+<text x="399.5" y="218" fill="#9f4706" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="426" y="191" width="45" height="42" rx="5" fill="#ffedce" stroke="#9f4706" stroke-width="1.3"/>
+<text x="448.5" y="218" fill="#9f4706" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="475" y="191" width="45" height="42" rx="5" fill="#ffedce" stroke="#9f4706" stroke-width="1.3"/>
+<text x="497.5" y="218" fill="#9f4706" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<text x="552" y="218" fill="#9f4706" font-size="17" font-weight="500" text-anchor="start">等长，保留 BAA</text>
+<rect x="16" y="254" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="280" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">删除第 5 位的 B 会缺一份 B。第 8 位补齐后，AAB 与 BAA 等长。</text>
+</svg>

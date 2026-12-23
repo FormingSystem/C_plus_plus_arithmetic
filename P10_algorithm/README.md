@@ -1,0 +1,41 @@
+# algorithm · 选择接口
+
+[首页](../README.md)　·　[按接口学](../周末算法备考/01_标准库/README.md)　·　[按题名找](../周末算法备考/题库.md)　·　[图论与树](../周末算法备考/图论.md)　·　[模拟卷](../周末算法备考/03_模拟/README.md)
+
+| 打开接口课 | 先问自己 | 直接读题 |
+|---|---|---|
+| [sort 与 copy](sort/README.md) | 排序能保留相同元素原来的次序吗？ | [多关键字排名](sort/A02_多关键字排名/题目.md) |
+| [lower_bound 与 upper_bound](lower_upper_bound/README.md) | 分数恰好等于上限时，最后一个也算吗？ | [有序区间计数](lower_upper_bound/A09_有序区间计数/题目.md) |
+| [min 与 max](min_max/README.md) | 只想要最大值，为什么要保存两个量？ | [最大子数组和](min_max/C02_最大子数组和/题目.md) |
+| [next_permutation](next_permutation/README.md) | 输入已经是最大排列，还能列全吗？ | [含重复字符的全排列](next_permutation/C16_含重复字符的全排列/题目.md) |
+
+
+## sort 与 copy
+
+先决定相等时如何处理，再决定排序、去重或保留原序。 [看调用方法和样例](sort/README.md)
+
+- [A02 多关键字排名](sort/A02_多关键字排名/题目.md)　[题解](sort/A02_多关键字排名/题解.md) · [C++](sort/A02_多关键字排名/A02.cpp) · [图解](sort/assets/A02.svg)
+- [A32 三数之和](sort/A32_三数之和/题目.md)　[题解](sort/A32_三数之和/题解.md) · [C++](sort/A32_三数之和/A32.cpp)
+- [A33 归并统计逆序对](sort/A33_归并统计逆序对/题目.md)　[题解](sort/A33_归并统计逆序对/题解.md) · [C++](sort/A33_归并统计逆序对/A33.cpp)
+
+## lower_bound 与 upper_bound
+
+已排好序的数组中，用两个位置表达一个范围。 [看调用方法和样例](lower_upper_bound/README.md)
+
+- [A09 有序区间计数](lower_upper_bound/A09_有序区间计数/题目.md)　[题解](lower_upper_bound/A09_有序区间计数/题解.md) · [C++](lower_upper_bound/A09_有序区间计数/A09.cpp) · [图解](lower_upper_bound/assets/A09.svg)
+- [A19 最长递增子序列](lower_upper_bound/A19_最长递增子序列/题目.md)　[题解](lower_upper_bound/A19_最长递增子序列/题解.md) · [C++](lower_upper_bound/A19_最长递增子序列/A19.cpp) · [图解](lower_upper_bound/assets/A19.svg)
+- [M06 最多能买几件](lower_upper_bound/M06_最多能买几件/题目.md)　[题解](lower_upper_bound/M06_最多能买几件/题解.md) · [C++](lower_upper_bound/M06_最多能买几件/M06.cpp)
+- [M08 带权区间调度](lower_upper_bound/M08_带权区间调度/题目.md)　[题解](lower_upper_bound/M08_带权区间调度/题解.md) · [C++](lower_upper_bound/M08_带权区间调度/M08.cpp)
+
+## min 与 max
+
+先辨认要保留的是当前位置的最优值，还是所有位置中的最优值。 [看调用方法和样例](min_max/README.md)
+
+- [C02 最大子数组和](min_max/C02_最大子数组和/题目.md)　[题解](min_max/C02_最大子数组和/题解.md) · [C++](min_max/C02_最大子数组和/C02.cpp) · [图解](min_max/assets/C02.svg)
+- [C04 接雨水](min_max/C04_接雨水/题目.md)　[题解](min_max/C04_接雨水/题解.md) · [C++](min_max/C04_接雨水/C04.cpp) · [图解](min_max/assets/C04.svg)
+
+## next_permutation
+
+从最小排列起步，每次只前进到下一个不同排列。 [看调用方法和样例](next_permutation/README.md)
+
+- [C16 含重复字符的全排列](next_permutation/C16_含重复字符的全排列/题目.md)　[题解](next_permutation/C16_含重复字符的全排列/题解.md) · [C++](next_permutation/C16_含重复字符的全排列/C16.cpp) · [图解](next_permutation/assets/C16.svg)
