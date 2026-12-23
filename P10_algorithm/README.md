@@ -9,8 +9,9 @@
 | [min 与 max](min_max/README.md) | 最优值取决于过去最低点、上一步，还是左右两边？ | [C54 一次买卖的最大利润](min_max/C54_一次买卖的最大利润/题目.md) | [C02 最大子数组和](min_max/C02_最大子数组和/题目.md) | [C04 接雨水](min_max/C04_接雨水/题目.md) |
 | [next_permutation](next_permutation/README.md) | 从原顺序接着走，还是从字典序最小的顺序出发？ | [C55 下一个更大的数](next_permutation/C55_下一个更大的数/题目.md) | [C16 含重复字符的全排列](next_permutation/C16_含重复字符的全排列/题目.md) | [C56 最短巡回路线](next_permutation/C56_最短巡回路线/题目.md) |
 
+## [06 排序、二分与数值算法](../周末算法备考/01_标准库/06_排序与常用算法.md)
 
-## sort 与 copy
+### [sort 与 copy](sort/README.md)
 
 先决定相等时如何处理，再决定排序、去重或保留原序。 [看调用方法和样例](sort/README.md)
 
@@ -18,7 +19,7 @@
 - [A32 三数之和](sort/A32_三数之和/题目.md)　[题解](sort/A32_三数之和/题解.md) · [C++](sort/A32_三数之和/A32.cpp)
 - [A33 归并统计逆序对](sort/A33_归并统计逆序对/题目.md)　[题解](sort/A33_归并统计逆序对/题解.md) · [C++](sort/A33_归并统计逆序对/A33.cpp)
 
-## lower_bound 与 upper_bound
+### [lower_bound 与 upper_bound](lower_upper_bound/README.md)
 
 已排好序的数组中，用两个位置表达一个范围。 [看调用方法和样例](lower_upper_bound/README.md)
 
@@ -27,14 +28,16 @@
 - [M06 最多能买几件](lower_upper_bound/M06_最多能买几件/题目.md)　[题解](lower_upper_bound/M06_最多能买几件/题解.md) · [C++](lower_upper_bound/M06_最多能买几件/M06.cpp)
 - [M08 带权区间调度](lower_upper_bound/M08_带权区间调度/题目.md)　[题解](lower_upper_bound/M08_带权区间调度/题解.md) · [C++](lower_upper_bound/M08_带权区间调度/M08.cpp)
 
-## min 与 max
+### [min 与 max](min_max/README.md)
 
 先辨认要保留的是当前位置的最优值，还是所有位置中的最优值。 [看调用方法和样例](min_max/README.md)
 
 - [C02 最大子数组和](min_max/C02_最大子数组和/题目.md)　[题解](min_max/C02_最大子数组和/题解.md) · [C++](min_max/C02_最大子数组和/C02.cpp) · [图解](min_max/assets/C02.svg)
 - [C04 接雨水](min_max/C04_接雨水/题目.md)　[题解](min_max/C04_接雨水/题解.md) · [C++](min_max/C04_接雨水/C04.cpp) · [图解](min_max/assets/C04.svg)
 
-## next_permutation
+## [07 排列、链表、位集合与动态规划](../周末算法备考/01_标准库/07_位运算与进阶工具.md)
+
+### [next_permutation](next_permutation/README.md)
 
 从最小排列起步，每次只前进到下一个不同排列。 [看调用方法和样例](next_permutation/README.md)
 

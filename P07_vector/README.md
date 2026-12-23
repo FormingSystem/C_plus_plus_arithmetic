@@ -7,8 +7,9 @@
 | [vector](vector/README.md) | 数据是一次建好、批量修改，还是边改边查？ | [C43 原地删除指定值](vector/C43_原地删除指定值/题目.md) | [A06 差分数组](vector/A06_差分数组/题目.md) | [A23 树状数组](vector/A23_树状数组/题目.md) |
 | [vector 与动态规划](动态规划/README.md) | 同一个下标在覆盖前后分别代表哪一轮？ | [C45 爬楼梯](动态规划/C45_爬楼梯/题目.md) | [A17 0-1背包](动态规划/A17_0-1背包/题目.md) | [A29 区间DP合并石堆](动态规划/A29_区间DP合并石堆/题目.md) |
 
+## [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md)
 
-## vector
+### [vector](vector/README.md)
 
 已知表长时按下标访问，需要试探和撤销选择时在尾部增删。 [看调用方法和样例](vector/README.md)
 
@@ -22,7 +23,9 @@
 - [C10 Floyd多点对最短路](vector/C10_Floyd多点对最短路/题目.md)　[题解](vector/C10_Floyd多点对最短路/题解.md) · [C++](vector/C10_Floyd多点对最短路/C10.cpp) · [图解](vector/assets/C10.svg)
 - [C11 Bellman-Ford与负环](vector/C11_Bellman-Ford与负环/题目.md)　[题解](vector/C11_Bellman-Ford与负环/题解.md) · [C++](vector/C11_Bellman-Ford与负环/C11.cpp) · [图解](vector/assets/C11.svg)
 
-## vector 与动态规划
+## [07 排列、链表、位集合与动态规划](../周末算法备考/01_标准库/07_位运算与进阶工具.md)
+
+### [vector 与动态规划](动态规划/README.md)
 
 原地更新一张表之前，先说清每次读取的是哪一轮。 [看调用方法和样例](动态规划/README.md)
 
