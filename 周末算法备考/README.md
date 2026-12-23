@@ -36,12 +36,12 @@
 | 我现在需要做什么 | 标准库与常用接口 | 连起来练 |
 |---|---|---|
 | 整行、空行、多组、直到 EOF，处理大数 | [01 输入与数值](01_标准库/01_输入输出与数值.md) · `cin`、`ignore`、`getline`、`istringstream` | [A05](../P07_vector/vector/A05_静态区间和/题目.md) |
-| 建表、初始化、保留下标、存图 | [02 序列与记录](01_标准库/02_数组与序列.md) · `array`、`vector`、`pair`、`tuple` | [A08](../P08_array/A08_无重复字符的最长子串/题目.md) · [A25](../P03_queue/queue/A25_最近公共祖先/题目.md) |
-| 清洗文本、截取字段、判断字符 | [03 字符与字符串](01_标准库/03_字符串与字符.md) · `find`、`substr`、`npos`、`cctype` | [A01](../P02_cctype/A01_字符清洗与分词/题目.md) · [A26](../P01_string/A26_KMP重叠匹配/题目.md) |
-| 计数、去重、查前驱、单删重复项 | [04 映射与集合](01_标准库/04_映射与集合.md) · `map`、`set`、`multi` 与 `unordered` 系列 | [A03](../P05_map/map/A03_有序频数统计/题目.md) · [A04](../P05_map/map/A04_两数之和/题目.md) |
+| 建表、初始化、保留下标、存图 | [02 序列与记录](01_标准库/02_数组与序列.md) · `vector`、`span`、`erase`、`pair`、`tuple` | [A08](../P08_array/A08_无重复字符的最长子串/题目.md) · [A25](../P03_queue/queue/A25_最近公共祖先/题目.md) |
+| 清洗文本、截取字段、判断字符 | [03 字符与字符串](01_标准库/03_字符串与字符.md) · `starts_with`、`ends_with`、`find`、`substr` | [A01](../P02_cctype/A01_字符清洗与分词/题目.md) · [A26](../P01_string/A26_KMP重叠匹配/题目.md) |
+| 计数、去重、查前驱、单删重复项 | [04 映射与集合](01_标准库/04_映射与集合.md) · `map`、`set`、`contains`、`find` | [A03](../P05_map/map/A03_有序频数统计/题目.md) · [A04](../P05_map/map/A04_两数之和/题目.md) |
 | 保留待处理项、按层或按代价取出 | [05 栈、队列与堆](01_标准库/05_栈队列与堆.md) · `stack`、`queue`、`deque`、`priority_queue` | [A11](../P09_stack/A11_每日温度/题目.md) · [A36](../P03_queue/deque/A36_反向道路与0-1最短路/题目.md) |
-| 排序、二分、离散化、累加与过滤 | [06 排序、二分与数值算法](01_标准库/06_排序与常用算法.md) · `sort`、`unique`、`lower_bound`、`accumulate` | [A09](../P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) · [A33](../P10_algorithm/sort/A33_归并统计逆序对/题目.md) |
-| 集合状态、部分排序、枚举、周期、LRU | [07 排列、链表、位集合与动态规划](01_标准库/07_位运算与进阶工具.md) · `bitset`、`nth_element`、`gcd`、`list::splice` | [A20](../P07_vector/vector/A20_组合回溯/题目.md) · [A30](../P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) |
+| 排序、二分、离散化、累加与过滤 | [06 排序、二分与数值算法](01_标准库/06_排序与常用算法.md) · `ranges::sort`、`ranges::unique`、`ranges::lower_bound`、`midpoint` | [A09](../P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) · [A33](../P10_algorithm/sort/A33_归并统计逆序对/题目.md) |
+| 集合状态、部分排序、枚举、周期、LRU | [07 排列、链表、位集合与动态规划](01_标准库/07_位运算与进阶工具.md) · `popcount`、`countr_zero`、`bitset`、`list::splice` | [A20](../P07_vector/vector/A20_组合回溯/题目.md) · [A30](../P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) |
 
 ## 八道换条件自测
 

@@ -11,6 +11,21 @@
 | 读懂题意却拿不准算法 | 先看[选型与反例](周末算法备考/选型与反例.md)，再做 [36 道专项](周末算法备考/02_专项/README.md)。只改一个条件，判断原做法是否仍然成立 |
 | 周末考前计时 | 按[复习路线](周末算法备考/README.md)查漏补缺，或直接做[两套 90 分钟卷和一套 120 分钟挑战卷](周末算法备考/03_模拟/README.md)，共 12 道题。停表后再看[复盘对照](周末算法备考/03_模拟/复盘对照.md) |
 
+## C++20 接口怎么选？
+
+先确定题目要返回什么，再点接口名看起步程序和同目录的题解。表中省略 `std::`。范围算法传入整个容器即可处理全部元素，处理局部区间时仍可传首尾迭代器。
+
+| 题目要求 | 接口与头文件 | 做题时先想清楚 |
+|---|---|---|
+| 保序删除所有指定值 | [erase](P07_vector/vector/README.md) · `<vector>` | [C43](P07_vector/vector/C43_原地删除指定值/题目.md) 输出剩余个数，函数返回删除个数 |
+| 判断文本开头或结尾 | [starts_with、ends_with](P01_string/README.md) · `<string>` | [C18](P01_string/C18_字符串旋转判定/题目.md) 的旋转串也可能只在中间出现，需要 `find` |
+| 只查键是否存在 | [contains](P06_set/set/README.md) · `<set>` 或 `<map>` | [C27](P06_set/set/C27_集合交集去重/题目.md) 只查存在性，[C23](P05_map/map/C23_和为K的最长子数组/题目.md) 还要取下标，直接用 `find` |
+| 先排序再去重 | [ranges::sort、ranges::unique](P10_algorithm/sort/README.md) · `<algorithm>` | [C52](P10_algorithm/sort/C52_排序去重/题目.md) 删除返回的尾段。[C41](P04_pair/C41_坐标排序去重/题目.md) 要同时比较两个坐标 |
+| 在有序表里找边界 | [ranges::equal_range](P10_algorithm/lower_upper_bound/README.md) · `<algorithm>` | [C53](P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题目.md) 查同一值。[A09](P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) 查闭区间，两个端点分别用 `lower_bound`、`upper_bound` |
+| 二分最小可行答案 | [midpoint](P11_numeric/README.md) · `<numeric>` | [A10](P11_numeric/A10_二分答案求最低运力/题目.md) 中 `lo < hi`，整数中点向第一个参数取整 |
+| 找下一个排列 | [ranges::next_permutation](P10_algorithm/next_permutation/README.md) · `<algorithm>` | [C55](P10_algorithm/next_permutation/C55_下一个更大的数/题目.md) 读 `.found`。[C16](P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md) 从最小排列开始枚举 |
+| 数集合大小、枚举候选站 | [popcount、countr_zero](周末算法备考/01_标准库/07_位运算与进阶工具.md) · `<bit>` | [A30](P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) 用无符号数表示候选集合，集合非空时再取下标 |
+
 ## 同一段输入，为什么要用两种 map 写法？
 
 给定目标和 `K = 2`，数组允许负数。先找出所有和为 2 的非空连续段，再回答下表中的两个问题。
@@ -68,7 +83,7 @@
 
 [Windows 环境图解](周末算法备考/00_环境/README.md)含 18 张 1920×1080 截图。练习工程用 C23 演示离线样例与 GoogleTest，首次配置 GoogleTest 需要联网。做题时只需提交题目要求的 C++20 程序。
 
-题库自测需要 Python 3.9+ 和 PATH 中的 `g++`。在仓库根目录打开 PowerShell，保留接口目录和 `周末算法备考` 的相对位置，只运行自己信任的代码。
+题库自测需要 Python 3.9+ 和 PATH 中支持 C++20 的 `g++`。随书脚本使用 `-std=c++20`，已在 Windows 的 GCC 14.2.0 上验证。考场先核对可选语言标准，允许 STL 仍需确认编译器和标准库支持所用接口。在仓库根目录打开 PowerShell，保留接口目录和 `周末算法备考` 的相对位置，只运行自己信任的代码。
 
 ```powershell
 # 先检查 C23 的参考程序，再对照自己的单文件解法
