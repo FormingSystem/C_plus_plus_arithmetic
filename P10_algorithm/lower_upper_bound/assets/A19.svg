@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="432" viewBox="0 0 740 432" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A19-title A19-desc">
-  <title id="A19-title">最小末值表与一条真实的递增子序列</title>
+  <title id="A19-title">A19 · 最小末值表与一条真实的递增子序列</title>
   <desc id="A19-desc">样例一的七个读数为 4、2、5、5、3、7、1。第 2、5、6 个读数组成 2、3、7。读到 3 时，长度为 2 的最小末值从 5 降为 3。随后 7 延长序列。最后的 1 只能改写最短一栏，不能移到 3 和 7 之前。</desc>
   <defs>
     <marker id="A19-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
@@ -7,8 +7,8 @@
     <marker id="A19-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
   </defs>
   <rect width="740" height="432" fill="#fff"/>
-  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">最小末值表能直接当作原序列吗？</text>
-  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">严格递增  ·  长度为 3</text>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">A19 · 最小末值表一定是一条递增子序列吗？</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">严格递增  ·  最长为 3</text>
   <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="22" y="74" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">读数</text>
   <path d="M75 260 L709 260" fill="none" stroke="#50667C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A19-50667C)"/>
@@ -71,5 +71,5 @@
   <text x="599" y="374" text-anchor="middle" font-size="18" font-weight="500" fill="#15304B">3</text>
   <rect x="633" y="348.5" width="50" height="39" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
   <text x="658" y="374" text-anchor="middle" font-size="18" font-weight="500" fill="#15304B">7</text>
-  <text x="370" y="414" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">每格保存对应长度的最小末值，最后三格分别对应长度 1、2、3。</text>
+  <text x="370" y="414" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">三格分别记长度 1、2、3 的最小末值。1 在最后，不能选成 1 → 3 → 7。</text>
 </svg>

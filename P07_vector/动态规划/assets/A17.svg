@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="409" viewBox="0 0 740 409" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A17-title A17-desc">
-  <title id="A17-title">0/1 背包的两条转移路径</title>
+  <title id="A17-title">A17 · 0/1 背包的两条转移路径</title>
   <desc id="A17-desc">容量为 5，处理完第一件后的容量 2 和 5 的价值均为 4。第二件重 3 价值 5，取它由旧容量 2 取得 4 加 5 得 9，不取则保持 4。第三件重 4 价值 8，容量 5 下取它只有 8，因此最后答案为 9。</desc>
   <defs>
     <marker id="A17-155FA3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#155FA3"/></marker>
@@ -55,22 +55,22 @@
   <text x="389" y="350" text-anchor="middle" font-size="19" font-weight="500" fill="#15304B">4</text>
   <rect x="442" y="323" width="78" height="42" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
   <text x="481" y="350" text-anchor="middle" font-size="19" font-weight="500" fill="#15304B">5</text>
-  <rect x="534" y="323" width="78" height="42" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
-  <text x="573" y="350" text-anchor="middle" font-size="19" font-weight="700" fill="#155FA3">8</text>
+  <rect x="534" y="323" width="78" height="42" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
+  <text x="573" y="350" text-anchor="middle" font-size="19" font-weight="500" fill="#15304B">8</text>
   <rect x="626" y="323" width="78" height="42" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
   <text x="665" y="350" text-anchor="middle" font-size="19" font-weight="700" fill="#006B5D">9</text>
   <path d="M389 132 V175 H650 V208" fill="none" stroke="#155FA3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A17-155FA3)"/>
   <text x="22" y="169" text-anchor="start" font-size="17" font-weight="700" fill="#155FA3">带上第 2 件</text>
   <text x="22" y="194" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">先留出重量 3，还能装 5 − 3 = 2</text>
-  <text x="408" y="160" text-anchor="start" font-size="16" font-weight="600" fill="#155FA3">旧值 4 + 价值 5 = 9</text>
+  <text x="408" y="160" text-anchor="start" font-size="16" font-weight="600" fill="#155FA3">取 4 + 5 = 9，胜过 4</text>
   <path d="M684 132 L684 208" fill="none" stroke="#9E5206" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#A17-9E5206)"/>
-  <text x="630" y="201" text-anchor="end" font-size="16" font-weight="600" fill="#9E5206">不带，保留 4</text>
+  <text x="630" y="201" text-anchor="end" font-size="16" font-weight="600" fill="#9E5206">不带只能得 4</text>
   <path d="M665 255 L665 320" fill="none" stroke="#006B5D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A17-006B5D)"/>
   <path d="M297 256 V294 H644 V320" fill="none" stroke="#155FA3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A17-155FA3)"/>
   <text x="22" y="278" text-anchor="start" font-size="17" font-weight="700" fill="#155FA3">带上第 3 件</text>
   <text x="22" y="303" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">还剩容量 1</text>
-  <text x="317" y="281" text-anchor="start" font-size="16" font-weight="600" fill="#155FA3">旧值 0 + 价值 8 = 8</text>
-  <text x="647" y="281" text-anchor="end" font-size="16" font-weight="700" fill="#006B5D">保留 9</text>
+  <text x="317" y="281" text-anchor="start" font-size="16" font-weight="600" fill="#155FA3">取 0 + 8 = 8，低于 9</text>
+  <text x="647" y="281" text-anchor="end" font-size="16" font-weight="700" fill="#006B5D">不带，保留 9</text>
   <text x="22" y="393" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">处理第 2 件时，更新顺序为 5、4、3</text>
   <path d="M691 387 L467 387" fill="none" stroke="#006B5D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A17-006B5D)"/>
   <circle cx="481" cy="387" r="4.4" fill="#006B5D" stroke="none" stroke-width="1.5"/>
