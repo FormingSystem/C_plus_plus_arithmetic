@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="A36t A36d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="A36t">A36 · 0-1 BFS · 移动步数和移除数量不同</title>
 <desc id="A36d">格内是进入时需移除的障碍数量。绿色是从起点到终点无需移除障碍的路径。</desc>
+<defs><marker id="A36-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#007664"/></marker></defs>
 <rect x="1" y="1" width="718" height="340" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">A36</text>
@@ -29,12 +30,17 @@
 <text x="189" y="239" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">0</text>
 <rect x="226" y="202" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
 <text x="255" y="239" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">0</text>
-<text x="313" y="90" fill="#145486" font-size="17" font-weight="700" text-anchor="start">向右进入障碍，费用增加 1</text>
-<text x="313" y="117" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">距离缩短时加入队尾。</text>
-<text x="313" y="155" fill="#145486" font-size="17" font-weight="700" text-anchor="start">向下进入空地，费用不变</text>
-<text x="313" y="182" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">距离缩短时加入队头。</text>
-<text x="313" y="220" fill="#145486" font-size="17" font-weight="700" text-anchor="start">沿绿色路线前进</text>
+<text x="313" y="90" fill="#145486" font-size="17" font-weight="700" text-anchor="start">从起点向下 · 进入空地，费用为 0</text>
+<text x="313" y="117" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">若新费用更低，更新记录并加入队头。</text>
+<text x="313" y="155" fill="#145486" font-size="17" font-weight="700" text-anchor="start">从起点向右 · 进入障碍，费用为 1</text>
+<text x="313" y="182" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">若新费用更低，更新记录并加入队尾。</text>
+<text x="313" y="220" fill="#145486" font-size="17" font-weight="700" text-anchor="start">沿箭头从左上角走到右下角</text>
 <text x="313" y="247" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">下、右、下、右、右，全部是空地。</text>
 <rect x="20" y="283" width="678" height="40" rx="7" fill="#f1f6fa" stroke="#bdcedc" stroke-width="1.5"/>
-<text x="38" y="309" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">格中数字为进入该格的代价。样例 1 走了 5 步，移除了 0 个障碍。</text>
+<text x="38" y="309" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">格内数字是进入该格的代价。样例 1 走了 5 步，最少移除 0 个障碍。</text>
+<path d="M57 118 L57 146" fill="none" stroke="#007664" stroke-width="2.6" stroke-linecap="round" marker-end="url(#A36-arrow)"/>
+<path d="M75 165 L105 165" fill="none" stroke="#007664" stroke-width="2.6" stroke-linecap="round" marker-end="url(#A36-arrow)"/>
+<path d="M123 184 L123 212" fill="none" stroke="#007664" stroke-width="2.6" stroke-linecap="round" marker-end="url(#A36-arrow)"/>
+<path d="M141 231 L171 231" fill="none" stroke="#007664" stroke-width="2.6" stroke-linecap="round" marker-end="url(#A36-arrow)"/>
+<path d="M207 231 L237 231" fill="none" stroke="#007664" stroke-width="2.6" stroke-linecap="round" marker-end="url(#A36-arrow)"/>
 </svg>

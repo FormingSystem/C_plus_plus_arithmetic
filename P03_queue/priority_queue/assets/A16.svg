@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="A16t A16d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="A16t">A16 · Dijkstra · 先入堆的路径，费用一定更小吗？</title>
-<desc id="A16d">从1出发，先发现到2的直接边8，经3降至3，到4也是3。经 4 到 5 为 4。</desc>
+<desc id="A16d">从 1 出发，到 2 的距离由 8 降至 3，到 4 的距离由 9 降至 3。经 4 到 5 为 4。最后跳过两条过期记录 (8,2) 和 (9,4)。</desc>
 <defs>
 <marker id="A16007664" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#007664"/></marker>
 <marker id="A16435e74" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e74"/></marker>
@@ -37,14 +37,24 @@
 <text x="354" y="174" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">4</text>
 <circle cx="354" cy="267" r="21" stroke="#007664" stroke-width="2.4" fill="#d9f5ea"/>
 <text x="354" y="273" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">5</text>
-<text x="409" y="81" fill="#102d46" font-size="17" font-weight="700" text-anchor="start">弹出 (0, 1)</text>
-<text x="409" y="106" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">发现 2 的费用 8、3 的费用 2。</text>
-<text x="409" y="140" fill="#007664" font-size="17" font-weight="700" text-anchor="start">弹出 (2, 3)</text>
-<text x="409" y="165" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">经 3 到 2 只要 2 + 1 = 3。</text>
-<text x="409" y="199" fill="#007664" font-size="17" font-weight="700" text-anchor="start">弹出 (3, 2)</text>
-<text x="409" y="224" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">经 2 到 4 只要 3 + 0 = 3。</text>
-<text x="409" y="258" fill="#9f4706" font-size="17" font-weight="700" text-anchor="start">旧记录 (8, 2) 出堆</text>
-<text x="409" y="283" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">8 ≠ dist[2]，跳过。</text>
+<text x="438" y="78" fill="#102d46" font-size="16" font-weight="700" text-anchor="middle">(距离, 点)</text>
+<text x="493" y="78" fill="#102d46" font-size="16" font-weight="700" text-anchor="start">出堆后的动作</text>
+<path d="M395 86 H699" stroke="#cbd9e5" stroke-width="1"/>
+<text x="438" y="107" fill="#102d46" font-size="16" font-weight="700" text-anchor="middle">(0, 1)</text>
+<text x="493" y="107" fill="#102d46" font-size="16" font-weight="500" text-anchor="start">到 2 为 8，到 3 为 2。</text>
+<text x="438" y="136" fill="#007664" font-size="16" font-weight="700" text-anchor="middle">(2, 3)</text>
+<text x="493" y="136" fill="#007664" font-size="16" font-weight="500" text-anchor="start">到 2 改为 3，到 4 为 9。</text>
+<text x="438" y="165" fill="#007664" font-size="16" font-weight="700" text-anchor="middle">(3, 2)</text>
+<text x="493" y="165" fill="#007664" font-size="16" font-weight="500" text-anchor="start">到 4 改为 3 + 0 = 3。</text>
+<text x="438" y="194" fill="#007664" font-size="16" font-weight="700" text-anchor="middle">(3, 4)</text>
+<text x="493" y="194" fill="#007664" font-size="16" font-weight="500" text-anchor="start">到 5 为 3 + 1 = 4。</text>
+<text x="438" y="223" fill="#102d46" font-size="16" font-weight="700" text-anchor="middle">(4, 5)</text>
+<text x="493" y="223" fill="#102d46" font-size="16" font-weight="500" text-anchor="start">无出边。</text>
+<path d="M395 231 H699" stroke="#cbd9e5" stroke-width="1"/>
+<text x="438" y="252" fill="#9f4706" font-size="16" font-weight="700" text-anchor="middle">(8, 2)</text>
+<text x="493" y="252" fill="#9f4706" font-size="16" font-weight="500" text-anchor="start">8 ≠ dist[2]，跳过。</text>
+<text x="438" y="281" fill="#9f4706" font-size="16" font-weight="700" text-anchor="middle">(9, 4)</text>
+<text x="493" y="281" fill="#9f4706" font-size="16" font-weight="500" text-anchor="start">9 ≠ dist[4]，跳过。</text>
 <rect x="16" y="297" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="323" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">实线是最终最短路树。从 4 到 5 再加 1。输出　0  3  2  3  4</text>
+<text x="360" y="323" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">实线构成最短路树，虚线表示未选的边。按顶点编号输出　0 3 2 3 4</text>
 </svg>

@@ -1,34 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="342" viewBox="0 0 720 342" role="img" aria-labelledby="A14t A14d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<title id="A14t">A14 · 八向 BFS · 从第一格开始计数</title>
+<title id="A14t">A14 · 八向 BFS · 样例 1 从起点开始计数</title>
 <desc id="A14d">每个数字表示从起点到该格最少经过的格子数。叉号表示障碍。绿色高亮一条经过四格的路径。</desc>
 <rect x="1" y="1" width="718" height="340" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">A14</text>
-<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700">八向 BFS · 从第一格开始计数</text>
-<rect x="28" y="70" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
-<text x="57" y="107" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">1</text>
-<rect x="94" y="70" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
-<text x="123" y="107" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">2</text>
-<rect x="160" y="70" width="58" height="58" rx="7" fill="#f1f6fa" stroke="#cbd9e5" stroke-width="1.5"/>
-<text x="189" y="107" fill="#435e74" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700">八向 BFS · 样例 1 从起点开始计数</text>
+<rect x="28" y="62" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
+<text x="57" y="99" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">1</text>
+<rect x="102" y="62" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
+<text x="131" y="99" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="176" y="62" width="58" height="58" rx="7" fill="#f1f6fa" stroke="#cbd9e5" stroke-width="1.5"/>
+<text x="205" y="99" fill="#435e74" font-size="23" font-weight="700" text-anchor="middle">3</text>
 <rect x="28" y="136" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
 <text x="57" y="173" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
-<rect x="94" y="136" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
-<text x="123" y="173" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
-<rect x="160" y="136" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
-<text x="189" y="173" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">3</text>
-<rect x="28" y="202" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
-<text x="57" y="239" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
-<rect x="94" y="202" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
-<text x="123" y="239" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
-<rect x="160" y="202" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
-<text x="189" y="239" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<rect x="102" y="136" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
+<text x="131" y="173" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
+<rect x="176" y="136" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
+<text x="205" y="173" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="28" y="210" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
+<text x="57" y="247" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
+<rect x="102" y="210" width="58" height="58" rx="7" fill="#ffe7cf" stroke="#cbd9e5" stroke-width="1.5"/>
+<text x="131" y="247" fill="#9f4706" font-size="23" font-weight="700" text-anchor="middle">×</text>
+<rect x="176" y="210" width="58" height="58" rx="7" fill="#d9f5ea" stroke="#007664" stroke-width="1.5"/>
+<text x="205" y="247" fill="#007664" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<path transform="translate(94 91) rotate(0)" d="M-6 -1.5 H0 V-5 L6 0 L0 5 V1.5 H-6 Z" fill="#007664"/>
+<path transform="translate(168 128) rotate(45)" d="M-6 -1.5 H0 V-5 L6 0 L0 5 V1.5 H-6 Z" fill="#007664"/>
+<path transform="translate(205 202) rotate(90)" d="M-6 -1.5 H0 V-5 L6 0 L0 5 V1.5 H-6 Z" fill="#007664"/>
 <text x="313" y="90" fill="#145486" font-size="17" font-weight="700" text-anchor="start">左上角计为 1</text>
-<text x="313" y="117" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">数字是到达该格的最短长度。</text>
-<text x="313" y="155" fill="#145486" font-size="17" font-weight="700" text-anchor="start">从第 1 行第 2 列斜向右下</text>
-<text x="313" y="182" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">可直接进入第 2 行第 3 列，跳过墙格。</text>
+<text x="313" y="117" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">数字表示到达该格最少经过的格子数。</text>
+<text x="313" y="155" fill="#145486" font-size="17" font-weight="700" text-anchor="start">从 (0,1) 斜向右下走到 (1,2)</text>
+<text x="313" y="182" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">两格共用一个角，无须经过中心的障碍。</text>
 <text x="313" y="220" fill="#145486" font-size="17" font-weight="700" text-anchor="start">终点最短长度为 4</text>
 <text x="313" y="247" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">绿色路线只走 3 步，经过 4 个格子。</text>
 <rect x="20" y="283" width="678" height="40" rx="7" fill="#f1f6fa" stroke="#bdcedc" stroke-width="1.5"/>
-<text x="38" y="309" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">× 表示障碍。若只检查上下左右，会漏掉合法的对角移动。</text>
+<text x="38" y="309" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">坐标 (行, 列) 从 0 开始。× 表示障碍，箭头给出一条最短路线。</text>
 </svg>

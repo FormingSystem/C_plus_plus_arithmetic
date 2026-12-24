@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="314" viewBox="0 0 720 314" role="img" aria-labelledby="C12t C12d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="C12t">C12 · 树的直径 · 先找端点，再从端点向外分层</title>
-<desc id="C12d">从1出发最远点6。第二次从6出发，到3和8的距离都是5。</desc>
+<desc id="C12d">从 1 出发，最远点 6 距离为 3。第二次从 6 出发，2 和 7 的距离都是 4，3 和 8 的距离都是 5，直径为 5 条边。</desc>
 <rect x="1" y="1" width="718" height="312" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C12</text>
@@ -34,9 +34,10 @@
 <text x="484" y="210" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">7</text>
 <circle cx="590" cy="204" r="21" stroke="#2257a0" stroke-width="2.4" fill="#dfedff"/>
 <text x="590" y="210" fill="#2257a0" font-size="19" font-weight="700" text-anchor="middle">8</text>
+<text x="447" y="210" fill="#2257a0" font-size="17" font-weight="500" text-anchor="end">距 4</text>
 <text x="627" y="210" fill="#2257a0" font-size="17" font-weight="500" text-anchor="start">距 5</text>
-<text x="40" y="198" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">1 出发，6 距离最远。</text>
-<text x="40" y="228" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">6 出发，最远层包含 3 和 8。</text>
+<text x="40" y="198" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">第一轮从 1 出发，最远点 6 距离为 3。</text>
+<text x="40" y="228" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">图中距离从 6 起算，最远点是 3 和 8。</text>
 <rect x="16" y="261" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
 <text x="360" y="287" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">6 → 5 → 4 → 1 → 2 → 3 经过 6 个点，直径按边数计算，答案为 5。</text>
 </svg>

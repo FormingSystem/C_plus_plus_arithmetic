@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="313" viewBox="0 0 720 313" role="img" aria-labelledby="A22t A22d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="A22t">A22 · Kruskal · 每次只连接两个不同的分量</title>
-<desc id="A22d">工程报价1和2先后接通1、2、3，跳过3后选5，总费8。</desc>
+<desc id="A22d">顶点 1 和 2 之间有权值为 1 和 8 的两条边。实线表示选中的边，权值为 1、2、5，总权值为 8。</desc>
 <rect x="1" y="1" width="718" height="311" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">A22</text>
@@ -31,12 +31,12 @@
 <text x="229" y="223" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">3</text>
 <circle cx="58" cy="217" r="21" stroke="#007664" stroke-width="2.4" fill="#d9f5ea"/>
 <text x="58" y="223" fill="#007664" font-size="19" font-weight="700" text-anchor="middle">4</text>
-<text x="308" y="82" fill="#102d46" font-size="17" font-weight="700" text-anchor="start">先按 (费用, u, v) 排序</text>
-<text x="308" y="107" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">实线取 1—2 和 2—3，已接通三个点。</text>
-<text x="308" y="141" fill="#9f4706" font-size="17" font-weight="700" text-anchor="start">报价 3 · 两端都在同一分量</text>
+<text x="308" y="82" fill="#102d46" font-size="17" font-weight="700" text-anchor="start">按 (权值, u, v) 排序，先选权值 1 和 2</text>
+<text x="308" y="107" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">1—2 有两条边，先取权值 1 的，再连 2—3。</text>
+<text x="308" y="141" fill="#9f4706" font-size="17" font-weight="700" text-anchor="start">权值 3 · 两端都在同一分量</text>
 <text x="308" y="166" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">加上 1—3 会形成环，跳过。</text>
-<text x="308" y="200" fill="#007664" font-size="17" font-weight="700" text-anchor="start">报价 5 · 接入 4 号点</text>
-<text x="308" y="225" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">选满 3 条边，剩下的高价工程不必选。</text>
+<text x="308" y="200" fill="#007664" font-size="17" font-weight="700" text-anchor="start">权值 5 · 接入 4 号点</text>
+<text x="308" y="225" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">选满 3 条边，权值为 8、9 的边不再检查。</text>
 <rect x="16" y="260" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="286" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">4 个顶点，选中 3 条实线。最低总费用为 1 + 2 + 5 = 8。</text>
+<text x="360" y="286" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">实线为选中边，虚线为未选边。最小总权值为 1 + 2 + 5 = 8。</text>
 </svg>

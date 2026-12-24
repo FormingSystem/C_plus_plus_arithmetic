@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="324" viewBox="0 0 720 324" role="img" aria-labelledby="C07t C07d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="C07t">C07 · 岛屿数量 · 一次搜索只染完一个连通块</title>
-<desc id="C07d">样例1的陆地分成三组，斜角接触的格子不直接连通。</desc>
+<desc id="C07d">样例 1 的陆地分成三组，斜角接触的格子不直接连通。</desc>
 <rect x="1" y="1" width="718" height="322" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C07</text>
@@ -46,11 +46,11 @@
 <rect x="260" y="208" width="49" height="42" rx="5" fill="#ffedce" stroke="#9f4706" stroke-width="1"/>
 <text x="284" y="235" fill="#9f4706" font-size="19" font-weight="700" text-anchor="middle">C</text>
 <text x="366" y="91" fill="#007664" font-size="17" font-weight="700" text-anchor="start">A 从第 1 行第 1 列出发</text>
-<text x="366" y="116" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">标记 3 块陆地，队列清空。</text>
+<text x="366" y="116" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">标记 3 格陆地，队列清空。</text>
 <text x="366" y="150" fill="#2257a0" font-size="17" font-weight="700" text-anchor="start">B 从第 2 行第 4 列出发</text>
-<text x="366" y="175" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">与 A 只在角上相邻，另计一岛。</text>
+<text x="366" y="175" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">共 3 格，与 A 只在角上相邻，另计一岛。</text>
 <text x="366" y="209" fill="#9f4706" font-size="17" font-weight="700" text-anchor="start">C 在第 4 行第 5 列</text>
 <text x="366" y="234" fill="#435e74" font-size="16" font-weight="500" text-anchor="start">上下左右均无陆地，独成一岛。</text>
 <rect x="16" y="271" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="297" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">点号表示水。每次从未访问的陆地启动 BFS 加 1，共启动 3 次。</text>
+<text x="360" y="297" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">点号代表水。每次从未访问的陆地启动 BFS 计一岛，7 格陆地共 3 岛。</text>
 </svg>
