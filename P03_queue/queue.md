@@ -6,7 +6,7 @@
 >
 > [A14 二进制矩阵中的最短路径](queue/A14_迷宫最短路/题目.md)　[题解](queue/A14_迷宫最短路/题解.md) · [C++](queue/A14_迷宫最短路/A14.cpp) · [图解](queue/assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
 >
-> 继续练　[岛屿数量](queue/C07_岛屿数量/题目.md) · [腐烂的橘子](queue/C08_腐烂的橘子/题目.md) · [判断二分图](queue/C09_二分图判定/题目.md) · [Tree Diameter](queue/C12_树的直径/题目.md) · [最近公共祖先](queue/A25_最近公共祖先/题目.md) · [网格中的最短路径](queue/M04_一次破墙的分层BFS/题目.md)
+> 继续练　[岛屿数量](queue/C07_岛屿数量/题目.md) · [腐烂的橘子](queue/C08_腐烂的橘子/题目.md) · [判断二分图](queue/C09_二分图判定/题目.md) · [Tree Diameter](queue/C12_树的直径/题目.md) · [【模板】最近公共祖先（LCA）](queue/A25_最近公共祖先/题目.md) · [网格中的最短路径](queue/M04_一次破墙的分层BFS/题目.md)
 
 `std::queue`（队列）是管理“公平竞争”与“顺序处理”的核心容器。它在 **广度优先搜索 (BFS)**、**层序遍历**以及**任务缓冲区**设计中起着至关重要的作用。
 

@@ -50,7 +50,7 @@ auto [finish, start] = a.front();
 
 ## 题型归纳
 
-**区间题是求并集、命中所有区间，还是选最多场次？**
+**两个字段能否互换？比较记录前要先统一顺序吗？**
 
 闭区间 `[1,4] [2,3] [4,5]` 求并集，按左端排，得到 `[1,5]`。改成每段至少打一个点，按右端排，先在 3 打点，再在 5 打点。把右端放进 `pair.first` 就能用默认升序。再改成选互不冲突的活动，还要先确认端点相接能否共用。
 
@@ -193,8 +193,8 @@ auto [finish, start] = a.front();
 
 ## 相邻题型与其他接口
 
-- [A14 迷宫最短路](../P03_queue/queue/A14_迷宫最短路/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../P03_queue/queue/README.md)
-- [A16 Dijkstra单源最短路](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
+- [A14 二进制矩阵中的最短路径](../P03_queue/queue/A14_迷宫最短路/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../P03_queue/queue/README.md)
+- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
 - [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　把工作按结束时间升序排序，用 `upper_bound` 找兼容前缀，接下当前工作时加上前缀最优报酬。 [lower_bound 与 upper_bound 用法与题型](../P10_algorithm/lower_upper_bound/README.md)
 
 [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

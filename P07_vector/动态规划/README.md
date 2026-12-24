@@ -148,7 +148,7 @@ for (int c = 4; c >= 2; --c) {
 
 每件物品最多取一次，在不超重的前提下让价值最高。
 
-[A17 Knapsack 1](A17_0-1背包/题目.md) · [AtCoder dp_d](https://atcoder.jp/contests/dp/tasks/dp_d?lang=en) · [题解](A17_0-1背包/题解.md) · [C++](A17_0-1背包/A17.cpp) · [图解](assets/A17.svg)
+[A17 Knapsack 1](A17_0-1背包/题目.md) · [AtCoder DP D](https://atcoder.jp/contests/dp/tasks/dp_d?lang=en) · [题解](A17_0-1背包/题解.md) · [C++](A17_0-1背包/A17.cpp) · [图解](assets/A17.svg)
 
 **调用**　`std::max(dp[c], dp[c - w] + v)`。容量倒序更新，读取的较小容量仍是上一轮的结果。
 
@@ -215,7 +215,7 @@ ace
 
 每次合并相邻两只史莱姆，求最终只剩一只的最小总费用。
 
-[A29 Slimes](A29_区间DP合并石堆/题目.md) · [AtCoder dp_n](https://atcoder.jp/contests/dp/tasks/dp_n?lang=en) · [题解](A29_区间DP合并石堆/题解.md) · [C++](A29_区间DP合并石堆/A29.cpp)
+[A29 Slimes](A29_区间DP合并石堆/题目.md) · [AtCoder DP N](https://atcoder.jp/contests/dp/tasks/dp_n?lang=en) · [题解](A29_区间DP合并石堆/题解.md) · [C++](A29_区间DP合并石堆/A29.cpp)
 
 **调用**　`min(best, dp[l][k] + dp[k + 1][r] + total)`。按区间长度从短到长填表，枚举最后一次合并的分界。
 
@@ -289,7 +289,7 @@ ace
 
 ## 相邻题型与其他接口
 
-- [M08 带权区间调度](../../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　从 [A17 Knapsack 1](A17_0-1背包/题目.md) 的选与不选出发。二分只确定哪些订单能排在当前租约之前，DP 还要比较接单和不接单的最高总收益。
+- [M08 规划兼职工作](../../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　从 [A17 Knapsack 1](A17_0-1背包/题目.md) 的选与不选出发。二分确定哪些工作能在当前工作前结束，DP 比较选它和不选它的最高总收益。
 - [正则表达式匹配专题](../../Dynamic_Programming/大纲.md)　用两个前缀长度定义状态，另练空串和重复匹配。该专题使用平台函数接口。
 
 - [C15 分割等和子集](../../P14_bitset/C15_分割等和子集/题目.md)　第0位表示空选。将旧状态左移本项重量并取或，每个位置只能用一次。 [bitset 用法与题型](../../P14_bitset/README.md)

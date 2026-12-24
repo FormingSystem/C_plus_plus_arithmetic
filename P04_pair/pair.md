@@ -140,35 +140,47 @@ void modern_access() {
 
 ## 第四章：算法竞赛实战场景
 
-### 4.1 坐标与点集排序
+### 4.1 等价多米诺骨牌对的数量
 
-题目要求：输入 $N$ 个点 $(x, y)$，先按 $x$ 升序排列；$x$ 相同则按 $y$ 升序排列。
+[C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md) · [力扣 1128](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/) · [题解](C41_坐标排序去重/题解.md) · [C++](C41_坐标排序去重/C41.cpp)
 
-```c++
+骨牌 `(2,1)` 可以翻转，和 `(1,2)` 属于同一类。先把小数放在第一位，再用 `pair` 的字典序把等价的骨牌排到一起。只做排序不会自动交换一张牌的两端。
+
+```cpp
 #include <algorithm>
+#include <iostream>
 #include <utility>
 #include <vector>
+using namespace std;
 
-void sort_points() {
-    std::vector<std::pair<int, int>> points;
-    points.push_back({3, 4});
-    points.push_back({1, 2});
-    points.push_back({3, 1});
-
-    /* 直接排序，利用 pair 默认的字典序比较规则 */
-    std::ranges::sort(points);
-
-    /* 排序后结果为: {1, 2}, {3, 1}, {3, 4} */
-}
+class Solution {
+public:
+    int numEquivDominoPairs(vector<vector<int>>& dominoes) {
+        vector<pair<int, int>> points;
+        for (const auto& card : dominoes) {
+            points.emplace_back(min(card[0], card[1]), max(card[0], card[1]));
+        }
+        std::ranges::sort(points);
+        int answer = 0;
+        for (int i = 0, n = static_cast<int>(points.size()); i < n; ) {
+            int j = i + 1;
+            while (j < n && points[j] == points[i]) ++j;
+            int count = j - i;
+            answer += count * (count - 1) / 2;
+            i = j;
+        }
+        return answer;
+    }
+};
 ```
 
-如果再读入一个 `(3,1)`，排序后这两项会紧挨着。若一对数可以交换顺序，先把较小者放在第一项，排序后就能按连续段计数，见 [C41 坐标排序去重](C41_坐标排序去重/题解.md)。
+首组样例排完后有 3 张 `(1,2)`、1 张 `(3,3)` 和 2 张 `(4,5)`。一段有 c 张时，任选两张不同的牌有 `c × (c−1) / 2` 种选法，得到 3 + 0 + 1 = 4 对。若直接去重就会丢掉计数所需的段长。
 
 ### 4.2 图论中的邻接表 (带权边)
 
 > **动手试试**　邻接表和堆都可以存 pair，为什么第一项的含义不同？
 >
-> [A16 Dijkstra单源最短路](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](../P03_queue/priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](../P03_queue/priority_queue/assets/A16.svg)
+> [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](../P03_queue/priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](../P03_queue/priority_queue/assets/A16.svg)
 
 使用 `std::pair<int, int>` 存储 `(终点, 权值)`。顶点数量 n 在运行时才确定时，标准 C++20 可以用外层 `vector` 创建 n 份邻接表，顶点编号为 0 到 n−1。局部数组 `adj[n]` 要求 n 是常量表达式，不能照搬运行时读入的长度。
 

@@ -1,10 +1,10 @@
 # `std::multimap` 同键记录与区间查询
 
-> **[multimap · 接口用法与配套题](multimap/README.md)**　课程号相同，怎样逐条读回报名记录？
+> **[multimap · 接口用法与配套题](multimap/README.md)**　单词排序后相同，怎样取回一整组原词？
 >
-> 按课程号找出所有报名记录，保留同键输入顺序和重复项。按单条无提示插入。同键范围是半开区间，找不到时两端相等。
+> 对每个词的副本排序，用排序结果作键、原词作值，逐条插入。`equal_range` 给出同键记录的半开区间。两个相同的词也必须保留两次。
 >
-> [C13 一键多条报名记录](multimap/C13_一键多条报名记录/题目.md)　[题解](multimap/C13_一键多条报名记录/题解.md) · [C++](multimap/C13_一键多条报名记录/C13.cpp) · [图解](multimap/assets/C13.svg)
+> [C13 字母异位词分组](multimap/C13_一键多条报名记录/题目.md)　[题解](multimap/C13_一键多条报名记录/题解.md) · [C++](multimap/C13_一键多条报名记录/C13.cpp) · [图解](multimap/assets/C13.svg)
 
 针对 `std::multimap` 的复习，我们将从底层红黑树的变体逻辑、键值对的区间管理以及在算法竞赛中的“一对多”映射场景进行深度拆解。
 
@@ -100,9 +100,9 @@ void erase_strategy_demo()
 
 ### 3.1 `equal_range`：获取值序列
 
-> **动手试试**　同一门课收到三条记录，如何保留输入顺序和重复报名？
+> **动手试试**　`arc、car、arc` 共用哪个键？为什么不能用一个字符串覆盖旧值？
 >
-> [C13 一键多条报名记录](multimap/C13_一键多条报名记录/题目.md)　[题解](multimap/C13_一键多条报名记录/题解.md) · [C++](multimap/C13_一键多条报名记录/C13.cpp) · [图解](multimap/assets/C13.svg)
+> [C13 字母异位词分组](multimap/C13_一键多条报名记录/题目.md)　[题解](multimap/C13_一键多条报名记录/题解.md) · [C++](multimap/C13_一键多条报名记录/C13.cpp) · [图解](multimap/assets/C13.svg)
 
 这是 `multimap` 最精华的接口。
 
@@ -187,6 +187,6 @@ void schedule_tasks(const std::vector<kernel_task>& tasks)
 
 1. **[ ] 单删与整删**　`m.erase(key)` 删除全部等价键。只删一条时，把指向该记录的有效迭代器传给 `erase`，不能传 `end()`。
 2. **[ ] 循环删除**　`erase` 只使指向被删记录的普通迭代器和引用失效。循环中可写 `it = m.erase(it)`，删除分支不要再执行 `++it`。反向迭代器要看 `base()` 是否仍有效、是否仍有前驱。删掉一组同键记录后，重新获取所需的反向迭代器再读。
-3. **[ ] 同键顺序**　要按输入顺序处理报名记录，逐条无提示插入，再遍历 `equal_range`。不能依赖 `find` 返回最早一条。
+3. **[ ] 同键顺序**　若要按输入顺序取回同组原词，逐条无提示插入，再遍历 `equal_range`。不能依赖 `find` 返回最早一条。
 4. **[ ] 自定义排序**　可为键定义 `operator<`，也可给 `std::multimap<Key, Value, Compare>` 指定满足严格弱序的比较器。
 

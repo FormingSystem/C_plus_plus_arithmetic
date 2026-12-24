@@ -205,7 +205,7 @@ Y
 
 ## 相邻题型与其他接口
 
-- [A22 Kruskal最小生成树](../P12_tuple/A22_Kruskal最小生成树/题目.md)　把费用放在三元组首位，排序后用并查集拒绝形成环的边。 [tuple 用法与题型](../P12_tuple/README.md)
+- [A22 【模板】最小生成树](../P12_tuple/A22_Kruskal最小生成树/题目.md)　把费用放在三元组首位，排序后用并查集拒绝形成环的边。 [tuple 用法与题型](../P12_tuple/README.md)
 - [C15 分割等和子集](../P14_bitset/C15_分割等和子集/题目.md)　第0位表示空选。将旧状态左移本项重量并取或，每个位置只能用一次。 [bitset 用法与题型](../P14_bitset/README.md)
 - [C06 编辑距离](../P01_string/C06_编辑距离/题目.md)　行列代表前缀长度。第i个字符用下标i−1，别把空前缀当成字符。 [string 用法与题型](../P01_string/README.md)
 

@@ -174,7 +174,7 @@ bats
 ## 相邻题型与其他接口
 
 - [C05 最小覆盖子串](../P01_string/C05_最小覆盖子串/题目.md)　收缩时维护还缺的字符总数，只记录最优起点和长度，最后才调用 `substr`。 [string 用法与题型](../P01_string/README.md)
-- [M04 一次破墙的分层BFS](../P03_queue/queue/M04_一次破墙的分层BFS/题目.md)　同一个格子，手里还有证和已经没证是两种不同状态。 [queue 用法与题型](../P03_queue/queue/README.md)
-- [M12 分层最短路与半价券](../P03_queue/priority_queue/M12_分层最短路与半价券/题目.md)　堆里放费用、站点和用券状态。距离表也分两层。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
+- [M04 网格中的最短路径](../P03_queue/queue/M04_一次破墙的分层BFS/题目.md)　同一个格子，剩余可消除障碍的次数不同，后面的可行路线也不同。 [queue 用法与题型](../P03_queue/queue/README.md)
+- [M12 Flight Discount](../P03_queue/priority_queue/M12_分层最短路与半价券/题目.md)　堆里放费用、站点和用券状态。距离表也分两层。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
 
 [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

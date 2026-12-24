@@ -99,7 +99,7 @@ ab
 
 按指定值找到位置，在其后插入新值，或删除已存在的值。
 
-[C58 Insert or Erase](C58_队列调位/题目.md)　[题解](C58_队列调位/题解.md) · [C++](C58_队列调位/C58.cpp) · [AtCoder ABC344_E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en)
+[C58 Insert or Erase](C58_队列调位/题目.md)　[题解](C58_队列调位/题解.md) · [C++](C58_队列调位/C58.cpp) · [AtCoder ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en)
 
 **调用**　`line.insert(std::next(it->second), y)、line.erase(it->second)`。有序映射保存值到链表迭代器的对应关系，插入后记录新迭代器，删除后同步清理索引。
 

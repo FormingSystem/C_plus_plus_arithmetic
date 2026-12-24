@@ -156,7 +156,7 @@ pq.pop();
 
 任务有先后依赖，求字典序最小的合法顺序。
 
-[A21 Restricted Permutation](A21_拓扑排序/题目.md)　[题解](A21_拓扑排序/题解.md) · [C++](A21_拓扑排序/A21.cpp) · [AtCoder ABC223_D](https://atcoder.jp/contests/abc223/tasks/abc223_d?lang=en)
+[A21 Restricted Permutation](A21_拓扑排序/题目.md)　[题解](A21_拓扑排序/题解.md) · [C++](A21_拓扑排序/A21.cpp) · [AtCoder ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d?lang=en)
 
 **调用**　`ready.top()、ready.push(v)`。只把入度为零的点放入小根堆。取出的总数不足n说明存在环。
 

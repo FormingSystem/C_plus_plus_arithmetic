@@ -258,7 +258,7 @@ auto count = after - first;
 ## 相邻题型与其他接口
 
 - [A10 在 D 天内送达包裹的能力](../../P11_numeric/A10_二分答案求最低运力/题目.md)　最重一件给下界，总重量给上界。用 `0LL` 累加总重，再用 `std::midpoint(lo, hi)` 取中点。 [gcd、accumulate 与 iota 用法与题型](../../P11_numeric/README.md)
-- [A28 埃氏筛与区间计数](../../P07_vector/vector/A28_埃氏筛与区间计数/题目.md)　先筛掉合数，再统计质数前缀和。端点超出 `[1,m]` 时必须先报告越界。 [vector 用法与题型](../../P07_vector/vector/README.md)
+- [A28 A % B Problem](../../P07_vector/vector/A28_埃氏筛与区间计数/题目.md)　先筛掉合数，再统计质数前缀和。端点超出 `[1,m]` 时必须先报告越界。 [vector 用法与题型](../../P07_vector/vector/README.md)
 - [A13 Movie Festival](../../P04_pair/A13_活动选择/题目.md)　把结束时间放到 `first`，默认排序后优先试最早结束的电影。 [pair 用法与题型](../../P04_pair/README.md)
 
 [06 排序、二分与数值算法](../../周末算法备考/01_标准库/06_排序与常用算法.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)

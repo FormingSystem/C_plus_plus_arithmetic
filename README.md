@@ -2,7 +2,14 @@
 
 [按题意选方法](周末算法备考/选型与反例.md) · [按接口学](周末算法备考/01_标准库/README.md) · [查题名或题号](周末算法备考/题库.md) · [图论与树](周末算法备考/图论.md) · [限时模拟](周末算法备考/03_模拟/README.md) · [交卷检查](周末算法备考/考前检查.md)
 
-面向允许 STL、使用标准输入输出的 C++20 机考。掌握循环、条件和函数后即可开始。**7 章导读、23 节接口课、112 道独立编程题**。每道题的题面、题解和可提交的单文件程序都在所属接口目录里。同一道题可以从多个入口找到，只计一次。
+面向允许 STL、使用标准输入输出的 C++20 机考。**7 章导读、23 节接口课、112 道平台原题**。每题都放在所用接口的目录下，先看题型归纳，再读题、手推样例、核对题解和 C++20 程序。
+
+[按接口查 112 道原题](周末算法备考/题库.md)　力扣 69 道、牛客 9 道、洛谷 16 道、CSES 9 道、AtCoder 7 道、Kattis 和 UVa 各 1 道。题名打开本地中文题意，平台编号直达原题。C、A、M 分别表示经典练习、专项训练和模拟卷，编号只用于本书导航。
+
+| 从哪开始 | 读题与提交 |
+|---|---|
+| [A04 两数之和](P05_map/map/A04_两数之和/题目.md) · [力扣 1](https://leetcode.cn/problems/two-sum/) | 在 `map` 课练查补数。力扣要求返回两个从 0 开始的下标，本地 `main` 把它们打印到一行。提交时保留 `Solution` 类。 |
+| [A03 合并表记录](P05_map/map/A03_有序频数统计/题目.md) · [牛客 HJ8](https://www.nowcoder.com/practice/de044e89123f4a7482bd2b214a685201) | 在同一课练同键累加。牛客要求按键升序输出合并记录，直接提交含 `main` 的程序。 |
 
 | 现在要做什么 | 建议从这里开始 |
 |---|---|
@@ -17,11 +24,11 @@
 
 | 题目要求 | 接口与头文件 | 做题时先想清楚 |
 |---|---|---|
-| 保序删除所有指定值 | [erase](P07_vector/vector/README.md) · `<vector>` | [C43](P07_vector/vector/C43_原地删除指定值/题目.md) 输出剩余个数，函数返回删除个数 |
+| 原地移除指定值 | [erase](P07_vector/vector/README.md) · `<vector>` | [C43](P07_vector/vector/C43_原地删除指定值/题目.md) 返回剩余个数，`erase` 返回删除个数 |
 | 判断文本开头或结尾 | [starts_with、ends_with](P01_string/README.md) · `<string>` | [C18](P01_string/C18_字符串旋转判定/题目.md) 的旋转串也可能只在中间出现，需要 `find` |
 | 只查键是否存在 | [contains](P06_set/set/README.md) · `<set>` 或 `<map>` | [C27](P06_set/set/C27_集合交集去重/题目.md) 只查存在性，[C23](P05_map/map/C23_和为K的最长子数组/题目.md) 还要取下标，直接用 `find` |
-| 先排序再去重 | [ranges::sort、ranges::unique](P10_algorithm/sort/README.md) · `<algorithm>` | [C52](P10_algorithm/sort/C52_排序去重/题目.md) 删除返回的尾段。[C41](P04_pair/C41_坐标排序去重/题目.md) 要同时比较两个坐标 |
-| 在有序表里找边界 | [ranges::equal_range](P10_algorithm/lower_upper_bound/README.md) · `<algorithm>` | [C53](P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题目.md) 查同一值。[A09](P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) 查闭区间，两个端点分别用 `lower_bound`、`upper_bound` |
+| 先排序再去重 | [ranges::sort、ranges::unique](P10_algorithm/sort/README.md) · `<algorithm>` | [C52](P10_algorithm/sort/C52_排序去重/题目.md) 删除返回的尾段。[C41](P04_pair/C41_坐标排序去重/题目.md) 先统一骨牌两端的顺序，再排序计数，不能去重 |
+| 在有序表里找边界 | [ranges::equal_range](P10_algorithm/lower_upper_bound/README.md) · `<algorithm>` | [C53](P10_algorithm/lower_upper_bound/C53_有序数组的首末位置/题目.md) 返回目标值首末位置的零基下标。[A09](P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) 查闭区间，两个端点分别用 `lower_bound`、`upper_bound` |
 | 二分最小可行答案 | [midpoint](P11_numeric/README.md) · `<numeric>` | [A10](P11_numeric/A10_二分答案求最低运力/题目.md) 中 `lo < hi`，整数中点向第一个参数取整 |
 | 找下一个排列 | [ranges::next_permutation](P10_algorithm/next_permutation/README.md) · `<algorithm>` | [C55](P10_algorithm/next_permutation/C55_下一个更大的数/题目.md) 读 `.found`。[C16](P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md) 从最小排列开始枚举 |
 | 数集合大小、枚举候选站 | [popcount、countr_zero](周末算法备考/01_标准库/07_位运算与进阶工具.md) · `<bit>` | [A30](P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) 用无符号数表示候选集合，集合非空时再取下标 |
@@ -63,8 +70,8 @@
 
 | 章节 | 接口与数据结构 | 从题意判断 |
 |---|---|---|
-| [01 输入与数值](周末算法备考/01_标准库/01_输入输出与数值.md) | [cin 与 getline](P15_iostream/README.md) | [一行算一组](P15_iostream/C62_逐行求和/题目.md)时，空行能否跳过？ |
-| [02 序列与记录](周末算法备考/01_标准库/02_数组与序列.md) | [vector](P07_vector/vector/README.md) · [array](P08_array/README.md) · [pair](P04_pair/README.md) · [tuple](P12_tuple/README.md) | [按日补录](P07_vector/vector/A23_树状数组/题目.md)和区间求和交替出现，前缀表还合适吗？ |
+| [01 输入与数值](周末算法备考/01_标准库/01_输入输出与数值.md) | [cin 与 getline](P15_iostream/README.md) | [一行算一组](P15_iostream/C62_逐行求和/题目.md)时，没有组数该怎样读到文件结束？ |
+| [02 序列与记录](周末算法备考/01_标准库/02_数组与序列.md) | [vector](P07_vector/vector/README.md) · [array](P08_array/README.md) · [pair](P04_pair/README.md) · [tuple](P12_tuple/README.md) | [单点增加](P07_vector/vector/A23_树状数组/题目.md)和区间求和交替出现，前缀表还合适吗？ |
 | [03 字符与字符串](周末算法备考/01_标准库/03_字符串与字符.md) | [cctype](P02_cctype/README.md) · [string](P01_string/README.md) | [匹配成功后](P01_string/A26_KMP重叠匹配/题目.md)，还要保留哪些重叠字符？ |
 | [04 映射与集合](周末算法备考/01_标准库/04_映射与集合.md) | [map](P05_map/map/README.md) · [multimap](P05_map/multimap/README.md) · [set](P06_set/set/README.md) · [multiset](P06_set/multiset/README.md) | [滑动窗口](P06_set/multiset/M10_滑动窗口中位数/题目.md)里移出一个 2，怎样留下另一个 2？ |
 | [05 栈、队列与堆](周末算法备考/01_标准库/05_栈队列与堆.md) | [stack](P09_stack/README.md) · [queue](P03_queue/queue/README.md) · [deque](P03_queue/deque/README.md) · [priority_queue](P03_queue/priority_queue/README.md) | [随时查询第 k 大](P03_queue/priority_queue/C37_数据流第K大/题目.md)时，最小堆里应该留谁？ |
@@ -73,15 +80,15 @@
 
 ## 跨章节练习
 
-- **图论与树**　[23 道图与树练习](周末算法备考/图论.md)已计入题库。先从 [C44 建邻接表](P07_vector/vector/C44_按输入顺序构建邻接表/题目.md)开始，再按边权区分 [A14 等代价且非负](P03_queue/queue/A14_迷宫最短路/题目.md)、[A36 只有 0 和 1](P03_queue/deque/A36_反向道路与0-1最短路/题目.md)、[A16 一般非负权](P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)和 [C11 含负边](P07_vector/vector/C11_Bellman-Ford与负环/题目.md)。
+- **图论与树**　[23 道图与树练习](周末算法备考/图论.md)已计入题库。先从 [C44 建邻接表](P07_vector/vector/C44_按输入顺序构建邻接表/题目.md)开始，再按边权区分 [A14 八方向等步长](P03_queue/queue/A14_迷宫最短路/题目.md)、[A36 移除障碍的代价为 0 或 1](P03_queue/deque/A36_反向道路与0-1最短路/题目.md)、[A16 一般非负权](P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)和 [C11 含负边](P07_vector/vector/C11_Bellman-Ford与负环/题目.md)。
 - **动态规划**　从 [C45 爬楼梯](P07_vector/动态规划/C45_爬楼梯/题目.md)学会定义状态，再试 [C46 网格路径](P07_vector/动态规划/C46_网格最小路径和/题目.md)和 [A17 背包](P07_vector/动态规划/A17_0-1背包/题目.md)。另有[动态规划专题大纲](Dynamic_Programming/大纲.md)，规划 10 章，目前可读[第 1 章 · 正则表达式匹配](Dynamic_Programming/P01_正则表达式匹配：从困难题建立%20DP%20总视角.md)。该章使用 `Solution::isMatch`，单独阅读，不计入 112 题。
-- **读图推演**　接口课包含 35 幅样例推演图。试做 [A04 两数之和](P05_map/map/A04_两数之和/题目.md)，读到 7 时，前面有两个 2，该取哪一个下标？
+- **读图推演**　接口课包含 35 幅样例推演图。试做 [A04 两数之和](P05_map/map/A04_两数之和/题目.md)，目标是 9，读到下标 3 的 7 时，怎样找出 2 的下标？
 
-![两数之和如何保留最早位置](P05_map/map/assets/A04.svg)
+![两数之和先查补数再登记下标](P05_map/map/assets/A04.svg)
 
 ## 在本机验证
 
-[Windows 环境图解](周末算法备考/00_环境/README.md)含 18 张 1920×1080 截图。练习工程用 C23 演示离线样例与 GoogleTest，首次配置 GoogleTest 需要联网。做题时只需提交题目要求的 C++20 程序。
+[Windows 环境图解](周末算法备考/00_环境/README.md)含 18 张 1920×1080 截图。练习工程用 C23 演示离线样例与 GoogleTest，首次配置 GoogleTest 需要联网。本地按题面给出的输入运行。在线提交前请核对页面要求的接口。
 
 题库自测需要 Python 3.9+ 和 PATH 中支持 C++20 的 `g++`。随书脚本使用 `-std=c++20`，已在 Windows 的 GCC 14.2.0 上验证。考场先核对可选语言标准，允许 STL 仍需确认编译器和标准库支持所用接口。在仓库根目录打开 PowerShell，保留接口目录和 `周末算法备考` 的相对位置，只运行自己信任的代码。
 
