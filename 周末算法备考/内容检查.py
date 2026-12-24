@@ -163,9 +163,43 @@ def check_origin(key, question, prompt, seen):
     target = parsed.netloc + parsed.path
     require(platform in PROBLEM_PAGES and re.fullmatch(PROBLEM_PAGES[platform], target),
             question, "链接必须指向对应平台的原题页")
+    # 力扣和牛客练习页的 URL 没有可直接比较的数字编号，其余按原站的路径核对。
+    slug = parsed.path.rstrip("/").split("/")[-1]
+    if platform in {"CSES", "洛谷", "Kattis", "UVa", "AtCoder"}:
+        expected = slug.removesuffix(".pdf")
+        if platform == "AtCoder":
+            expected = expected.replace("_", " ").upper()
+        require(number == expected, question, "平台编号与题目网址不符")
+    elif platform == "牛客" and parsed.netloc == "ac.nowcoder.com":
+        require(number == parsed.path.removeprefix("/acm/contest/"),
+                question, "牛客比赛编号或题号与网址不符")
     require(target not in seen, question, f"原题与 {seen.get(target)} 重复")
     seen[target] = key
     return title, f"[{platform} {number}]({url})", url
+
+
+def check_practice_tables(book, paths, references):
+    """专项、试卷、复盘与图论四个入口均应指向相同的本地题面和平台题目。"""
+    for name, group in (("02_专项/README.md", "A"), ("03_模拟/README.md", "M"),
+                        ("03_模拟/复盘对照.md", "M"), ("图论.md", None)):
+        page = book / name
+        found = set()
+        for line in read(page).splitlines():
+            if not line.startswith("|") or "/题目.md)" not in line:
+                continue
+            entry = re.search(r"\[([ACM]\d+) ([^\]]+)\]\(([^)]+/题目\.md)\)", line)
+            require(entry and entry[1] in references, page, "题目行缺少正确的题号和链接")
+            key, label, link = entry.groups()
+            title, origin = references[key]
+            require(key not in found, page, f"{key} 重复收录")
+            found.add(key)
+            require(label == title and origin in line and
+                    (page.parent / unquote(link)).resolve() == paths[key] / "题目.md",
+                    page, f"{key} 与原题或本地题面不一致")
+        if group:
+            require(found == {key for key in paths if key.startswith(group)}, page, "题号范围有误")
+        else:
+            require(len(found) == 23, page, "图论与树应收录 23 道原题")
 
 
 def check_calls(key, row, card, source, indices, level):
@@ -242,6 +276,7 @@ def check_material(root, bank, read_examples):
 
     examples = []
     origins = {}
+    references = {}
     for folder, doc in sorted(lessons.items()):
         page = folder / "README.md"
         for index in (guide, root / "README.md"):
@@ -274,12 +309,18 @@ def check_material(root, bank, read_examples):
                 prompt = check_return_links(question, solution, source).split("### 输入 1", 1)[0]
                 require("## 输入" in prompt and "输出" in prompt, question, "缺少输入输出说明")
                 title, origin, url = check_origin(key, question, prompt, origins)
+                references[key] = (title, origin)
+                require(re.findall(r"^## (.+)$", prompt, re.M) == ["题意", "输入", "输出", "样例"],
+                        question, "请按题意、输入、输出、样例组织题面")
                 for index, rows_by_id in indices.items():
                     if key in rows_by_id:
                         indexed = rows_by_id[key]
                         require(origin in indexed and f"[{key} {title}]" in indexed,
                                 index, f"{key} 的原题编号、题名或链接未同步")
                 answer = check_return_links(solution, question, source)
+                original = next(line for line in prompt.splitlines() if line.startswith("**原题**"))
+                require(original in answer.splitlines() and title in answer.splitlines()[0],
+                        solution, "题解标题或出处与原题不一致")
                 require("O(" in answer, solution, "请说明复杂度")
                 require(re.search(r"反例|复验|变式|自测|易错|如果|换成|条件|错误|若", answer),
                         solution, "请补充边界、反例或变式")
@@ -301,6 +342,7 @@ def check_material(root, bank, read_examples):
                 require(samples == list(read_examples(question)[0]), page, f"{key} 首组样例与题面不符")
                 checked.add(key)
         require(checked == set(by_id), page, f"例题未在所属难度下检查 {sorted(set(by_id) - checked)}")
+    check_practice_tables(book, paths, references)
     links = check_links(root, page_sets)
     print(f"教材检查通过　{len(lessons)} 节接口课，{len(paths)} 道题，{len(origins)} 个独立原题入口，{links} 处本地链接")
     return examples

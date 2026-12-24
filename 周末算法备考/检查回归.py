@@ -58,6 +58,18 @@ class MaterialTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "原题与 A04 重复"):
             内容检查.check_origin("A04", page, text.replace("two-sum/", "two-sum/?lang=zh"), seen)
 
+    def test_origin_in_answer_and_exam(self):
+        self.reject(self.folders["A04"] / "题解.md", "力扣 1 ·", "力扣 2 ·", "题解标题或出处")
+        self.reject(ROOT / "周末算法备考/03_模拟/README.md",
+                    "力扣 2351", "力扣 2352", "M01 与原题或本地题面不一致")
+
+    def test_platform_number_matches_url(self):
+        self.reject(self.folders["A30"] / "题目.md", "CSES 1690", "CSES 1691", "平台编号")
+        self.reject(self.folders["C62"] / "题目.md", "5657/G ·", "5657/A ·", "牛客比赛编号")
+
+    def test_question_layout(self):
+        self.reject(self.folders["A04"] / "题目.md", "## 题意", "## 练习", "按题意、输入")
+
     def test_stale_catalogue(self):
         self.reject(ROOT / "周末算法备考/题库.md", "first.emplace(sum, i)",
                     "first[sum] = i", "C23 的难度或关键调用")
