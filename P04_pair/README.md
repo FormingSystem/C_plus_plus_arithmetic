@@ -100,7 +100,7 @@ auto [finish, start] = a.front();
 
 合并所有相交的闭区间，共用端点也要合并。
 
-[C03 合并区间](C03_合并区间/题目.md)　[题解](C03_合并区间/题解.md) · [C++](C03_合并区间/C03.cpp) · [图解](assets/C03.svg) · [力扣 56 · 合并区间](https://leetcode.cn/problems/merge-intervals/)
+[C03 合并区间](C03_合并区间/题目.md)　[题解](C03_合并区间/题解.md) · [C++](C03_合并区间/C03.cpp) · [放大原图](assets/C03.svg) · [力扣 56 · 合并区间](https://leetcode.cn/problems/merge-intervals/)
 
 **调用**　`merged.emplace_back(l, r)、merged.back().second`。用左端作为第一项。遇到重叠时只扩张右端，包含关系不能缩短结果。
 
@@ -164,7 +164,7 @@ auto [finish, start] = a.front();
 
 电影可以首尾相接，求最多能从头到尾看完几场。
 
-[A13 Movie Festival](A13_Movie_Festival/题目.md)　[题解](A13_Movie_Festival/题解.md) · [C++](A13_Movie_Festival/A13.cpp) · [图解](assets/A13.svg) · [CSES 1629 · Movie Festival](https://cses.fi/problemset/task/1629/)
+[A13 Movie Festival](A13_Movie_Festival/题目.md)　[题解](A13_Movie_Festival/题解.md) · [C++](A13_Movie_Festival/A13.cpp) · [放大原图](assets/A13.svg) · [CSES 1629 · Movie Festival](https://cses.fi/problemset/task/1629/)
 
 **调用**　`auto [finish, start] : movies、std::sort(movies.begin(), movies.end())`。将结束时刻放到 `first`，默认排序后优先尝试最早散场的电影。时间相接时仍能观看下一场。
 

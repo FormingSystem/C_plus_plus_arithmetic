@@ -115,7 +115,7 @@ isEmpty
 
 求每个连续k项窗口的最大值。
 
-[A12 滑动窗口最大值](A12_滑动窗口最大值/题目.md)　[题解](A12_滑动窗口最大值/题解.md) · [C++](A12_滑动窗口最大值/A12.cpp) · [图解](assets/A12.svg) · [力扣 239](https://leetcode.cn/problems/sliding-window-maximum/)
+[A12 滑动窗口最大值](A12_滑动窗口最大值/题目.md)　[题解](A12_滑动窗口最大值/题解.md) · [C++](A12_滑动窗口最大值/A12.cpp) · [放大原图](assets/A12.svg) · [力扣 239](https://leetcode.cn/problems/sliding-window-maximum/)
 
 **调用**　`q.pop_front()、q.pop_back()`。队头检查下标过期，队尾删除不再可能成为最大值的候选。
 
@@ -192,7 +192,7 @@ isEmpty
 
 四向走到右下角，最少需要移除几个障碍？
 
-[A36 到达角落需要移除障碍物的最小数目](A36_到达角落需要移除障碍物的最小数目/题目.md)　[题解](A36_到达角落需要移除障碍物的最小数目/题解.md) · [C++](A36_到达角落需要移除障碍物的最小数目/A36.cpp) · [图解](assets/A36.svg) · [力扣 2290](https://leetcode.cn/problems/minimum-obstacle-removal-to-reach-corner/)
+[A36 到达角落需要移除障碍物的最小数目](A36_到达角落需要移除障碍物的最小数目/题目.md)　[题解](A36_到达角落需要移除障碍物的最小数目/题解.md) · [C++](A36_到达角落需要移除障碍物的最小数目/A36.cpp) · [放大原图](assets/A36.svg) · [力扣 2290](https://leetcode.cn/problems/minimum-obstacle-removal-to-reach-corner/)
 
 **调用**　`q.emplace_front(next, x, y)、q.emplace_back(next, x, y)`。进入空地的代价为 0，从队头加入。进入障碍的代价为 1，从队尾加入。
 

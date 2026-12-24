@@ -333,7 +333,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 城市间道路双向、长度为正，反复询问两城最短距离。
 
-[C10 Shortest Routes II](C10_Shortest_Routes_II/题目.md) · [CSES 1672](https://cses.fi/problemset/task/1672/) · [题解](C10_Shortest_Routes_II/题解.md) · [C++](C10_Shortest_Routes_II/C10.cpp) · [图解](assets/C10.svg)
+[C10 Shortest Routes II](C10_Shortest_Routes_II/题目.md) · [CSES 1672](https://cses.fi/problemset/task/1672/) · [题解](C10_Shortest_Routes_II/题解.md) · [C++](C10_Shortest_Routes_II/C10.cpp) · [放大原图](assets/C10.svg)
 
 **调用**　`std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]`。双向道路写入两个方向，重边取短。把允许中转的城市放在最外层，逐轮更新距离表。
 
@@ -365,11 +365,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 -1
 ```
 
+**看图前先想**　允许从 2 中转后，城市 1 到 3 的距离是多少？
+
+![Shortest Routes II · 样例 1 的推演](assets/C10.svg)
+
+经 2 只要 2 + 3 = 5，短于直达的 9。再允许从 3 中转，到 4 的距离变为 5 + 1 = 6。
+
 ### C11　Single source shortest path, negative weights
 
 从固定起点沿有向边到达指定点，区分有限最短路、不可达和无下界。
 
-[C11 Single source shortest path, negative weights](C11_Single_source_shortest_path_negative_weights/题目.md) · [Kattis shortestpath3](https://open.kattis.com/problems/shortestpath3) · [题解](C11_Single_source_shortest_path_negative_weights/题解.md) · [C++](C11_Single_source_shortest_path_negative_weights/C11.cpp) · [图解](assets/C11.svg)
+[C11 Single source shortest path, negative weights](C11_Single_source_shortest_path_negative_weights/题目.md) · [Kattis shortestpath3](https://open.kattis.com/problems/shortestpath3) · [题解](C11_Single_source_shortest_path_negative_weights/题解.md) · [C++](C11_Single_source_shortest_path_negative_weights/C11.cpp) · [放大原图](assets/C11.svg)
 
 **调用**　`graph[e.from].push_back(e.to)、dist.swap(next)`。起点不可达的边不参与松弛。先按轮次求有限距离，再把负环影响沿出边传播到查询点。
 
@@ -407,6 +413,12 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 Impossible
 Impossible
 ```
+
+**看图前先想**　同样有负环，为什么问 4 和问 7 得到不同的答案？
+
+![Single source shortest path, negative weights · 样例 1 的推演](assets/C11.svg)
+
+从 1 能到达 2，绕 2 → 3 → 2 每圈减少 3，再从 3 走到 4，故答 `-Infinity`。从 1 到不了 7，故答 `Impossible`。
 
 ## 接口实验 · 插入邻居后引用是否还有效？
 

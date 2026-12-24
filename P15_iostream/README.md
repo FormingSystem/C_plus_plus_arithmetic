@@ -126,7 +126,7 @@ C61 每组固定有两个数，可以连续用 `>>` 提取。C62 每行的数目
 
 求数组中最长连续严格递增段的长度。
 
-[M05 最长连续递增序列](M05_最长连续递增序列/题目.md)　[题解](M05_最长连续递增序列/题解.md) · [C++](M05_最长连续递增序列/M05.cpp) · [图解](assets/M05.svg) · [力扣 674](https://leetcode.cn/problems/longest-continuous-increasing-subsequence/)
+[M05 最长连续递增序列](M05_最长连续递增序列/题目.md)　[题解](M05_最长连续递增序列/题解.md) · [C++](M05_最长连续递增序列/M05.cpp) · [放大原图](assets/M05.svg) · [力扣 674](https://leetcode.cn/problems/longest-continuous-increasing-subsequence/)
 
 **调用**　`cin >> x、max(best, len)`。读入数组后依次比较相邻项。相等也中断当前段，每到一个新位置都更新最长长度。
 

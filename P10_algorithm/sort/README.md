@@ -103,7 +103,7 @@ a.erase(tail.begin(), tail.end());
 
 餐厅先按城市名字典序升序，同城再按评分降序，输出原编号。
 
-[A02 Guidebook](A02_Guidebook/题目.md)　[题解](A02_Guidebook/题解.md) · [C++](A02_Guidebook/A02.cpp) · [图解](assets/A02.svg) · [AtCoder ABC128 B · Guidebook](https://atcoder.jp/contests/abc128/tasks/abc128_b)
+[A02 Guidebook](A02_Guidebook/题目.md)　[题解](A02_Guidebook/题解.md) · [C++](A02_Guidebook/A02.cpp) · [放大原图](assets/A02.svg) · [AtCoder ABC128 B · Guidebook](https://atcoder.jp/contests/abc128/tasks/abc128_b)
 
 **调用**　`std::ranges::sort(a, ahead)`。先比较城市字符串，城市相同才比较评分。保留读入时的编号，排序后按新顺序逐行输出原编号。
 

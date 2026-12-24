@@ -97,7 +97,7 @@ do {
 
 返回字符串所有不同的排列，本地按字典序列出。
 
-[C16 套餐内商品的排列顺序](C16_套餐内商品的排列顺序/题目.md)　[题解](C16_套餐内商品的排列顺序/题解.md) · [C++](C16_套餐内商品的排列顺序/C16.cpp) · [图解](assets/C16.svg) · [力扣 LCR 157 · 套餐内商品的排列顺序](https://leetcode.cn/problems/zi-fu-chuan-de-pai-lie-lcof/)
+[C16 套餐内商品的排列顺序](C16_套餐内商品的排列顺序/题目.md)　[题解](C16_套餐内商品的排列顺序/题解.md) · [C++](C16_套餐内商品的排列顺序/C16.cpp) · [放大原图](assets/C16.svg) · [力扣 LCR 157 · 套餐内商品的排列顺序](https://leetcode.cn/problems/zi-fu-chuan-de-pai-lie-lcof/)
 
 **调用**　`std::ranges::sort(s)、std::ranges::next_permutation(s).found`。先排序到最小排列，每轮把当前串加入答案，再调用后继。`.found` 为假时排列已经恢复为最小。
 

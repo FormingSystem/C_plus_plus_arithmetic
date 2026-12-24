@@ -64,7 +64,7 @@ for (; first != last; ++first) joined += first->second;
 
 将字母种类和频次相同的词归在同一组。
 
-[C13 字母异位词分组](C13_字母异位词分组/题目.md) · [力扣 49](https://leetcode.cn/problems/group-anagrams/) · [题解](C13_字母异位词分组/题解.md) · [C++](C13_字母异位词分组/C13.cpp) · [图解](assets/C13.svg)
+[C13 字母异位词分组](C13_字母异位词分组/题目.md) · [力扣 49](https://leetcode.cn/problems/group-anagrams/) · [题解](C13_字母异位词分组/题解.md) · [C++](C13_字母异位词分组/C13.cpp) · [放大原图](assets/C13.svg)
 
 **调用**　`records.emplace(key, word)、records.equal_range(it->first)`。排序后的副本作键，原词作值。相同单词重复出现也必须保留每一份。
 
@@ -85,6 +85,12 @@ eat
 "arc" "car" "arc"
 "tea" "eat"
 ```
+
+**看图前先想**　第二次读到 `arc` 时，键 `acr` 下面会留下几个词？
+
+![字母异位词分组 · 样例 1 的推演](assets/C13.svg)
+
+依次保留 `arc`、`car`、`arc` 三项。`equal_range` 取出整组，重复词也占一项。
 
 ## 进阶例题 · 同分保序
 

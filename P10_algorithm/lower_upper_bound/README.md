@@ -100,7 +100,7 @@ auto count = hi - lo;
 
 数组未承诺有序，统计各闭区间内的元素个数，重复也计入。
 
-[A09 【模板】整数域二分](A09_整数域二分/题目.md)　[题解](A09_整数域二分/题解.md) · [C++](A09_整数域二分/A09.cpp) · [图解](assets/A09.svg) · [牛客 22353/1001 · 【模板】整数域二分](https://ac.nowcoder.com/acm/contest/22353/1001)
+[A09 【模板】整数域二分](A09_整数域二分/题目.md)　[题解](A09_整数域二分/题解.md) · [C++](A09_整数域二分/A09.cpp) · [放大原图](assets/A09.svg) · [牛客 22353/1001 · 【模板】整数域二分](https://ac.nowcoder.com/acm/contest/22353/1001)
 
 **调用**　`std::ranges::sort(a)、std::ranges::lower_bound(a, low)、std::ranges::upper_bound(a, high)`。先排序。若下限不大于上限，用首个大于上限的位置减去首个不小于下限的位置，重复值也能全部计入。
 
@@ -185,7 +185,7 @@ auto count = hi - lo;
 
 保持相对顺序选数，求最长严格递增子序列的长度。
 
-[A19 最长递增子序列](A19_最长递增子序列/题目.md)　[题解](A19_最长递增子序列/题解.md) · [C++](A19_最长递增子序列/A19.cpp) · [图解](assets/A19.svg) · [力扣 300 · 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/)
+[A19 最长递增子序列](A19_最长递增子序列/题目.md)　[题解](A19_最长递增子序列/题解.md) · [C++](A19_最长递增子序列/A19.cpp) · [放大原图](assets/A19.svg) · [力扣 300 · 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/)
 
 **调用**　`std::lower_bound(tails.begin(), tails.end(), x)、tails.push_back(x)`。找到首个不小于 x 的末值并替换，若返回 `end()` 则追加。等值不能使长度增加。
 

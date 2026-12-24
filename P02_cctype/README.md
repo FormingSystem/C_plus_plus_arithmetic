@@ -106,7 +106,7 @@ YES
 
 找出不在禁用表中的唯一最高频单词。
 
-[A01 最常见的单词](A01_最常见的单词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) · [题解](A01_最常见的单词/题解.md) · [C++](A01_最常见的单词/A01.cpp) · [图解](assets/A01.svg)
+[A01 最常见的单词](A01_最常见的单词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) · [题解](A01_最常见的单词/题解.md) · [C++](A01_最常见的单词/A01.cpp) · [放大原图](assets/A01.svg)
 
 **调用**　`std::isalpha(ch)、std::tolower(ch)、++count[word]`。标点结束一个词，连续标点不产生空词。最后补一个分隔符，末词也能计入。
 
@@ -123,6 +123,12 @@ red
 ```text
 blue
 ```
+
+**看图前先想**　读到第二个 `red` 后，计数表里有几个词？
+
+![最常见的单词 · 样例 1 的推演](assets/A01.svg)
+
+这两个词转成小写后都在禁用表里，计数表仍为空。第一次读到 `Blue` 才写入 `blue → 1`。
 
 ## 相邻题型与其他接口
 

@@ -142,7 +142,7 @@ true
 
 合并指定元素所属集合，随时判断两元素是否属于同一集合。
 
-[A15 【模板】并查集](A15_并查集/题目.md)　[题解](A15_并查集/题解.md) · [C++](A15_并查集/A15.cpp) · [图解](assets/A15.svg) · [洛谷 P3367 · 【模板】并查集](https://www.luogu.com.cn/problem/P3367)
+[A15 【模板】并查集](A15_并查集/题目.md)　[题解](A15_并查集/题解.md) · [C++](A15_并查集/A15.cpp) · [放大原图](assets/A15.svg) · [洛谷 P3367 · 【模板】并查集](https://www.luogu.com.cn/problem/P3367)
 
 **调用**　`std::iota(parent.begin(), parent.end(), 0)、std::swap(a, b)`。初始化每个元素的父节点为自己。操作 1 按大小合并集合，操作 2 比较两个根，相同输出 `Y`，不同输出 `N`。
 

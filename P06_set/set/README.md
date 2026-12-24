@@ -64,7 +64,7 @@ fresh 为假，集合大小仍是 1，it 和 next 都指向 a7。若只要人数
 
 找出最先第二次出现的小写字母。
 
-[M01 第一个出现两次的字母](M01_第一个出现两次的字母/题目.md) · [力扣 2351](https://leetcode.cn/problems/first-letter-to-appear-twice/) · [题解](M01_第一个出现两次的字母/题解.md) · [C++](M01_第一个出现两次的字母/M01.cpp) · [图解](assets/M01.svg)
+[M01 第一个出现两次的字母](M01_第一个出现两次的字母/题目.md) · [力扣 2351](https://leetcode.cn/problems/first-letter-to-appear-twice/) · [题解](M01_第一个出现两次的字母/题解.md) · [C++](M01_第一个出现两次的字母/M01.cpp) · [放大原图](assets/M01.svg)
 
 **调用**　`seen.insert(ch).second`。插入返回假时，当前字母已经出现过。立即返回，不能按字母表顺序挑选。
 
@@ -79,6 +79,12 @@ abbca
 ```text
 b
 ```
+
+**看图前先想**　`abbca` 中最早出现的字母，和最早发生重复的字母相同吗？
+
+![第一个出现两次的字母 · 样例 1 的推演](assets/M01.svg)
+
+先读到 `a`，但第 3 个字符 `b` 已使 `insert` 的第二个返回值变成 `false`。此时直接返回 `b`。
 
 ## 进阶例题 · 交集去重
 

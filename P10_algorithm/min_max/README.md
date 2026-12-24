@@ -98,7 +98,7 @@ for (long long x : {4LL, -1LL}) {
 
 求非空连续子数组的最大和，允许全部为负。
 
-[C02 最大子数组和](C02_最大子数组和/题目.md)　[题解](C02_最大子数组和/题解.md) · [C++](C02_最大子数组和/C02.cpp) · [图解](assets/C02.svg) · [力扣 53 · 最大子数组和](https://leetcode.cn/problems/maximum-subarray/)
+[C02 最大子数组和](C02_最大子数组和/题目.md)　[题解](C02_最大子数组和/题解.md) · [C++](C02_最大子数组和/C02.cpp) · [放大原图](assets/C02.svg) · [力扣 53 · 最大子数组和](https://leetcode.cn/problems/maximum-subarray/)
 
 **调用**　`max(x, ending + x)、max(best, ending)`。在单独从当前位置开始和接在上一段之后间取大。全局最优从首项起算。
 
@@ -128,7 +128,7 @@ for (long long x : {4LL, -1LL}) {
 
 单位宽的柱子之间下雨后能留下多少水？
 
-[C04 接雨水](C04_接雨水/题目.md)　[题解](C04_接雨水/题解.md) · [C++](C04_接雨水/C04.cpp) · [图解](assets/C04.svg) · [力扣 42 · 接雨水](https://leetcode.cn/problems/trapping-rain-water/)
+[C04 接雨水](C04_接雨水/题目.md)　[题解](C04_接雨水/题解.md) · [C++](C04_接雨水/C04.cpp) · [放大原图](assets/C04.svg) · [力扣 42 · 接雨水](https://leetcode.cn/problems/trapping-rain-water/)
 
 **调用**　`max(leftMax, h[left])、max(rightMax, h[right])`。从两端维护已知最高柱，先结算上界较低的一边。总量用64位。
 

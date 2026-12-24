@@ -99,7 +99,7 @@ bool twice = can.test(6);
 
 把正整数按位置分成两组，要求总和相等。
 
-[C15 分割等和子集](C15_分割等和子集/题目.md)　[题解](C15_分割等和子集/题解.md) · [C++](C15_分割等和子集/C15.cpp) · [图解](assets/C15.svg) · [力扣 416](https://leetcode.cn/problems/partition-equal-subset-sum/)
+[C15 分割等和子集](C15_分割等和子集/题目.md)　[题解](C15_分割等和子集/题解.md) · [C++](C15_分割等和子集/C15.cpp) · [放大原图](assets/C15.svg) · [力扣 416](https://leetcode.cn/problems/partition-equal-subset-sum/)
 
 **调用**　`can.set(0)、can |= can << x、can.test(sum / 2)`。总和为奇数直接判否。否则以总和的一半为目标，第 0 位表示空选。将旧状态左移本项重量并取或，每个位置只能用一次。
 

@@ -148,7 +148,7 @@ for (int c = 4; c >= 2; --c) {
 
 每件物品最多取一次，在不超重的前提下让价值最高。
 
-[A17 Knapsack 1](A17_Knapsack_1/题目.md) · [AtCoder DP D](https://atcoder.jp/contests/dp/tasks/dp_d?lang=en) · [题解](A17_Knapsack_1/题解.md) · [C++](A17_Knapsack_1/A17.cpp) · [图解](assets/A17.svg)
+[A17 Knapsack 1](A17_Knapsack_1/题目.md) · [AtCoder DP D](https://atcoder.jp/contests/dp/tasks/dp_d?lang=en) · [题解](A17_Knapsack_1/题解.md) · [C++](A17_Knapsack_1/A17.cpp) · [放大原图](assets/A17.svg)
 
 **调用**　`std::max(dp[c], dp[c - w] + v)`。容量倒序更新，读取的较小容量仍是上一轮的结果。
 
@@ -166,6 +166,12 @@ for (int c = 4; c >= 2; --c) {
 ```text
 9
 ```
+
+**看图前先想**　容量为 5 时，第三件价值 8，为什么不选它？
+
+![Knapsack 1 · 样例 1 的推演](assets/A17.svg)
+
+选第三件只剩容量 1，前两件都装不下。旧方案用容量 2 和 3 装下两件，价值 4 + 5 = 9。
 
 ### A18　零钱兑换
 

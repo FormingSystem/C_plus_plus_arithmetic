@@ -118,9 +118,9 @@ abc
 
 含空格与符号的字符串中，找不含重复字符的最长连续段。
 
-[A08 无重复字符的最长子串](A08_无重复字符的最长子串/题目.md) · [力扣 3](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) · [题解](A08_无重复字符的最长子串/题解.md) · [C++](A08_无重复字符的最长子串/A08.cpp) · [图解](assets/A08.svg)
+[A08 无重复字符的最长子串](A08_无重复字符的最长子串/题目.md) · [力扣 3](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) · [题解](A08_无重复字符的最长子串/题解.md) · [C++](A08_无重复字符的最长子串/A08.cpp) · [放大原图](assets/A08.svg)
 
-**调用**　`last.fill(-1)、std::max(left, last[x] + 1)`。把全部 256 个字节位置标成未出现。每次遇到已见字符，左端只能右移。
+**调用**　`last.fill(-1)、std::max(left, last[x] + 1)`。把全部 256 个字节位置标成未出现。再次遇到同一字符，左端保持不变或右移。
 
 本地样例输入
 
@@ -133,6 +133,12 @@ abba
 ```text
 2
 ```
+
+**看图前先想**　读到 `abba` 的最后一个 `a`，窗口左端会从下标 2 退回 1 吗？
+
+![无重复字符的最长子串 · 样例 1 的推演](assets/A08.svg)
+
+取 `max(2, 0 + 1)` 仍为 2，窗口是 `ba`。若退回 1，`bba` 里就有两个 `b`。
 
 ## 综合例题 · 把表格用作树枝
 

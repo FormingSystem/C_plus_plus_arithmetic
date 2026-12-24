@@ -118,7 +118,7 @@ bab
 
 覆盖目标串要求的全部字符次数，求唯一最短子串。
 
-[C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
+[C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [放大原图](assets/C05.svg)
 
 **调用**　`s.substr(bestLeft, bestLen)`。尚缺的字符数为零才能收缩。无解返回空串，避免从无效位置截取。
 
@@ -135,13 +135,19 @@ AAB
 BAA
 ```
 
+**看图前先想**　窗口 `BAA` 已满足要求。再丢掉一个 `B`，后面的 `Z` 能补回来吗？
+
+![最小覆盖子串 · 样例 1 的推演](assets/C05.svg)
+
+不能。目标 `AAB` 需要两个 A 和一个 B，`AAZ` 仍缺 B。保留从下标 4 开始、长度为 3 的 `BAA`。
+
 ## 综合例题 · 保留匹配进度或编辑代价
 
 ### A26　kmp算法
 
 统计模板串在文本中的出现次数，允许重叠。
 
-[A26 kmp算法](A26_kmp算法/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [题解](A26_kmp算法/题解.md) · [C++](A26_kmp算法/A26.cpp) · [图解](assets/A26.svg)
+[A26 kmp算法](A26_kmp算法/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [题解](A26_kmp算法/题解.md) · [C++](A26_kmp算法/A26.cpp) · [放大原图](assets/A26.svg)
 
 **调用**　`p.size()、p[i] == p[j]`。先读模板再读文本。成功匹配后退到模板的最长相等真前后缀，保留下一次匹配的进度。
 
@@ -158,11 +164,17 @@ ababababa
 3
 ```
 
+**看图前先想**　在第 5 个字符处匹配成功后，还要再读几个字符才能第二次命中？
+
+![kmp算法 · 样例 1 的推演](assets/A26.svg)
+
+末尾的 `aba` 同时也是模板前缀。保留长度 3，再读 `ba` 就会在第 7 个字符处命中。
+
 ### C06　编辑距离
 
 两串允许为空，最少几次插入、删除或替换可以互相转换？
 
-[C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/) · [题解](C06_编辑距离/题解.md) · [C++](C06_编辑距离/C06.cpp) · [图解](assets/C06.svg)
+[C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/) · [题解](C06_编辑距离/题解.md) · [C++](C06_编辑距离/C06.cpp) · [放大原图](assets/C06.svg)
 
 **调用**　`s[i - 1] != t[j - 1]、min({eraseCost, insertCost, alignCost})`。第 0 行和第 0 列代表空前缀。当前格需要左、上和左上三格，滚动数组从左向右更新。
 
@@ -178,6 +190,12 @@ yabd
 ```text
 2
 ```
+
+**看图前先想**　把 `abc` 变成 `yabd`，插入开头的 `y` 后还需几次编辑？
+
+![编辑距离 · 样例 1 的推演](assets/C06.svg)
+
+对齐 `a`、`b` 不花代价，只需把 `c` 替换成 `d`。算上开头的插入，右下角为 2。
 
 ## 相邻题型与其他接口
 

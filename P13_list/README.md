@@ -128,7 +128,7 @@ ab
 
 实现 LRU 缓存，读写都要刷新已有键的使用顺序。
 
-[C14 LRU 缓存](C14_LRU缓存/题目.md)　[题解](C14_LRU缓存/题解.md) · [C++](C14_LRU缓存/C14.cpp) · [图解](assets/C14.svg) · [力扣 146](https://leetcode.cn/problems/lru-cache/)
+[C14 LRU 缓存](C14_LRU缓存/题目.md)　[题解](C14_LRU缓存/题解.md) · [C++](C14_LRU缓存/C14.cpp) · [放大原图](assets/C14.svg) · [力扣 146](https://leetcode.cn/problems/lru-cache/)
 
 **调用**　`recent.splice(recent.begin(), recent, it->second)、recent.pop_back()`。用哈希表存链表迭代器，命中后把节点移到表头。满载写入新键前，同时删除表尾和它的索引。
 

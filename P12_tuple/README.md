@@ -133,7 +133,7 @@ auto [cost, u, v] = e.front();
 
 无向图最小生成树，不连通输出 orz。
 
-[A22 【模板】最小生成树](A22_最小生成树/题目.md)　[题解](A22_最小生成树/题解.md) · [C++](A22_最小生成树/A22.cpp) · [图解](assets/A22.svg) · [洛谷 P3366](https://www.luogu.com.cn/problem/P3366)
+[A22 【模板】最小生成树](A22_最小生成树/题目.md)　[题解](A22_最小生成树/题解.md) · [C++](A22_最小生成树/A22.cpp) · [放大原图](assets/A22.svg) · [洛谷 P3366](https://www.luogu.com.cn/problem/P3366)
 
 **调用**　`std::sort(edges.begin(), edges.end())、dsu.unite(u, v)`。把费用放在三元组首位，排序后用并查集拒绝形成环的边。
 
@@ -157,7 +157,7 @@ auto [cost, u, v] = e.front();
 
 **看图前先想**　权重为 3 的边比权重为 5 的边便宜，为什么跳过它？
 
-![Kruskal最小生成树 · 样例推演](assets/A22.svg)
+![Kruskal 最小生成树 · 样例推演](assets/A22.svg)
 
 1 和 3 已经通过 2 连通，再连会成环。还要选权重为 5 的边接入 4，总费用为 8。
 

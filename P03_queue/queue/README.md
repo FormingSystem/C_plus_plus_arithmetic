@@ -105,7 +105,7 @@ push 接收已有对象，emplace 用参数直接构造。front 读队首，pop 
 
 只沿上下左右走，数出彼此分开的陆地块。
 
-[C07 岛屿数量](C07_岛屿数量/题目.md)　[题解](C07_岛屿数量/题解.md) · [C++](C07_岛屿数量/C07.cpp) · [图解](assets/C07.svg) · [力扣 200](https://leetcode.cn/problems/number-of-islands/)
+[C07 岛屿数量](C07_岛屿数量/题目.md)　[题解](C07_岛屿数量/题解.md) · [C++](C07_岛屿数量/C07.cpp) · [放大原图](assets/C07.svg) · [力扣 200](https://leetcode.cn/problems/number-of-islands/)
 
 **调用**　`q.emplace(x, y)、q.front()`。每找到一处未访问陆地就启动一次搜索，把整座岛标记完。
 
@@ -137,7 +137,7 @@ push 接收已有对象，emplace 用参数直接构造。front 读队首，pop 
 
 八向移动，求从左上到右下经过的最少空格数。
 
-[A14 二进制矩阵中的最短路径](A14_二进制矩阵中的最短路径/题目.md)　[题解](A14_二进制矩阵中的最短路径/题解.md) · [C++](A14_二进制矩阵中的最短路径/A14.cpp) · [图解](assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
+[A14 二进制矩阵中的最短路径](A14_二进制矩阵中的最短路径/题目.md)　[题解](A14_二进制矩阵中的最短路径/题解.md) · [C++](A14_二进制矩阵中的最短路径/A14.cpp) · [放大原图](assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
 
 **调用**　`q.front()、q.emplace(nr, nc)`。起点是第一个格子，距离初始化为 1。只给未到过的 0 格登记距离并入队。
 
@@ -193,7 +193,7 @@ push 接收已有对象，emplace 用参数直接构造。front 读队首，pop 
 
 多个源同时向四周传播，求全部变坏的最早分钟数。
 
-[C08 腐烂的橘子](C08_腐烂的橘子/题目.md)　[题解](C08_腐烂的橘子/题解.md) · [C++](C08_腐烂的橘子/C08.cpp) · [图解](assets/C08.svg) · [力扣 994](https://leetcode.cn/problems/rotting-oranges/)
+[C08 腐烂的橘子](C08_腐烂的橘子/题目.md)　[题解](C08_腐烂的橘子/题解.md) · [C++](C08_腐烂的橘子/C08.cpp) · [放大原图](assets/C08.svg) · [力扣 994](https://leetcode.cn/problems/rotting-oranges/)
 
 **调用**　`q.size()、q.emplace(x, y)`。先把所有源作为第 0 层入队。每轮固定 `q.size()`，本轮新入队的格子留给下一轮。首次到达时就标记，最后检查遗漏。
 
@@ -255,7 +255,7 @@ push 接收已有对象，emplace 用参数直接构造。front 读队首，pop 
 
 将无向图分成两组，判断能否让每条边的端点分属不同组。
 
-[C09 判断二分图](C09_判断二分图/题目.md)　[题解](C09_判断二分图/题解.md) · [C++](C09_判断二分图/C09.cpp) · [图解](assets/C09.svg) · [力扣 785](https://leetcode.cn/problems/is-graph-bipartite/)
+[C09 判断二分图](C09_判断二分图/题目.md)　[题解](C09_判断二分图/题解.md) · [C++](C09_判断二分图/C09.cpp) · [放大原图](assets/C09.svg) · [力扣 785](https://leetcode.cn/problems/is-graph-bipartite/)
 
 **调用**　`q.front()、q.push(v)`。每个新连通块单独启动，沿边交替染色。遇到同色邻居立即失败。
 
@@ -288,7 +288,7 @@ YES
 
 无权树上最远的两点相隔几条边。
 
-[C12 Tree Diameter](C12_Tree_Diameter/题目.md)　[题解](C12_Tree_Diameter/题解.md) · [C++](C12_Tree_Diameter/C12.cpp) · [图解](assets/C12.svg) · [CSES 1131](https://cses.fi/problemset/task/1131/)
+[C12 Tree Diameter](C12_Tree_Diameter/题目.md)　[题解](C12_Tree_Diameter/题解.md) · [C++](C12_Tree_Diameter/C12.cpp) · [放大原图](assets/C12.svg) · [CSES 1131](https://cses.fi/problemset/task/1131/)
 
 **调用**　`q.push(start)、q.front()`。第一次搜索找到直径一端，重置距离，再搜索一次得到直径。
 
