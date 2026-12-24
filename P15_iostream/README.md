@@ -100,7 +100,7 @@ C61 每组固定有两个数，可以连续用 `>>` 提取。C62 每行的数目
 
 [C62 A+B(7)](C62_A+B（7）/题目.md)　[题解](C62_A+B（7）/题解.md) · [C++](C62_A+B（7）/C62.cpp) · [牛客 5657/G](https://ac.nowcoder.com/acm/contest/5657/G)
 
-**调用**　`std::getline(std::cin, line)`。每行是一组。先取得完整的一行，再用独立的输入流逐个读取其中的整数。
+**调用**　`std::getline(std::cin, line)`。每行是一组。先取得完整的一行，再用 `std::istringstream row(line)` 逐项读取。原题没有列出单项的数值上限，完整程序把每项读成字符串，按十进制位累加。
 
 样例输入
 
