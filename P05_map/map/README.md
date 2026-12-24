@@ -169,6 +169,8 @@ YES
 
 **调用**　`first.find(sum - k)、first.emplace(sum, i)`。相同前缀和只保留最早位置。空前缀在位置 0，后续不能覆盖它。
 
+[牛客详情页的备注](https://www.nowcoder.com/questionTerminal/36fb0fd3c656480c92b569258a1223d5)给出 1 ≤ n ≤ 10⁵、|k| ≤ 10⁹、每项绝对值不超过 100。若查找从未命中，本地按长度 0 输出。
+
 本地样例输入
 
 ```text

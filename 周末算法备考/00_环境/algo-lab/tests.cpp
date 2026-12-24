@@ -19,8 +19,8 @@ TEST(LongestSum, KeepsFirstPrefix) {
     EXPECT_EQ("2\n", run("2 0\n0 0\n"));
 }
 
-TEST(LongestSum, Uses64BitSum) {
-    EXPECT_EQ("3\n", run("3 3000000000\n1000000000 1000000000 1000000000\n"));
+TEST(LongestSum, AtElementLimit) {
+    EXPECT_EQ("3\n", run("3 300\n100 100 100\n"));
 }
 
 TEST(LongestSum, NoSolution) {

@@ -24,9 +24,11 @@ TEST(LongestSum, StartsInMiddle) {
 |---|---|---|
 | `LongestSum.StartsInMiddle` | 输入 `4 2` 和 `1 -1 1 2`，直接调用 `solve` | 最长段从中间开始，长度 3。只判断前缀和等于 K 会漏掉它 |
 | `LongestSum.KeepsFirstPrefix` | 输入 `2 0` 和 `0 0` | 整段长 2。覆盖最早的前缀位置会算成 1 |
-| `LongestSum.Uses64BitSum` | 三个十亿，目标三十亿 | 长度 3。目标和累计和都需容纳三十亿 |
+| `LongestSum.AtElementLimit` | 输入 `3 300` 和 `100 100 100` | 每项恰好等于原题上限，整段和为 300，长度 3 |
 | `LongestSum.NoSolution` | 输入 `3 0` 和 `1 2 3` | 找不到满足条件的非空段，应输出 0 |
 | `Algo.Stdio` | 启动 `algo.exe`，用两个样例文件检查真实读写 | `main` 没有调用 `solve`、额外提示语、运行超时或样例文件错误 |
+
+旧版截图中如见 `Uses64BitSum`，当前对应 `AtElementLimit`。牛客原题限制每项绝对值不超过 100，这里使用范围内的上界测试。
 
 上表中，`StartsInMiddle` 与 `Stdio` 用了相同输入。它们走过的路径不同。若只把 `sample.out` 改错，四条内存测试仍会通过。若两条同时算出同一个错误值，就先查它们共用的 `solve`。
 
@@ -61,7 +63,7 @@ TEST(LongestSum, StartsInMiddle) {
 1. 保存 `main.cpp`，执行 **CMake: 生成**。确认输出里重新编译了 `main.cpp`，并成功生成两个程序。
 2. 进入 **测试 → 运行所有测试**。这里改的是有效 C++ 语句，编译应成功。预期还剩 2 项通过，有 **3 项失败**。
 3. 单击失败的 `StartsInMiddle`，展开失败详情或打开测试输出。找到 `tests.cpp` 中对应的 `EXPECT_EQ`。`"3\n"` 是期望值，`Which is: "1\n"` 是新程序的结果。断言行指出哪个观察不符，改动的根源在 `main.cpp`。
-4. 再检查 `KeepsFirstPrefix` 和 `Algo.Stdio`。前者期望 2、实际 1。后者期望 3、实际 1。`Uses64BitSum` 和 `NoSolution` 仍通过。
+4. 再检查 `KeepsFirstPrefix` 和 `Algo.Stdio`。前者期望 2、实际 1。后者期望 3、实际 1。`AtElementLimit` 和 `NoSolution` 仍通过。
 
 需要与截图对照时，像第 2 步一样重跑 `ctest --preset gcc-debug`，检查 `build/gcc-debug/ctest.log`。下图右边的 `tests.cpp:15` 指向断言，左边第 21 行才是写入错误位置的语句。
 

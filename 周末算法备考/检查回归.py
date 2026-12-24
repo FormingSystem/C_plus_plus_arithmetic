@@ -112,6 +112,25 @@ class MaterialTests(unittest.TestCase):
                 return
         self.fail("C23 的补测未排除只看前缀的错解")
 
+    def test_platform_input_ranges(self):
+        # 样例和补测都必须是平台允许的输入，即便越界输入能算出相同的结果。
+        for key in ("A33", "C23"):
+            cases = read_examples(self.folders[key] / "题目.md") + EXTRA[key]
+            for i, (data, _) in enumerate(cases, 1):
+                with self.subTest(problem=key, case=i):
+                    header, row = data.splitlines()
+                    values = list(map(int, row.split()))
+                    if key == "A33":
+                        n = int(header)
+                        self.assertTrue(1 <= n <= 500_000)
+                        self.assertTrue(all(1 <= x <= 10**9 for x in values))
+                    else:
+                        n, target = map(int, header.split())
+                        self.assertTrue(1 <= n <= 100_000)
+                        self.assertLessEqual(abs(target), 10**9)
+                        self.assertTrue(all(abs(x) <= 100 for x in values))
+                    self.assertEqual(len(values), n)
+
     def test_ignore_generated_google_docs_only(self):
         book = ROOT / "周末算法备考"
         lab = book / "00_环境" / "algo-lab"
