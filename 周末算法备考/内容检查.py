@@ -1,5 +1,6 @@
 """核对随书题库与接口课。由自测.py 的 CHECK 和 ALL 模式调用。"""
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from urllib.parse import unquote, urlsplit
 
@@ -178,10 +179,40 @@ def check_origin(key, question, prompt, seen):
     return title, f"[{platform} {number}]({url})", url
 
 
+def check_figure(key, directory, card, answer):
+    """校验读者在接口课与题解中看到的是否为同一幅本题原图。"""
+    figure = directory.parent / "assets" / (key + ".svg")
+    for page, text, prefix in ((directory.parent / "README.md", card, ""),
+                               (directory / "题解.md", answer, "../")):
+        images = re.findall(r"!\[[^\n]+?\]\(([^)\n]+\.svg)\)", text)
+        links = re.findall(r"\[放大原图\]\(([^)\n]+)\)", text)
+        expected = [f"{prefix}assets/{key}.svg"] if figure.is_file() else []
+        require(images == links == expected, page, f"{key} 内嵌图或放大原图与题号不一致")
+    if not figure.is_file():
+        return
+    try:
+        svg = ET.fromstring(read(figure))
+    except ET.ParseError as error:
+        raise ValueError(f"{figure}　SVG 解析失败 {error}") from error
+    ns = "{http://www.w3.org/2000/svg}"
+    title = svg.findtext(ns + "title", "")
+    require(svg.tag == ns + "svg" and title.startswith(key + " · ") and
+            svg.findtext(ns + "desc", "").strip(), figure, "SVG 题号、标题或读图说明有误")
+    w, h = svg.get("width", ""), svg.get("height", "")
+    require(w.isdecimal() and h.isdecimal() and int(w) > 0 and int(h) > 0 and
+            svg.get("viewBox") == f"0 0 {w} {h}", figure, "SVG 尺寸与画布不一致")
+
+
 def check_practice_tables(book, paths, references):
-    """专项、试卷、复盘与图论四个入口均应指向相同的本地题面和平台题目。"""
+    """各练习入口均应指向相同的本地题面和平台题目。"""
+    figures = [p for unit in book.parent.glob("P[0-9][0-9]_*")
+               for p in unit.rglob("assets/[ACM][0-9][0-9].svg")]
+    illustrated = {p.stem for p in figures}
+    for p in figures:
+        require(p.stem in paths and p.parent.parent == paths[p.stem].parent,
+                p, "推演图应位于对应接口课的 assets 目录")
     for name, group in (("02_专项/README.md", "A"), ("03_模拟/README.md", "M"),
-                        ("03_模拟/复盘对照.md", "M"), ("图论.md", None)):
+                        ("03_模拟/复盘对照.md", "M"), ("图论.md", None), ("样例推演.md", None)):
         page = book / name
         found = set()
         for line in read(page).splitlines():
@@ -196,10 +227,20 @@ def check_practice_tables(book, paths, references):
             require(label == title and origin in line and
                     (page.parent / unquote(link)).resolve() == paths[key] / "题目.md",
                     page, f"{key} 与原题或本地题面不一致")
+            if name == "样例推演.md":
+                check_entries(page, line, key, paths[key], with_source=False)
+                folder = paths[key].parent
+                targets = [(book / unquote(raw)).resolve()
+                           for raw in re.findall(r"\]\(([^)]+(?:README\.md|\.svg))\)", line)]
+                require(targets == [folder / "README.md", folder / "assets" / (key + ".svg")],
+                        page, f"{key} 的接口或原图入口不一致")
         if group:
             require(found == {key for key in paths if key.startswith(group)}, page, "题号范围有误")
+        elif name == "样例推演.md":
+            require(found == illustrated and len(found) == 35, page, "样例推演目录应覆盖 35 幅图")
         else:
             require(len(found) == 23, page, "图论与树应收录 23 道原题")
+    return len(illustrated)
 
 
 def check_calls(key, row, card, source, indices, level):
@@ -338,11 +379,13 @@ def check_material(root, bank, read_examples):
                 require(card.startswith(title + "\n") and f"]({url})" in card, page,
                         f"{key} 的例题标题或原题链接与题面不一致")
                 check_calls(key, row[0], card, source, indices, level)
+                check_figure(key, directory, card, answer)
                 samples = re.findall(r"```text\n(.*?)\n```", card, re.S)
                 require(samples == list(read_examples(question)[0]), page, f"{key} 首组样例与题面不符")
                 checked.add(key)
         require(checked == set(by_id), page, f"例题未在所属难度下检查 {sorted(set(by_id) - checked)}")
-    check_practice_tables(book, paths, references)
+    figure_count = check_practice_tables(book, paths, references)
     links = check_links(root, page_sets)
-    print(f"教材检查通过　{len(lessons)} 节接口课，{len(paths)} 道题，{len(origins)} 个独立原题入口，{links} 处本地链接")
+    print(f"教材检查通过　{len(lessons)} 节接口课，{len(paths)} 道题，{len(origins)} 个独立原题入口，"
+          f"{figure_count} 幅样例图，{links} 处本地链接")
     return examples

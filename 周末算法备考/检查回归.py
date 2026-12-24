@@ -26,6 +26,24 @@ class MaterialTests(unittest.TestCase):
     def test_card_outside_level(self):
         self.reject(self.page, "### C23　", "## 补充\n\n### C23　", "未在所属难度下检查.*C23")
 
+    def test_figure_in_wrong_card(self):
+        # A04 和 A07 共用目录。互换图后路径仍有效，但推演跟错了题。
+        directory = self.folders["A04"]
+        self.reject(directory.parent / "README.md", "[放大原图](assets/A04.svg)",
+                    "[放大原图](assets/A07.svg)", "A04 内嵌图或放大原图")
+        self.reject(directory / "题解.md", "![查补数的四步](../assets/A04.svg)",
+                    "![查补数的四步](../assets/A07.svg)", "A04 内嵌图或放大原图")
+
+    def test_figure_catalogue(self):
+        page = ROOT / "周末算法备考" / "样例推演.md"
+        self.reject(page, "assets/A04.svg", "assets/A07.svg", "A04 的接口或原图")
+
+    def test_figure_metadata(self):
+        page = self.folders["A04"].parent / "assets" / "A04.svg"
+        self.reject(page, "A04 · ", "A07 · ", "SVG 题号")
+        self.reject(page, 'viewBox="0 0 ', 'viewBox="1 0 ', "SVG 尺寸")
+        self.reject(page, "</svg>", "</g>", "SVG 解析失败")
+
     def test_swapped_links(self):
         folder = self.folders["C23"].name
         self.reject(self.page,
