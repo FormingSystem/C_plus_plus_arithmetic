@@ -41,7 +41,7 @@
 |---|---|---|---|---|
 | [stack](../../P09_stack/README.md) | 新元素到来时，最近的哪一项还没处理完？ | [C01 有效的括号](../../P09_stack/C01_有效的括号/题目.md) | [A11 每日温度](../../P09_stack/A11_每日温度/题目.md) | [A31 表达式求值](../../P09_stack/A31_表达式求值/题目.md) |
 | [queue](../../P03_queue/queue/README.md) | 先发现就能确定最少步数吗？同一位置还需分状态吗？ | [C31 约瑟夫问题](../../P03_queue/queue/C31_约瑟夫问题/题目.md) | [A14 二进制矩阵中的最短路径](../../P03_queue/queue/A14_二进制矩阵中的最短路径/题目.md) | [C12 Tree Diameter](../../P03_queue/queue/C12_Tree_Diameter/题目.md) |
-| [deque](../../P03_queue/deque/README.md) | 哪一端表示过期，哪一端表示不可能再赢？ | [C34 设计循环双端队列](../../P03_queue/deque/C34_设计循环双端队列/题目.md) | [A12 滑动窗口最大值](../../P03_queue/deque/A12_滑动窗口最大值/题目.md) | [M11 和至少为 K 的最短子数组](../../P03_queue/deque/M11_和至少为K的最短子数组/题目.md) |
+| [deque](../../P03_queue/deque/README.md) | 哪一端删除过期下标，哪一端删除可被替代的候选？ | [C34 设计循环双端队列](../../P03_queue/deque/C34_设计循环双端队列/题目.md) | [A12 滑动窗口最大值](../../P03_queue/deque/A12_滑动窗口最大值/题目.md) | [M11 和至少为 K 的最短子数组](../../P03_queue/deque/M11_和至少为K的最短子数组/题目.md) |
 | [priority_queue](../../P03_queue/priority_queue/README.md) | 每次拿走的是全局最小值，还是前 k 大里的最小值？ | [C36 【NOIP 2004 提高组】 合并果子](../../P03_queue/priority_queue/C36_合并果子/题目.md) | [C38 合并 K 个升序链表](../../P03_queue/priority_queue/C38_合并K个升序链表/题目.md) | [A16 【模板】单源最短路径（标准版）](../../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md) |
 
 ## [06 排序、二分与数值算法](06_排序与常用算法.md)

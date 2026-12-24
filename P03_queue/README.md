@@ -5,7 +5,7 @@
 | 接口与数据结构 | 先判断什么 | 基础 | 进阶 | 综合 |
 |---|---|---|---|---|
 | [queue](queue/README.md) | 先发现就能确定最少步数吗？同一位置还需分状态吗？ | [C31 约瑟夫问题](queue/C31_约瑟夫问题/题目.md) | [A14 二进制矩阵中的最短路径](queue/A14_二进制矩阵中的最短路径/题目.md) | [C12 Tree Diameter](queue/C12_Tree_Diameter/题目.md) |
-| [deque](deque/README.md) | 哪一端表示过期，哪一端表示不可能再赢？ | [C34 设计循环双端队列](deque/C34_设计循环双端队列/题目.md) | [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md) | [M11 和至少为 K 的最短子数组](deque/M11_和至少为K的最短子数组/题目.md) |
+| [deque](deque/README.md) | 哪一端删除过期下标，哪一端删除可被替代的候选？ | [C34 设计循环双端队列](deque/C34_设计循环双端队列/题目.md) | [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md) | [M11 和至少为 K 的最短子数组](deque/M11_和至少为K的最短子数组/题目.md) |
 | [priority_queue](priority_queue/README.md) | 每次拿走的是全局最小值，还是前 k 大里的最小值？ | [C36 【NOIP 2004 提高组】 合并果子](priority_queue/C36_合并果子/题目.md) | [C38 合并 K 个升序链表](priority_queue/C38_合并K个升序链表/题目.md) | [A16 【模板】单源最短路径（标准版）](priority_queue/A16_单源最短路径（标准版）/题目.md) |
 
 ## [05 栈、队列与堆](../周末算法备考/01_标准库/05_栈队列与堆.md)

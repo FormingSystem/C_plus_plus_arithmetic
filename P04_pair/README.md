@@ -194,7 +194,7 @@ auto [finish, start] = a.front();
 ## 相邻题型与其他接口
 
 - [A14 二进制矩阵中的最短路径](../P03_queue/queue/A14_二进制矩阵中的最短路径/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../P03_queue/queue/README.md)
-- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
+- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在 `pair` 的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
 - [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_规划兼职工作/题目.md)　把工作按结束时间升序排序，用 `upper_bound` 找兼容前缀，接下当前工作时加上前缀最优报酬。 [lower_bound 与 upper_bound 用法与题型](../P10_algorithm/lower_upper_bound/README.md)
 
 [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

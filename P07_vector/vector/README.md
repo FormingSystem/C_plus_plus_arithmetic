@@ -432,6 +432,6 @@ Impossible
 
 - [A27 【模板】字典树 / Trie](../../P08_array/A27_字典树_Trie/题目.md)　第一层按字符直接查数组。更深处只保存实际出现的分支，新增节点后用下标定位，避免引用失效。 [array 用法与题型](../../P08_array/README.md)
 - [A17 Knapsack 1](../动态规划/A17_Knapsack_1/题目.md)　容量倒序更新，读取的较小容量仍是上一轮的结果。 [vector 与动态规划 用法与题型](../动态规划/README.md)
-- [A16 【模板】单源最短路径（标准版）](../../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../../P03_queue/priority_queue/README.md)
+- [A16 【模板】单源最短路径（标准版）](../../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在 `pair` 的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../../P03_queue/priority_queue/README.md)
 
 [02 序列与记录](../../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)
