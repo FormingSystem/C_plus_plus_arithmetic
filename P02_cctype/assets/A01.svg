@@ -64,7 +64,8 @@
 <text x="477" y="332" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">计数</text>
 <path d="M554.5 326 H576 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
 <rect x="582" y="307" width="138" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="22" y="370" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">样例 1　Red,red! Blue red blue.　标点和空格都能结束单词，连续分隔符不产生空词。</text>
 <text x="651" y="332" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">blue → 2</text>
-<text x="22" y="398" font-size="17" text-anchor="start" font-weight="600" fill="#205676">禁用表只有 red。逗号和空格都能结束单词，连续分隔符不会产生空词。</text>
+<text x="22" y="399" font-size="17" text-anchor="start" font-weight="600" fill="#205676">禁用 red，跳过 3 次。两次计入 blue，最终返回小写单词 blue。</text>
 </g>
 </svg>

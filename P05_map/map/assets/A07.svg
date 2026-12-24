@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="365" viewBox="0 0 740 365" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A07-title A07-desc">
-  <title id="A07-title">同一个右端，两个合法左端</title>
-  <desc id="A07-desc">样例一金额为 3、负 2、2、3。固定右端 4，在此前找到两个值为 3 的前缀，分别结束于 1 和 3。它们产生区间 [2,4] 与 [4,4]，答案从 2 增至 4。</desc>
+  <title id="A07-title">A07 · 同一个右端，两个合法左端</title>
+  <desc id="A07-desc">样例 1 的数组为 3、负 2、2、3。固定右端 4，在此前找到两个值为 3 的前缀，分别结束于 1 和 3。它们产生区间 [2,4] 与 [4,4]，答案从 2 增至 4。</desc>
   <defs>
     <marker id="A07-155FA3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#155FA3"/></marker>
     <marker id="A07-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
     <marker id="A07-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
   </defs>
   <rect width="740" height="365" fill="#fff"/>
-  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">右端固定在第 4 笔，找出所有左端</text>
-  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">K = 3</text>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">右端固定在第 4 项，找出所有左端</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">位置从 1 开始　K = 3</text>
   <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="22" y="78" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">前缀下标</text>
   <text x="22" y="122" text-anchor="start" font-size="17" font-weight="700" fill="#15304B">前缀和 P</text>
@@ -38,11 +38,11 @@
   <path d="M300 140 L300 228" fill="none" stroke="#006B5D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
   <path d="M536 140 L536 294" fill="none" stroke="#006B5D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
   <path d="M654 140 L654 294" fill="none" stroke="#155FA3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
-  <text x="22" y="164" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">原始金额</text>
-  <text x="241" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 1 笔</text>
-  <text x="359" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 2 笔</text>
-  <text x="477" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 3 笔</text>
-  <text x="595" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 4 笔</text>
+  <text x="22" y="164" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">原数组</text>
+  <text x="241" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 1 项</text>
+  <text x="359" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 2 项</text>
+  <text x="477" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 3 项</text>
+  <text x="595" y="164" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">第 4 项</text>
   <text x="22" y="192" text-anchor="start" font-size="17" font-weight="700" fill="#006B5D">t = 1</text>
   <text x="22" y="215" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">区间 [2,4]</text>
   <rect x="186" y="179" width="110" height="34" rx="4" fill="#F3F7FA" stroke="none" stroke-width="0"/>
@@ -75,6 +75,6 @@
   <text x="22" y="339" text-anchor="start" font-size="17" font-weight="600" fill="#155FA3">P[4] − K = 6 − 3 = 3</text>
   <path d="M225 333 L263 333" fill="none" stroke="#155FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A07-155FA3)"/>
   <text x="361" y="339" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">freq[3] = 2</text>
-  <path d="M460 333 L500 333" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A07-006B5D)"/>
-  <text x="718" y="339" text-anchor="end" font-size="18" font-weight="700" fill="#15304B">总段数  2 + 2 = 4</text>
+  <path d="M440 333 L475 333" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A07-006B5D)"/>
+  <text x="718" y="339" text-anchor="end" font-size="16" font-weight="700" fill="#15304B">已有 2 段 + 新增 2 段 = 4 段</text>
 </svg>

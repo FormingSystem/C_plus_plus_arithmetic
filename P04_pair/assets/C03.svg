@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="343" viewBox="0 0 720 343" role="img" aria-labelledby="C03t C03d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="365" viewBox="0 0 720 365" role="img" aria-labelledby="C03t C03d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="C03t">C03 · 先按左端点排序，再和当前右端点比较</title>
-<desc id="C03d">闭区间在5和7相接，归并为1至9。10至12保持独立。</desc>
-<rect x="1" y="1" width="718" height="341" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<desc id="C03d">前五个闭区间合并为 [1,9]。最后一个区间从 10 开始，独立保留 [10,12]。</desc>
+<rect x="1" y="1" width="718" height="363" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C03</text>
 <text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">先按左端点排序，再和当前右端点比较</text>
@@ -55,11 +55,9 @@
 <rect x="666" y="213" width="10" height="10" rx="5" fill="#9f4706" stroke="none" stroke-width="1.5"/>
 <text x="36" y="265" fill="#007664" font-size="17" font-weight="700" text-anchor="start">合并后</text>
 <path d="M165 259 L533 259" fill="none" stroke="#007664" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="314" y="247" width="70" height="24" rx="5" fill="#d9f5ea" stroke="none" stroke-width="1.5"/>
-<text x="349" y="265" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">[1, 9]</text>
+<text x="349" y="290" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">[1, 9]</text>
 <path d="M579 259 L671 259" fill="none" stroke="#007664" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="580" y="247" width="90" height="24" rx="5" fill="#d9f5ea" stroke="none" stroke-width="1.5"/>
-<text x="625" y="265" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">[10, 12]</text>
-<rect x="16" y="290" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="316" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">左端点 5 等于当前右端点 5，可以合并。10 大于 9，另开一段。</text>
+<text x="625" y="290" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">[10, 12]</text>
+<rect x="16" y="312" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
+<text x="360" y="338" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">左端点与当前右端点在 5、7 处重合，继续合并。10 大于 9，另开一段。</text>
 </svg>

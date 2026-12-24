@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="376" viewBox="0 0 740 376" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A26-title A26-desc">
-  <title id="A26-title">KMP 重叠匹配时保留已知的 aba</title>
+  <title id="A26-title">A26 · KMP 重叠匹配时保留已知的 aba</title>
   <desc id="A26-desc">文本 ababababa，模式 ababa。第 1 次命中位置为 1 至 5。模式末尾 aba 与模式开头相同。保留末尾三个字符，只需再读位置 6、7 的 ba 就得到第 2 次命中。同理读 8、9 两个字符得到第 3 次命中。</desc>
   <defs>
     <marker id="A26-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
   </defs>
   <rect width="740" height="376" fill="#fff"/>
-  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">命中 ababa 之后，已有多少字符能接着用？</text>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">A26 · 模板 S（p）命中 ababa 后能保留多少字符？</text>
   <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">共命中 3 次</text>
   <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="22" y="75" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">文本位置</text>
-  <text x="22" y="110" text-anchor="start" font-size="17" font-weight="700" fill="#15304B">文本 s</text>
+  <text x="22" y="75" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">位置从 1 起</text>
+  <text x="22" y="110" text-anchor="start" font-size="17" font-weight="700" fill="#15304B">文本 T（s）</text>
   <text x="157" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">1</text>
   <rect x="129.5" y="86" width="55" height="36" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
   <text x="157" y="110" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">a</text>
@@ -84,7 +84,7 @@
   <rect x="649.5" y="272" width="55" height="38" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
   <text x="677" y="297" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">a</text>
   <rect x="22" y="336" width="18" height="18" rx="4" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.6"/>
-  <text x="52" y="351" text-anchor="start" font-size="16" font-weight="600" fill="#006B5D">沿用末尾的 aba，保留长度 3</text>
+  <text x="52" y="351" text-anchor="start" font-size="16" font-weight="600" fill="#006B5D">沿用末尾的 aba，保留 j = 3</text>
   <rect x="395" y="336" width="18" height="18" rx="4" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
-  <text x="425" y="351" text-anchor="start" font-size="16" font-weight="600" fill="#155FA3">新读字符，后两次只需读 ba</text>
+  <text x="425" y="351" text-anchor="start" font-size="16" font-weight="600" fill="#155FA3">新读字符，后两次各读 ba</text>
 </svg>

@@ -6,10 +6,10 @@
 <text x="22" y="34" font-size="18" text-anchor="start" font-weight="700" fill="#156598">M01</text>
 <text x="82" y="35" font-size="21" text-anchor="start" font-weight="700" fill="#152f46">第一个再次出现的字母是谁？</text>
 <path d="M22 53 H722" stroke="#b3cddd"/>
-<text x="99" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">读到的位置</text>
+<text x="99" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">第几个字符</text>
 <text x="266" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">当前字符</text>
-<text x="431" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">已见集合</text>
-<text x="631" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">insert 返回的标记</text>
+<text x="431" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">插入后的集合</text>
+<text x="631" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">insert(ch).second</text>
 <rect x="26.5" y="99" width="145" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
 <text x="99" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">1</text>
 <rect x="206.5" y="99" width="119" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>

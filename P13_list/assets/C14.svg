@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="C14t C14d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<title id="C14t">C14 · LRU 缓存 · 读写后哪些键留在表中？</title>
-<desc id="C14d">容量为二。每列按时间顺序显示操作、队首与队尾的键，以及读取结果。写入新键三时淘汰二，随后读取二失败。</desc>
+<title id="C14t">C14 · LRU 缓存 · 容量为 2，读写后留下哪些键？</title>
+<desc id="C14d">容量为二。每列按时间顺序显示操作、链表从最近到最早访问的键，以及读取结果。写入新键三时淘汰二，随后读取二失败。</desc>
 <rect x="1" y="1" width="718" height="334" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
 <rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C14</text>
-<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700">LRU 缓存 · 读写后哪些键留在表中？</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700">LRU 缓存 · 容量为 2，读写后留下哪些键？</text>
 <text x="21" y="90" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">操作</text>
 <text x="21" y="141" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">最近</text>
 <text x="21" y="192" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">较早</text>
 <text x="21" y="243" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">返回值</text>
 <rect x="94" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
-<text x="132" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 1</text>
+<text x="132" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 1=10</text>
 <rect x="94" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
 <text x="132" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
 <rect x="94" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
@@ -18,7 +18,7 @@
 <rect x="94" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
 <text x="132" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">—</text>
 <rect x="181" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
-<text x="219" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 2</text>
+<text x="219" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 2=20</text>
 <rect x="181" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
 <text x="219" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">2</text>
 <rect x="181" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
@@ -34,7 +34,7 @@
 <rect x="268" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
 <text x="306" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">10</text>
 <rect x="355" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
-<text x="393" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 3</text>
+<text x="393" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 3=30</text>
 <rect x="355" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
 <text x="393" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">3</text>
 <rect x="355" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
@@ -65,6 +65,6 @@
 <text x="654" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">3</text>
 <rect x="616" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
 <text x="654" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">10</text>
-<text x="23" y="293" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">链表中列出键。读 1 返回 10，键 1 移至表头，下一次写入淘汰键 2。</text>
-<text x="23" y="319" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">读 2 失败后两个键的位置都不变。写入操作没有返回值。</text>
+<text x="23" y="293" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">写 1=10 表示键 1 的值是 10。读 1 使键 1 移至表头，写 3=30 时淘汰键 2。</text>
+<text x="23" y="319" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">读 2 未命中，链表顺序不变。写入无返回值，只需输出四次读取的结果。</text>
 </svg>

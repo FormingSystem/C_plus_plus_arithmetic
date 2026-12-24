@@ -6,10 +6,10 @@
 <text x="22" y="34" font-size="18" text-anchor="start" font-weight="700" fill="#156598">C13</text>
 <text x="82" y="35" font-size="21" text-anchor="start" font-weight="700" fill="#152f46">把同一组单词放在相同的键下</text>
 <path d="M22 53 H722" stroke="#b3cddd"/>
-<text x="88" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">原词</text>
+<text x="88" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">本次插入的词</text>
 <text x="259" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">排序后的键</text>
-<text x="455" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">acr 组</text>
-<text x="641" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">aet 组</text>
+<text x="455" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">插入后的 acr 组</text>
+<text x="641" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">插入后的 aet 组</text>
 <rect x="25" y="99" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
 <text x="88" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">arc</text>
 <path d="M157 118 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
@@ -18,7 +18,7 @@
 <rect x="369" y="99" width="172" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
 <text x="455" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">arc</text>
 <rect x="558" y="99" width="166" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="641" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">空</text>
+<text x="641" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">尚无记录</text>
 <rect x="25" y="151" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
 <text x="88" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">tea</text>
 <path d="M157 170 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
@@ -55,6 +55,6 @@
 <text x="455" y="332" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">arc, car, arc</text>
 <rect x="558" y="307" width="166" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
 <text x="641" y="332" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">tea, eat</text>
-<text x="22" y="398" font-size="17" text-anchor="start" font-weight="600" fill="#205676">遍历时，equal_range 一次取出同一键下的所有原词。第二个 arc 也要保留。</text>
+<text x="22" y="398" font-size="17" text-anchor="start" font-weight="600" fill="#205676">equal_range 返回同键记录的迭代器区间。逐条取原词，两个 arc 都要保留。</text>
 </g>
 </svg>

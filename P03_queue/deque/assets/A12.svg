@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="390" viewBox="0 0 740 390" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A12-title A12-desc">
-  <title id="A12-title">单调队列从哪一端删除候选</title>
+  <title id="A12-title">A12 · 单调队列从哪一端删除候选</title>
   <desc id="A12-desc">样例一，长度为 3 的窗口从下标 0 至 2 移动到 2 至 4。新旧同值时删除较早的 2，随后队首的 4 过期。读到 3 时从队尾连续删除 1 和 2，前三次输出为 4、2、3。</desc>
   <defs>
     <marker id="A12-155FA3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#155FA3"/></marker>
-    <marker id="A12-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
-  </defs>
+    </defs>
   <rect width="740" height="390" fill="#fff"/>
   <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">固定窗口右移，队首和队尾各删什么？</text>
   <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">k = 3  ·  前三个窗口</text>
@@ -18,7 +17,7 @@
   <text x="298" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">5</text>
   <text x="339" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">6</text>
   <text x="482" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">候选队列（下标，值）</text>
-  <text x="675" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">峰值</text>
+  <text x="675" y="75" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">最大值</text>
   <text x="20" y="113" text-anchor="start" font-size="16" font-weight="600" fill="#15304B">i = 2</text>
   <rect x="72" y="86" width="124" height="42" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.7"/>
   <text x="93" y="113" text-anchor="middle" font-size="18" font-weight="700" fill="#15304B">4</text>
@@ -38,11 +37,11 @@
   <text x="440" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#006B5D">(0, 4)</text>
   <rect x="489" y="87" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
   <text x="528" y="113" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">(2, 2)</text>
-  <path d="M581 107 L632 107" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A12-006B5D)"/>
+  <text x="607" y="113" fill="#006B5D" font-size="16" font-weight="600" text-anchor="middle">取队首</text>
   <rect x="647" y="87" width="56" height="40" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
   <text x="675" y="113" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">4</text>
   <text x="20" y="154" text-anchor="start" font-size="17" font-weight="700" fill="#9E5206">同值替换</text>
-  <text x="129" y="154" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">下标 1 和 2 的值都是 2。删去旧下标 1，留下更晚过期的 2。</text>
+  <text x="129" y="154" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">下标 1 和 2 的值相同。删去旧下标 1，留下更晚过期的下标 2。</text>
   <path d="M22 172 L718 172" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="20" y="217" text-anchor="start" font-size="16" font-weight="600" fill="#15304B">i = 3</text>
   <rect x="113" y="190" width="124" height="42" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.7"/>
@@ -63,7 +62,7 @@
   <text x="440" y="217" text-anchor="middle" font-size="17" font-weight="700" fill="#006B5D">(2, 2)</text>
   <rect x="489" y="191" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
   <text x="528" y="217" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">(3, 1)</text>
-  <path d="M581 211 L632 211" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A12-006B5D)"/>
+  <text x="607" y="217" fill="#006B5D" font-size="16" font-weight="600" text-anchor="middle">取队首</text>
   <rect x="647" y="191" width="56" height="40" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
   <text x="675" y="217" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">2</text>
   <text x="20" y="258" text-anchor="start" font-size="17" font-weight="700" fill="#9E5206">队首过期</text>
@@ -86,9 +85,9 @@
   <path d="M368 315 L391 315" fill="none" stroke="#155FA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A12-155FA3)"/>
   <rect x="401" y="295" width="78" height="40" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
   <text x="440" y="321" text-anchor="middle" font-size="17" font-weight="700" fill="#006B5D">(4, 3)</text>
-  <path d="M581 315 L632 315" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A12-006B5D)"/>
+  <text x="607" y="321" fill="#006B5D" font-size="16" font-weight="600" text-anchor="middle">取队首</text>
   <rect x="647" y="295" width="56" height="40" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
   <text x="675" y="321" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">3</text>
   <text x="20" y="362" text-anchor="start" font-size="17" font-weight="700" fill="#9E5206">队尾连删</text>
-  <text x="129" y="362" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">新值 3 依次淘汰队尾的 1 和 2，插入下标 4 后队内只剩一项。</text>
+  <text x="129" y="362" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">新值 3 淘汰下标 3 的 1，再淘汰下标 2 的 2。插入下标 4，队内只剩一项。</text>
 </svg>

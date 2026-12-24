@@ -1,94 +1,182 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="744" height="366" viewBox="0 0 744 366" role="img" aria-labelledby="title desc">
-<title id="title">C05 · 最短覆盖要有两个 A 和一个 B</title>
-<desc id="desc">选中部分为当前窗口。右边到达第七位可以缩至 BAA，删掉 B 后无法恢复。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="540" viewBox="0 0 744 540" role="img" aria-labelledby="C05-title C05-desc">
+<title id="C05-title">C05 · 最小覆盖子串 · 需要两个 A 和一个 B</title>
+<desc id="C05-desc">目标为 AAB。原串 CAxBBAAZ 读到第 6 位首次满足，移走第 2 位 A 后失效。第 7 位补回 A 后可缩至 BAA，再移走 B 则无法恢复。</desc>
 <rect width="100%" height="100%" fill="#f8fbff" rx="10"/>
-<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#152f46">
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152f46">
 <text x="22" y="34" font-size="18" text-anchor="start" font-weight="700" fill="#156598">C05</text>
-<text x="82" y="35" font-size="21" text-anchor="start" font-weight="700" fill="#152f46">最短覆盖要有两个 A 和一个 B</text>
+<text x="82" y="35" font-size="21" text-anchor="start" font-weight="700" fill="#152f46">最小覆盖子串 · 需要两个 A 和一个 B</text>
 <path d="M22 53 H722" stroke="#b3cddd"/>
-<text x="92" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">位置从 1 开始</text>
-<text x="380" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">原串与当前窗口</text>
-<text x="655" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">覆盖 AAB</text>
-<rect x="20" y="99" width="144" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="92" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">[2, 6]</text>
-<rect x="184.5" y="99" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="207.188" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">C</text>
-<rect x="233.875" y="99" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="256.562" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">A</text>
-<rect x="283.25" y="99" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="305.938" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">x</text>
-<rect x="332.625" y="99" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="355.312" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">B</text>
-<rect x="382" y="99" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="404.688" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">B</text>
-<rect x="431.375" y="99" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="454.062" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">A</text>
-<rect x="480.75" y="99" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="503.438" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">A</text>
-<rect x="530.125" y="99" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="552.812" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">Z</text>
-<rect x="588.5" y="99" width="133" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="655" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">长度 5</text>
-<rect x="20" y="151" width="144" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="92" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">[4, 7]</text>
-<rect x="184.5" y="151" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="207.188" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">C</text>
-<rect x="233.875" y="151" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="256.562" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">A</text>
-<rect x="283.25" y="151" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="305.938" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">x</text>
-<rect x="332.625" y="151" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="355.312" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">B</text>
-<rect x="382" y="151" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="404.688" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">B</text>
-<rect x="431.375" y="151" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="454.062" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">A</text>
-<rect x="480.75" y="151" width="45.375" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="503.438" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">A</text>
-<rect x="530.125" y="151" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="552.812" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">Z</text>
-<rect x="588.5" y="151" width="133" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
-<text x="655" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">长度 4</text>
-<rect x="20" y="203" width="144" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="92" y="228" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">[5, 7]</text>
-<rect x="184.5" y="203" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="207.188" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">C</text>
-<rect x="233.875" y="203" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="256.562" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">A</text>
-<rect x="283.25" y="203" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="305.938" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">x</text>
-<rect x="332.625" y="203" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="355.312" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">B</text>
-<rect x="382" y="203" width="45.375" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
-<text x="404.688" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">B</text>
-<rect x="431.375" y="203" width="45.375" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
-<text x="454.062" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">A</text>
-<rect x="480.75" y="203" width="45.375" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
-<text x="503.438" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">A</text>
-<rect x="530.125" y="203" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="552.812" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">Z</text>
-<rect x="588.5" y="203" width="133" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
-<text x="655" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">长度 3</text>
-<rect x="20" y="255" width="144" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="92" y="280" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">[6, 8]</text>
-<rect x="184.5" y="255" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="207.188" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">C</text>
-<rect x="233.875" y="255" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="256.562" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">A</text>
-<rect x="283.25" y="255" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="305.938" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">x</text>
-<rect x="332.625" y="255" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="355.312" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">B</text>
-<rect x="382" y="255" width="45.375" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
-<text x="404.688" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#264965">B</text>
-<rect x="431.375" y="255" width="45.375" height="38" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
-<text x="454.062" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#8d480e">A</text>
-<rect x="480.75" y="255" width="45.375" height="38" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
-<text x="503.438" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#8d480e">A</text>
-<rect x="530.125" y="255" width="45.375" height="38" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
-<text x="552.812" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#8d480e">Z</text>
-<rect x="588.5" y="255" width="133" height="38" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
-<text x="655" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#8d480e">缺少 B</text>
-<text x="22" y="346" font-size="17" text-anchor="start" font-weight="600" fill="#205676">唯一最短窗口从第 5 位开始。下标从 0 起算，s.substr(4, 3) 取出 BAA。</text>
+<text x="87" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">闭区间</text>
+<text x="648" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">覆盖 AAB？</text>
+<text x="188" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">1</text>
+<text x="239" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">2</text>
+<text x="290" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">3</text>
+<text x="341" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">4</text>
+<text x="392" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">5</text>
+<text x="443" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">6</text>
+<text x="494" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">7</text>
+<text x="545" y="81" fill="#466278" font-size="16" font-weight="600" text-anchor="middle">8</text>
+<rect x="22" y="94" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="118" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[1, 6]</text>
+<rect x="166" y="94" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="188" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">C</text>
+<rect x="217" y="94" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="239" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="268" y="94" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="290" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">x</text>
+<rect x="319" y="94" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="341" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="370" y="94" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="392" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="421" y="94" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="443" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="94" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="494" y="118" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="523" y="94" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="118" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="94" width="146" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="648" y="118" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">长度 6</text>
+<rect x="22" y="140" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="164" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[2, 6]</text>
+<rect x="166" y="140" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="164" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="140" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="239" y="164" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="268" y="140" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="290" y="164" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">x</text>
+<rect x="319" y="140" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="341" y="164" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="370" y="140" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="392" y="164" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="421" y="140" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="443" y="164" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="140" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="494" y="164" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="523" y="140" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="164" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="140" width="146" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="648" y="164" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">长度 5</text>
+<rect x="22" y="186" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="210" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[3, 6]</text>
+<rect x="166" y="186" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="210" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="186" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="239" y="210" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="268" y="186" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="290" y="210" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">x</text>
+<rect x="319" y="186" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="341" y="210" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="370" y="186" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="392" y="210" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="421" y="186" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="443" y="210" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="186" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="494" y="210" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="523" y="186" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="210" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="186" width="146" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="648" y="210" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">缺 1 个 A</text>
+<rect x="22" y="232" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="256" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[3, 7]</text>
+<rect x="166" y="232" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="256" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="232" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="239" y="256" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="268" y="232" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="290" y="256" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">x</text>
+<rect x="319" y="232" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="341" y="256" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="370" y="232" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="392" y="256" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="421" y="232" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="443" y="256" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="232" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="494" y="256" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="523" y="232" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="256" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="232" width="146" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="648" y="256" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">长度 5</text>
+<rect x="22" y="278" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="302" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[4, 7]</text>
+<rect x="166" y="278" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="302" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="278" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="239" y="302" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="268" y="278" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="290" y="302" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">x</text>
+<rect x="319" y="278" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="341" y="302" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="370" y="278" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="392" y="302" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="421" y="278" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="443" y="302" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="278" width="44" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="494" y="302" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="523" y="278" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="302" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="278" width="146" height="36" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="648" y="302" fill="#12507d" font-size="17" font-weight="650" text-anchor="middle">长度 4</text>
+<rect x="22" y="324" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="348" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[5, 7]</text>
+<rect x="166" y="324" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="348" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="324" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="239" y="348" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="268" y="324" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="290" y="348" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">x</text>
+<rect x="319" y="324" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="341" y="348" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">B</text>
+<rect x="370" y="324" width="44" height="36" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="392" y="348" fill="#075e52" font-size="17" font-weight="650" text-anchor="middle">B</text>
+<rect x="421" y="324" width="44" height="36" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="443" y="348" fill="#075e52" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="324" width="44" height="36" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="494" y="348" fill="#075e52" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="523" y="324" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="348" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="324" width="146" height="36" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="648" y="348" fill="#075e52" font-size="17" font-weight="650" text-anchor="middle">最短，长 3</text>
+<rect x="22" y="370" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[6, 7]</text>
+<rect x="166" y="370" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="370" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="239" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="268" y="370" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="290" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">x</text>
+<rect x="319" y="370" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="341" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">B</text>
+<rect x="370" y="370" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="392" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">B</text>
+<rect x="421" y="370" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="443" y="394" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="370" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="494" y="394" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="523" y="370" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="545" y="394" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">Z</text>
+<rect x="575" y="370" width="146" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="648" y="394" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">缺 1 个 B</text>
+<rect x="22" y="416" width="130" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="87" y="440" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">[6, 8]</text>
+<rect x="166" y="416" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="188" y="440" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">C</text>
+<rect x="217" y="416" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="239" y="440" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">A</text>
+<rect x="268" y="416" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="290" y="440" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">x</text>
+<rect x="319" y="416" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="341" y="440" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">B</text>
+<rect x="370" y="416" width="44" height="36" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="392" y="440" fill="#264965" font-size="17" font-weight="500" text-anchor="middle">B</text>
+<rect x="421" y="416" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="443" y="440" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="472" y="416" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="494" y="440" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">A</text>
+<rect x="523" y="416" width="44" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="545" y="440" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">Z</text>
+<rect x="575" y="416" width="146" height="36" rx="6" fill="#fff2db" stroke="#cb9557" stroke-width="1.2"/>
+<text x="648" y="440" fill="#8d480e" font-size="17" font-weight="650" text-anchor="middle">仍缺 B</text>
+<text x="22" y="490" fill="#18394f" font-size="18" font-weight="600" text-anchor="start">位置从 1 开始。第 5 至 7 位恰好是 BAA，再移走 B 就无法覆盖。</text>
+<text x="22" y="520" fill="#18394f" font-size="18" font-weight="600" text-anchor="start">下标从 0 开始。s.substr(4, 3) 从下标 4 取 3 个字符。</text>
 </g>
 </svg>

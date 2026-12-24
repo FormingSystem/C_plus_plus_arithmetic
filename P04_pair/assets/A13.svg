@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="414" viewBox="0 0 740 414" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A13-title A13-desc">
-  <title id="A13-title">将结束时刻放在 pair 的第一项</title>
+  <title id="A13-title">A13 · 将结束时刻放在 pair 的第一项</title>
   <desc id="A13-desc">五场电影按结束时刻升序排列，同一结束时刻按开始时刻升序。依次选择 [1,3)、[3,5)、[5,8)，相邻电影在端点处交接，总场数为 3。</desc>
   <rect width="740" height="414" fill="#fff"/>
-  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">按结束时刻排序，空闲时间只向后移</text>
+  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">先按结束时刻升序，同刻结束再按开始时刻升序</text>
   <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">pair(结束, 开始)</text>
   <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="22" y="80" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">排序后的键</text>
