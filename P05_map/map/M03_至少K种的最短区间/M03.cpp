@@ -23,12 +23,11 @@ int main() {
                 bestLen = len;
                 bestLeft = left;
             }
-            // 最后一份移出时，频道种类才会减少。
+            // 最后一份移出时，画家人数才会减少。
             if (--freq[a[left]] == 0) --kinds;
             ++left;
         }
     }
 
-    if (bestLeft < 0) cout << -1 << '\n';
-    else cout << bestLeft + 1 << ' ' << bestLeft + bestLen << '\n';
+    cout << bestLeft + 1 << ' ' << bestLeft + bestLen << '\n';
 }

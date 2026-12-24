@@ -1,44 +1,47 @@
-#include <algorithm>
 #include <bit>
 #include <iostream>
 #include <vector>
-using namespace std;
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int n;
-    cin >> n;
-    vector<vector<int>> w(n, vector<int>(n));
-    for (auto& row : w) {
-        for (int& x : row) cin >> x;
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int n, m;
+    std::cin >> n >> m;
+    constexpr int mod = 1000000007;
+    std::vector<unsigned> outgoing(n, 0);
+    std::vector<std::vector<int>> flights(n, std::vector<int>(n));
+    while (m--) {
+        int a, b;
+        std::cin >> a >> b;
+        --a;
+        --b;
+        outgoing[a] |= 1u << b;
+        ++flights[a][b];
     }
 
-    const long long INF = 1LL << 60;
-    const int full = (1 << n) - 1;
-    // 每个集合占连续 n 个位置，每个位置对应一个终点。
-    vector<long long> dp((full + 1) * n, INF);
-    auto at = [&](int mask, int u) -> long long& {
+    const unsigned full = (1u << n) - 1;
+    const unsigned finish = 1u << (n - 1);
+    std::vector<int> dp((full + 1) * n, 0);
+    auto at = [&](unsigned mask, int u) -> int& {
         return dp[mask * n + u];
     };
-    at(1, 0) = 0;
-    for (int mask = 1; mask <= full; ++mask) {
-        for (int u = 0; u < n; ++u) {
-            long long cost = at(mask, u);
-            if (cost == INF) continue;
-            // full 只覆盖低 n 位。每轮取出一个还没去过的站点。
-            unsigned unused = static_cast<unsigned>(full ^ mask);
+    at(1, 0) = 1;
+    // 起点必须出现，终点只在最后一步加入。
+    for (unsigned mask = 1; mask < finish; mask += 2) {
+        unsigned available = full ^ mask;
+        if (available != finish) available ^= finish;
+        for (int u = 0; u < n - 1; ++u) {
+            int ways = at(mask, u);
+            if (!ways) continue;
+            unsigned unused = available & outgoing[u];
             while (unused != 0) {
                 int v = std::countr_zero(unused);
                 unused &= unused - 1;
-                if (w[u][v] < 0) continue;
-                int next = mask | (1 << v);
-                if (v == n - 1 && next != full) continue;
-                at(next, v) = min(at(next, v), cost + w[u][v]);
+                unsigned next = mask | (1u << v);
+                int& target = at(next, v);
+                target = static_cast<int>((target + 1LL * ways * flights[u][v]) % mod);
             }
         }
     }
-    long long answer = at(full, n - 1);
-    cout << (answer == INF ? -1 : answer) << '\n';
+    std::cout << at(full, n - 1) << '\n';
 }

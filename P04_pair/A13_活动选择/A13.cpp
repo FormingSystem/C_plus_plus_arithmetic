@@ -10,12 +10,12 @@ int main() {
     int n;
     if (!(std::cin >> n)) return 0;
     // 把结束时间放在 first，借用 pair 的字典序。
-    std::vector<std::pair<int, int>> meetings(n);
-    for (auto& [finish, start] : meetings) std::cin >> start >> finish;
-    std::sort(meetings.begin(), meetings.end());
+    std::vector<std::pair<int, int>> movies(n);
+    for (auto& [finish, start] : movies) std::cin >> start >> finish;
+    std::sort(movies.begin(), movies.end());
 
     int available = 0, count = 0;
-    for (auto [finish, start] : meetings) {
+    for (auto [finish, start] : movies) {
         if (start >= available) {
             ++count;
             available = finish;

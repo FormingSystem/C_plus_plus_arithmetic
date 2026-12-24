@@ -1,33 +1,32 @@
-#include <algorithm>
 #include <iostream>
-#include <limits>
 #include <vector>
 
 class SegmentTree {
-    std::vector<long long> mx, lazy;
+    std::vector<long long> sum, lazy;
 
     void pull(int p) {
-        mx[p] = std::max(mx[2 * p], mx[2 * p + 1]);
+        sum[p] = sum[2 * p] + sum[2 * p + 1];
     }
 
-    void apply(int p, long long delta) {
-        mx[p] += delta;    // 本段最大值立即生效。
+    void apply(int p, int length, long long delta) {
+        sum[p] += delta * length;  // 本段每项都增加 delta。
         lazy[p] += delta;  // 若有子段，它们还没有计入该增量。
     }
 
-    void push(int p) {
+    void push(int p, int l, int r) {
         if (lazy[p] == 0) return;
-        apply(2 * p, lazy[p]);
-        apply(2 * p + 1, lazy[p]);
+        int mid = l + (r - l) / 2;
+        apply(2 * p, mid - l + 1, lazy[p]);
+        apply(2 * p + 1, r - mid, lazy[p]);
         lazy[p] = 0;
     }
 
 public:
-    explicit SegmentTree(int n) : mx(4 * n), lazy(4 * n) {}
+    explicit SegmentTree(int n) : sum(4 * n), lazy(4 * n) {}
 
-    void build(int p, int l, int r, const std::vector<int>& a) {
+    void build(int p, int l, int r, const std::vector<long long>& a) {
         if (l == r) {
-            mx[p] = a[l];
+            sum[p] = a[l];
             return;
         }
         int mid = l + (r - l) / 2;
@@ -38,10 +37,10 @@ public:
 
     void add(int p, int l, int r, int ql, int qr, long long delta) {
         if (ql <= l && r <= qr) {
-            apply(p, delta);
+            apply(p, r - l + 1, delta);
             return;
         }
-        push(p);
+        push(p, l, r);
         int mid = l + (r - l) / 2;
         if (ql <= mid) add(2 * p, l, mid, ql, qr, delta);
         if (qr > mid) add(2 * p + 1, mid + 1, r, ql, qr, delta);
@@ -49,13 +48,13 @@ public:
     }
 
     long long query(int p, int l, int r, int ql, int qr) {
-        if (ql <= l && r <= qr) return mx[p];
-        push(p);
+        if (ql <= l && r <= qr) return sum[p];
+        push(p, l, r);
         int mid = l + (r - l) / 2;
-        long long best = std::numeric_limits<long long>::lowest();
-        if (ql <= mid) best = std::max(best, query(2 * p, l, mid, ql, qr));
-        if (qr > mid) best = std::max(best, query(2 * p + 1, mid + 1, r, ql, qr));
-        return best;
+        long long result = 0;
+        if (ql <= mid) result += query(2 * p, l, mid, ql, qr);
+        if (qr > mid) result += query(2 * p + 1, mid + 1, r, ql, qr);
+        return result;
     }
 };
 
@@ -65,7 +64,7 @@ int main() {
 
     int n, q;
     if (!(std::cin >> n >> q)) return 0;
-    std::vector<int> a(n + 1);
+    std::vector<long long> a(n + 1);
     for (int i = 1; i <= n; ++i) std::cin >> a[i];
     SegmentTree tree(n);
     tree.build(1, 1, n, a);
@@ -73,7 +72,7 @@ int main() {
         int op, l, r;
         std::cin >> op >> l >> r;
         if (op == 1) {
-            int delta;
+            long long delta;
             std::cin >> delta;
             tree.add(1, 1, n, l, r, delta);
         } else {

@@ -1,32 +1,37 @@
 #include <iostream>
 #include <map>
-#include <string>
+#include <vector>
+using namespace std;
 
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int q;
-    std::cin >> q;
-    std::multimap<int, int> pending;
-    while (q--) {
-        std::string op;
-        int t;
-        std::cin >> op >> t;
-        if (op == "ADD") {
-            int id;
-            std::cin >> id;
-            pending.emplace(t, id);
-            continue;
+class Solution {
+public:
+    bool carPooling(vector<vector<int>>& trips, int capacity) {
+        multimap<int, int> events;
+        for (const auto& t : trips) {
+            events.emplace(t[1], t[0]);
+            events.emplace(t[2], -t[0]);
         }
-
-        auto stop = pending.upper_bound(t);
-        if (pending.begin() == stop) std::cout << -1;
-        for (auto it = pending.begin(); it != stop; ++it) {
-            if (it != pending.begin()) std::cout << ' ';
-            std::cout << it->second;
+        int load = 0;
+        for (auto it = events.begin(); it != events.end();) {
+            auto stop = events.upper_bound(it->first);
+            // 同站变化全部累加后检查容量，效果等同于先下后上。
+            while (it != stop) {
+                load += it->second;
+                ++it;
+            }
+            if (load > capacity) return false;
         }
-        std::cout << '\n';
-        pending.erase(pending.begin(), stop);
+        return true;
     }
+};
+
+// 本地标准输入输出。平台提交保留上面的类型和方法，省略 main。
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, capacity;
+    cin >> n >> capacity;
+    vector<vector<int>> trips(n, vector<int>(3));
+    for (auto& t : trips) cin >> t[0] >> t[1] >> t[2];
+    cout << (Solution{}.carPooling(trips, capacity) ? "YES" : "NO") << '\n';
 }

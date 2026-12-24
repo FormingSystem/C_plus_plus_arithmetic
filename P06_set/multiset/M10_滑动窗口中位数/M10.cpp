@@ -1,3 +1,4 @@
+#include <iomanip>
 #include <iostream>
 #include <iterator>
 #include <set>
@@ -35,26 +36,39 @@ struct Median {
         balance();
     }
 
-    int value() const {
-        return *low.rbegin();
+    double value() const {
+        if (low.size() != high.size()) return *low.rbegin();
+        return (static_cast<double>(*low.rbegin()) + *high.begin()) / 2;
     }
 };
 
+class Solution {
+public:
+    vector<double> medianSlidingWindow(vector<int>& nums, int k) {
+        Median window;
+        vector<double> result;
+        for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+            if (i >= k) window.removeOne(nums[i-k]);
+            window.add(nums[i]);
+            if (i >= k - 1) result.push_back(window.value());
+        }
+        return result;
+    }
+};
+
+// 本地标准输入输出。平台提交保留上面的类型和方法，省略 main。
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
     int n, k;
     cin >> n >> k;
-    vector<int> a(n);
-    Median window;
-    for (int i = 0; i < n; ++i) {
-        cin >> a[i];
-        if (i >= k) window.removeOne(a[i - k]);
-        window.add(a[i]);
-        if (i + 1 < k) continue;
-        if (i + 1 > k) cout << ' ';
-        cout << window.value();
+    vector<int> nums(n);
+    for (int& x : nums) cin >> x;
+    auto result = Solution{}.medianSlidingWindow(nums, k);
+    cout << setprecision(16);
+    for (size_t i = 0; i < result.size(); ++i) {
+        if (i) cout << ' ';
+        cout << result[i];
     }
     cout << '\n';
 }

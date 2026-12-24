@@ -1,39 +1,45 @@
 #include <deque>
 #include <iostream>
-#include <utility>
+#include <tuple>
 #include <vector>
+using namespace std;
 
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int n, m;
-    if (!(std::cin >> n >> m)) return 0;
-    using Edge = std::pair<int, int>;  // 路口、反转代价
-    std::vector<std::vector<Edge>> graph(n + 1);
-    for (int i = 0; i < m; ++i) {
-        int u, v;
-        std::cin >> u >> v;
-        graph[u].emplace_back(v, 0);
-        graph[v].emplace_back(u, 1);
-    }
-
-    const int inf = n;  // 一条简单路径至多用 n - 1 条边。
-    std::vector<int> dist(n + 1, inf);
-    std::deque<std::pair<int, int>> q;  // 暂定代价、路口
-    dist[1] = 0;
-    q.emplace_back(0, 1);
-    while (!q.empty()) {
-        auto [cost, u] = q.front();
-        q.pop_front();
-        if (cost != dist[u]) continue;
-        for (auto [v, w] : graph[u]) {
-            int next = cost + w;
-            if (next >= dist[v]) continue;
-            dist[v] = next;
-            if (w == 0) q.emplace_front(next, v);
-            else q.emplace_back(next, v);
+class Solution {
+public:
+    int minimumObstacles(vector<vector<int>>& grid) {
+        int n = grid.size(), m = grid[0].size();
+        vector<vector<int>> dist(n, vector<int>(m, n * m + 1));
+        deque<tuple<int, int, int>> q;
+        dist[0][0] = 0;
+        q.emplace_back(0, 0, 0);
+        constexpr int dr[] = {-1, 1, 0, 0};
+        constexpr int dc[] = {0, 0, -1, 1};
+        while (!q.empty()) {
+            auto [cost, r, c] = q.front();
+            q.pop_front();
+            if (cost != dist[r][c]) continue;
+            if (r == n - 1 && c == m - 1) return cost;
+            for (int i = 0; i < 4; ++i) {
+                int x = r + dr[i], y = c + dc[i];
+                if (x < 0 || x >= n || y < 0 || y >= m) continue;
+                int next = cost + grid[x][y];
+                if (next >= dist[x][y]) continue;
+                dist[x][y] = next;
+                if (grid[x][y] == 0) q.emplace_front(next, x, y);
+                else q.emplace_back(next, x, y);
+            }
         }
+        return dist[n - 1][m - 1];
     }
-    std::cout << (dist[n] == inf ? -1 : dist[n]) << '\n';
+};
+
+// 本地标准输入输出适配。力扣提交时保留上方的类。
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, m;
+    cin >> n >> m;
+    vector<vector<int>> grid(n, vector<int>(m));
+    for (auto& row : grid) for (auto& x : row) cin >> x;
+    cout << Solution().minimumObstacles(grid) << '\n';
 }

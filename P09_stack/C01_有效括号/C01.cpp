@@ -1,26 +1,29 @@
 #include <iostream>
 #include <stack>
 #include <string>
-using namespace std;
 
-int main() {
-    string line;
-    getline(cin, line);  // 空行也是一组有效输入。
-    if (!line.empty() && line.back() == '\r') line.pop_back();
-    stack<char> pending;
-    for (char c : line) {
-        if (c == '(' || c == '[' || c == '{') {
-            pending.push(c);
-            continue;
+class Solution {
+public:
+    bool isValid(std::string s) {
+        std::stack<char> pending;
+        for (char c : s) {
+            if (c == '(' || c == '[' || c == '{') {
+                pending.push(c);
+                continue;
+            }
+            char want = c == ')' ? '(' : (c == ']' ? '[' : '{');
+            if (pending.empty() || pending.top() != want) return false;
+            pending.pop();
         }
-
-        // 题面保证这里的 c 是右括号。
-        char want = (c == ')') ? '(' : (c == ']' ? '[' : '{');
-        if (pending.empty() || pending.top() != want) {
-            cout << "NO\n";
-            return 0;
-        }
-        pending.pop();
+        return pending.empty();
     }
-    cout << (pending.empty() ? "YES" : "NO") << '\n';
+};
+
+// 本地标准输入输出。平台提交时保留上面的类和头文件。
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    std::string s;
+    std::cin >> s;
+    std::cout << (Solution{}.isValid(s) ? "YES" : "NO") << '\n';
 }

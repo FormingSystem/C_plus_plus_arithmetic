@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <array>
 #include <functional>
 #include <iostream>
@@ -45,6 +44,5 @@ int main() {
         }
     }
 
-    long long answer = min(dist[n][0], dist[n][1]);
-    cout << (answer == INF ? -1 : answer) << '\n';
+    cout << dist[n][1] << '\n';
 }

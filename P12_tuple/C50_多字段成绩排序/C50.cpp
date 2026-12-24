@@ -12,13 +12,14 @@ int main() {
     std::vector<std::tuple<long long, int, int>> rank;
     rank.reserve(n);
     for (int i = 0; i < n; ++i) {
-        int id, a, b, c;
-        std::cin >> id >> a >> b >> c;
+        int id = i + 1, a, b, c;
+        std::cin >> a >> b >> c;
         long long total = 0LL + a + b + c;
         rank.emplace_back(-total, -a, id);
     }
     std::sort(rank.begin(), rank.end());
-    for (const auto& entry : rank) {
+    for (int i = 0; i < 5; ++i) {
+        const auto& entry = rank[i];
         std::cout << std::get<2>(entry) << ' ' << -std::get<0>(entry) << '\n';
     }
 }

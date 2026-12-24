@@ -2,45 +2,60 @@
 #include <iostream>
 #include <string>
 #include <vector>
-using namespace std;
 
 struct Node {
-    array<int, 26> child{};  // 0 表示没有该方向的子节点。
-    int pass = 0;
+    int first = 0;
+    int sibling = 0;
+    int count = 0;
+    unsigned char label = 0;
 };
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
 
-    int n, q;
-    cin >> n >> q;
-    vector<Node> trie(1);  // 根编号为 0，新建的节点从 1 开始。
-    trie.reserve(300001);
-    string word;
-    while (n--) {
-        cin >> word;
-        int u = 0;
-        for (char c : word) {
-            int k = c - 'a';
-            if (trie[u].child[k] == 0) {
-                int v = static_cast<int>(trie.size());
-                trie.emplace_back();
-                trie[u].child[k] = v;  // 重新用下标定位，避免持有旧引用。
+    int tests;
+    std::cin >> tests;
+    std::vector<Node> trie;
+    trie.reserve(3000000);  // 所有组共至多 300 万个输入字符，单组至少还有一次查询。
+    while (tests--) {
+        int n, q;
+        std::cin >> n >> q;
+        trie.clear();
+        trie.emplace_back();  // 编号 0 同时表示根和查找失败。
+        std::array<int, 256> root{};
+
+        auto walk = [&](const std::string& s, bool insert) {
+            int u = 0;
+            for (unsigned char c : s) {
+                // 第一层用数组直接定位，其余层只遍历实际存在的孩子。
+                int v = u == 0 ? root[c] : trie[u].first;
+                while (v && trie[v].label != c) v = trie[v].sibling;
+                if (v == 0) {
+                    if (!insert) return 0;
+                    v = static_cast<int>(trie.size());
+                    trie.emplace_back();
+                    trie[v].label = c;
+                    if (u == 0) root[c] = v;
+                    else {
+                        trie[v].sibling = trie[u].first;
+                        trie[u].first = v;
+                    }
+                }
+                u = v;
+                if (insert) ++trie[u].count;
             }
-            u = trie[u].child[k];
-            ++trie[u].pass;
-        }
-    }
+            return trie[u].count;
+        };
 
-    while (q--) {
-        cin >> word;
-        int u = 0;
-        for (char c : word) {
-            u = trie[u].child[c - 'a'];
-            if (u == 0) break;
+        std::string s;
+        while (n--) {
+            std::cin >> s;
+            walk(s, true);
         }
-        // 未匹配时 u 为 0，根的 pass 始终为 0。
-        cout << trie[u].pass << '\n';
+        while (q--) {
+            std::cin >> s;
+            std::cout << walk(s, false) << '\n';
+        }
     }
 }

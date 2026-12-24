@@ -2,26 +2,22 @@
 #include <stack>
 #include <string>
 
-int priority(char op) {
-    return (op == '*' || op == '/') ? 2 : 1;
-}
-
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    std::string expr;
-    if (!std::getline(std::cin, expr)) return 0;
-    if (!expr.empty() && expr.back() == '\r') expr.pop_back();  // 兼容未自动转换的 CRLF
+long long evaluate(const std::string& s) {
     std::stack<long long> values;
     std::stack<char> ops;
-
-    auto apply = [&]() {
+    auto priority = [](char c) {
+        if (c == '~') return 3;  // 负号只取一个操作数。
+        return (c == '*' || c == '/') ? 2 : 1;
+    };
+    auto apply = [&] {
         char op = ops.top();
         ops.pop();
-        // 后读到的右操作数先出栈。
         long long right = values.top();
         values.pop();
+        if (op == '~') {
+            values.push(-right);
+            return;
+        }
         long long left = values.top();
         values.pop();
         if (op == '+') values.push(left + right);
@@ -30,33 +26,46 @@ int main() {
         else values.push(left / right);
     };
 
-    for (std::size_t i = 0; i < expr.size();) {
-        char c = expr[i];
+    bool expectValue = true;
+    for (std::size_t i = 0; i < s.size();) {
+        char c = s[i];
         if (c >= '0' && c <= '9') {
-            long long value = 0;
-            while (i < expr.size() && expr[i] >= '0' && expr[i] <= '9') {
-                value = value * 10 + (expr[i] - '0');
-                ++i;
+            long long x = 0;
+            while (i < s.size() && s[i] >= '0' && s[i] <= '9') {
+                x = x * 10 + (s[i++] - '0');
             }
-            values.push(value);
+            values.push(x);
+            expectValue = false;
             continue;
         }
         ++i;
         if (c == ' ') continue;
         if (c == '(') {
             ops.push(c);
+            expectValue = true;
         } else if (c == ')') {
             while (ops.top() != '(') apply();
             ops.pop();
+            expectValue = false;
+        } else if (expectValue) {
+            if (c == '-') ops.push('~');
         } else {
-            // 左结合运算符遇到同优先级也要先结算栈顶。
-            while (!ops.empty() && ops.top() != '(' &&
-                   priority(ops.top()) >= priority(c)) {
+            while (!ops.empty() && ops.top() != '(' && priority(ops.top()) >= priority(c)) {
                 apply();
             }
             ops.push(c);
+            expectValue = true;
         }
     }
     while (!ops.empty()) apply();
-    std::cout << values.top() << '\n';
+    return values.top();
+}
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    std::string s;
+    std::getline(std::cin, s);
+    if (!s.empty() && s.back() == '\r') s.pop_back();
+    std::cout << evaluate(s) << '\n';
 }

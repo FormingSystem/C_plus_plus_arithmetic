@@ -1,37 +1,62 @@
-#include <functional>
 #include <iostream>
 #include <queue>
-#include <tuple>
 #include <vector>
+using namespace std;
 
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
+// 仅供本地构造链表。平台已定义 ListNode，提交时仅复制 class Solution。
+struct ListNode {
+    int val;
+    ListNode* next;
+    explicit ListNode(int x) : val(x), next(nullptr) {}
+};
 
-    int k;
-    if (!(std::cin >> k)) return 0;
-    std::vector<std::vector<int>> rows(k);
-    using Item = std::tuple<int, int, int>;  // 数值、表号、表内下标
-    std::priority_queue<Item, std::vector<Item>, std::greater<Item>> heap;
-    for (int i = 0; i < k; ++i) {
-        int len;
-        std::cin >> len;
-        rows[i].resize(len);
-        for (int& x : rows[i]) std::cin >> x;
-        if (len > 0) heap.emplace(rows[i][0], i, 0);
+class Solution {
+public:
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+        auto larger = [](ListNode* a, ListNode* b) { return a->val > b->val; };
+        priority_queue<ListNode*, vector<ListNode*>, decltype(larger)> heap(larger);
+        for (ListNode* p : lists) {
+            if (p) heap.push(p);
+        }
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
+        while (!heap.empty()) {
+            ListNode* p = heap.top();
+            heap.pop();
+            if (p->next) heap.push(p->next);
+            tail->next = p;
+            tail = p;
+        }
+        return dummy.next;
     }
+};
 
-    bool first = true;
-    while (!heap.empty()) {
-        auto [value, row, col] = heap.top();
-        heap.pop();
-        if (!first) std::cout << ' ';
-        first = false;
-        std::cout << value;
-        ++col;
-        if (col < static_cast<int>(rows[row].size())) {
-            heap.emplace(rows[row][col], row, col);
+// 本地标准输入输出适配。力扣提交时保留上方的类。
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int k;
+    cin >> k;
+    vector<ListNode*> lists(k, nullptr);
+    for (auto& first : lists) {
+        int n;
+        cin >> n;
+        ListNode** link = &first;
+        while (n--) {
+            int x;
+            cin >> x;
+            *link = new ListNode(x);
+            link = &((*link)->next);
         }
     }
-    std::cout << '\n';
+    ListNode* head = Solution().mergeKLists(lists);
+    if (!head) cout << "[]";
+    while (head) {
+        cout << head->val;
+        ListNode* old = head;
+        head = head->next;
+        delete old;
+        if (head) cout << ' ';
+    }
+    cout << '\n';
 }

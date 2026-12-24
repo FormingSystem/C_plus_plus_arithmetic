@@ -1,26 +1,39 @@
 #include <iostream>
+#include <iterator>
 #include <list>
-#include <vector>
+#include <map>
 
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-
-    int n, m;
-    std::cin >> n >> m;
+    int n;
+    std::cin >> n;
     std::list<int> line;
-    std::vector<std::list<int>::iterator> pos(n + 1);
-    for (int i = 1; i <= n; ++i) pos[i] = line.insert(line.end(), i);
-    while (m--) {
-        int x, y;
-        std::cin >> x >> y;
-        if (x != y) line.splice(pos[y], line, pos[x]);
+    std::map<int, std::list<int>::iterator> pos;
+    for (int i = 0; i < n; ++i) {
+        int x;
+        std::cin >> x;
+        pos.emplace(x, line.insert(line.end(), x));
     }
-    bool first = true;
-    for (int x : line) {
-        if (!first) std::cout << ' ';
-        std::cout << x;
-        first = false;
+    int q;
+    std::cin >> q;
+    while (q--) {
+        int type, x;
+        std::cin >> type >> x;
+        auto it = pos.find(x);
+        if (type == 1) {
+            int y;
+            std::cin >> y;
+            auto inserted = line.insert(std::next(it->second), y);
+            pos.emplace(y, inserted);
+        } else {
+            line.erase(it->second);
+            pos.erase(it);
+        }
+    }
+    for (auto it = line.begin(); it != line.end(); ++it) {
+        if (it != line.begin()) std::cout << ' ';
+        std::cout << *it;
     }
     std::cout << '\n';
 }

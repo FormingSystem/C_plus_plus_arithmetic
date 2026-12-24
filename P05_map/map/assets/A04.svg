@@ -1,61 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="409" viewBox="0 0 740 409" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="A04-title A04-desc">
-  <title id="A04-title">查补数，再保存最早下标</title>
-  <desc id="A04-desc">目标是 9。前两个数 4 和 2 登记后，第三个数仍是 2，查 7 失败，try_emplace 保留第一次出现的位置 2。读到第四个数 7，查 2 得到位置 2，直接返回 2 和 4。</desc>
-  <defs>
-    <marker id="A04-006B5D" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006B5D"/></marker>
-    <marker id="A04-9E5206" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9E5206"/></marker>
-    <marker id="A04-50667C" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#50667C"/></marker>
-  </defs>
-  <rect width="740" height="409" fill="#fff"/>
-  <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">两个 2 都能和 7 配对，应该选谁？</text>
-  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">目标 T = 9</text>
-  <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="21" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">位置 j</text>
-  <text x="21" y="114" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">输入 x</text>
-  <text x="171" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">1</text>
-  <rect x="135" y="89" width="72" height="38" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
-  <text x="171" y="114" text-anchor="middle" font-size="18" font-weight="500" fill="#15304B">4</text>
-  <text x="267" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">2</text>
-  <rect x="231" y="89" width="72" height="38" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
-  <text x="267" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">2</text>
-  <text x="363" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">3</text>
-  <rect x="327" y="89" width="72" height="38" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
-  <text x="363" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#9E5206">2</text>
-  <text x="459" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">4</text>
-  <rect x="423" y="89" width="72" height="38" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
-  <text x="459" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#155FA3">7</text>
-  <text x="555" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">5</text>
-  <rect x="519" y="89" width="72" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
-  <text x="555" y="114" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">5</text>
-  <text x="651" y="76" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">6</text>
-  <rect x="615" y="89" width="72" height="38" rx="6" fill="#F3F7FA" stroke="#C9D7E3" stroke-width="1"/>
-  <text x="651" y="114" text-anchor="middle" font-size="18" font-weight="400" fill="#50667C">7</text>
-  <path d="M267 132 v10 H459 v-10" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="20" y="169" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">前两步已登记 4 → 1 和 2 → 2，键是数值，右边是首次出现的位置。</text>
-  <path d="M21 184 L719 184" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="21" y="215" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">当前数</text>
-  <text x="257" y="215" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">先查  T − x</text>
-  <text x="551" y="215" text-anchor="middle" font-size="16" font-weight="400" fill="#50667C">按查询结果决定下一步</text>
-  <rect x="21" y="230" width="114" height="42" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
-  <text x="78" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">j = 3，x = 2</text>
-  <path d="M142 251 L175 251" fill="none" stroke="#50667C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-50667C)"/>
-  <rect x="184" y="230" width="148" height="42" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
-  <text x="258" y="257" text-anchor="middle" font-size="16" font-weight="500" fill="#15304B">find(7) 未找到</text>
-  <path d="M339 251 L376 251" fill="none" stroke="#9E5206" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-9E5206)"/>
-  <rect x="21" y="302" width="114" height="42" rx="6" fill="#E9F3FF" stroke="#155FA3" stroke-width="1.6"/>
-  <text x="78" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#155FA3">j = 4，x = 7</text>
-  <path d="M142 323 L175 323" fill="none" stroke="#50667C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-50667C)"/>
-  <rect x="184" y="302" width="148" height="42" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
-  <text x="258" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">find(2) 命中</text>
-  <path d="M339 323 L376 323" fill="none" stroke="#006B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-006B5D)"/>
-  <rect x="384.5" y="230" width="183" height="42" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
-  <text x="476" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">try_emplace(2, 3)</text>
-  <rect x="384.5" y="302" width="183" height="42" rx="6" fill="#DDF6EE" stroke="#006B5D" stroke-width="1.8"/>
-  <text x="476" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#006B5D">取得最早位置 2</text>
-  <path d="M575 251 L597 251" fill="none" stroke="#9E5206" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-9E5206)"/>
-  <path d="M575 323 L597 323" fill="none" stroke="#006B5D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#A04-006B5D)"/>
-  <text x="660" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#9E5206">保留 2 → 2</text>
-  <text x="660" y="329" text-anchor="middle" font-size="17" font-weight="700" fill="#006B5D">输出 2 4</text>
-  <path d="M21 362 L719 362" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="21" y="389" text-anchor="start" font-size="16" font-weight="400" fill="#15304B">先命中的右端是 4。若第三步覆盖旧位置，就会错选第 3、4 项。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="366" viewBox="0 0 744 366" role="img" aria-labelledby="title desc">
+<title id="title">A04 · 查找补数时，表里只有先前的下标</title>
+<desc id="desc">目标为 9，只有下标 1 和 3 处的 2 与 7 相加为 9。</desc>
+<rect width="100%" height="100%" fill="#f8fbff" rx="10"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#152f46">
+<text x="22" y="34" font-size="18" text-anchor="start" font-weight="700" fill="#156598">A04</text>
+<text x="82" y="35" font-size="21" text-anchor="start" font-weight="700" fill="#152f46">查找补数时，表里只有先前的下标</text>
+<path d="M22 53 H722" stroke="#b3cddd"/>
+<text x="67" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">下标 j</text>
+<text x="202" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">当前值</text>
+<text x="355" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">补数 9 − x</text>
+<text x="582" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">查询结果与动作</text>
+<rect x="22" y="99" width="90" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="67" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">0</text>
+<rect x="148.5" y="99" width="107" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="202" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">4</text>
+<path d="M261.5 118 H284 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="290" y="99" width="130" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="355" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">5</text>
+<path d="M426 118 H438.5 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="444.5" y="99" width="275" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="582" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">未找到，记录 4 → 0</text>
+<rect x="22" y="151" width="90" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="67" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">1</text>
+<rect x="148.5" y="151" width="107" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="202" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">2</text>
+<path d="M261.5 170 H284 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="290" y="151" width="130" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="355" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">7</text>
+<path d="M426 170 H438.5 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="444.5" y="151" width="275" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="582" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">未找到，记录 2 → 1</text>
+<rect x="22" y="203" width="90" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="67" y="228" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">2</text>
+<rect x="148.5" y="203" width="107" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="202" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">8</text>
+<path d="M261.5 222 H284 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="290" y="203" width="130" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="355" y="228" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">1</text>
+<path d="M426 222 H438.5 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="444.5" y="203" width="275" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="582" y="228" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">未找到，记录 8 → 2</text>
+<rect x="22" y="255" width="90" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="67" y="280" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">3</text>
+<rect x="148.5" y="255" width="107" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="202" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">7</text>
+<path d="M261.5 274 H284 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="290" y="255" width="130" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="355" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">2</text>
+<path d="M426 274 H438.5 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="444.5" y="255" width="275" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="582" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">找到 2 → 1，返回 [1, 3]</text>
+<text x="22" y="346" font-size="17" text-anchor="start" font-weight="600" fill="#205676">两个下标从 0 开始。最后的 6 无须再查，原题保证只有一对解。</text>
+</g>
 </svg>

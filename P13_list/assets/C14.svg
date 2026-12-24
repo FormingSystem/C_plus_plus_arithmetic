@@ -1,55 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="296" viewBox="0 0 720 296" role="img" aria-labelledby="C14t C14d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<title id="C14t">C14 · LRU · 命中后，原节点移到链表头部</title>
-<desc id="C14d">容量为 2，访问顺序从左到右。每列上方最近、下方较早。第 3、5、7 次命中。</desc>
-<rect x="1" y="1" width="718" height="294" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
-<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="C14t C14d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C14t">C14 · LRU 缓存 · 读写后哪些键留在表中？</title>
+<desc id="C14d">容量为二。每列按时间顺序显示操作、队首与队尾的键，以及读取结果。写入新键三时淘汰二，随后读取二失败。</desc>
+<rect x="1" y="1" width="718" height="334" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
+<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46"/>
 <text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C14</text>
-<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">LRU · 命中后，原节点移到链表头部</text>
-<text x="156" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">1</text>
-<rect x="125" y="111" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="156" y="138" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<rect x="125" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="156" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">—</text>
-<text x="156" y="227" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">未中</text>
-<text x="238" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">2</text>
-<rect x="207" y="111" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="238" y="138" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">2</text>
-<rect x="207" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="238" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<text x="238" y="227" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">未中</text>
-<text x="320" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">1</text>
-<rect x="289" y="111" width="62" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="320" y="138" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">1</text>
-<rect x="289" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="320" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">2</text>
-<text x="320" y="227" fill="#007664" font-size="16" font-weight="700" text-anchor="middle">命中</text>
-<text x="402" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">3</text>
-<rect x="371" y="111" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="402" y="138" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">3</text>
-<rect x="371" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="402" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<text x="402" y="227" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">未中</text>
-<text x="484" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">1</text>
-<rect x="453" y="111" width="62" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="484" y="138" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">1</text>
-<rect x="453" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="484" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">3</text>
-<text x="484" y="227" fill="#007664" font-size="16" font-weight="700" text-anchor="middle">命中</text>
-<text x="566" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">2</text>
-<rect x="535" y="111" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="566" y="138" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">2</text>
-<rect x="535" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="566" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<text x="566" y="227" fill="#435e74" font-size="16" font-weight="500" text-anchor="middle">未中</text>
-<text x="648" y="88" fill="#102d46" font-size="19" font-weight="700" text-anchor="middle">2</text>
-<rect x="617" y="111" width="62" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="648" y="138" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
-<rect x="617" y="160" width="62" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="648" y="187" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<text x="648" y="227" fill="#007664" font-size="16" font-weight="700" text-anchor="middle">命中</text>
-<text x="26" y="88" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">访问</text>
-<text x="26" y="139" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">最近</text>
-<text x="26" y="188" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">较早</text>
-<rect x="16" y="243" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="269" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">第 3 次访问把 1 移到前面。第 4 次淘汰 2，保住 1。共命中 3 次。</text>
+<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700">LRU 缓存 · 读写后哪些键留在表中？</text>
+<text x="21" y="90" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">操作</text>
+<text x="21" y="141" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">最近</text>
+<text x="21" y="192" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">较早</text>
+<text x="21" y="243" fill="#435e74" font-size="16" font-weight="650" text-anchor="start">返回值</text>
+<rect x="94" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="132" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 1</text>
+<rect x="94" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="132" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="94" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="132" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<rect x="94" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="132" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<rect x="181" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="219" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 2</text>
+<rect x="181" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="219" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">2</text>
+<rect x="181" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="219" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="181" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="219" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<rect x="268" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="306" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">读 1</text>
+<rect x="268" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="306" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="268" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="306" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">2</text>
+<rect x="268" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="306" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">10</text>
+<rect x="355" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="393" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">写 3</text>
+<rect x="355" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="393" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">3</text>
+<rect x="355" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="393" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="355" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="393" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<rect x="442" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="480" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">读 2</text>
+<rect x="442" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="480" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">3</text>
+<rect x="442" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="480" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="442" y="217" width="77" height="40" rx="7" fill="#ffe7cf" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="480" y="243" fill="#9f4706" font-size="17" font-weight="650" text-anchor="middle">−1</text>
+<rect x="529" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="567" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">读 3</text>
+<rect x="529" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="567" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">3</text>
+<rect x="529" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="567" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="529" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="567" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">30</text>
+<rect x="616" y="64" width="77" height="40" rx="7" fill="#e8f2fa" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="654" y="90" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">读 1</text>
+<rect x="616" y="115" width="77" height="40" rx="7" fill="#d9f5ea" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="654" y="141" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="616" y="166" width="77" height="40" rx="7" fill="#f4f7fb" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="654" y="192" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">3</text>
+<rect x="616" y="217" width="77" height="40" rx="7" fill="#fff" stroke="#bdcedc" stroke-width="1.5"/>
+<text x="654" y="243" fill="#143951" font-size="17" font-weight="650" text-anchor="middle">10</text>
+<text x="23" y="293" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">链表中列出键。读 1 返回 10，键 1 移至表头，下一次写入淘汰键 2。</text>
+<text x="23" y="319" fill="#18394f" font-size="16" font-weight="500" text-anchor="start">读 2 失败后两个键的位置都不变。写入操作没有返回值。</text>
 </svg>

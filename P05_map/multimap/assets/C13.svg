@@ -1,36 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259" viewBox="0 0 720 259" role="img" aria-labelledby="C13t C13d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<title id="C13t">C13 · equal_range(2) · 同一个键下保留每次报名</title>
-<desc id="C13d">课程1有两条记录，课程2有三条。第二个迭代器恰好指向end。</desc>
-<rect x="1" y="1" width="718" height="257" rx="13" fill="#fff" stroke="#cbd9e5" stroke-width="1.5"/>
-<rect x="20" y="16" width="62" height="30" rx="6" fill="#102d46" stroke="none" stroke-width="1.5"/>
-<text x="51" y="37" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">C13</text>
-<text x="96" y="38" fill="#102d46" font-size="20" font-weight="700" text-anchor="start">equal_range(2) · 同一个键下保留每次报名</text>
-<text x="26" y="93" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">课程号</text>
-<text x="26" y="146" fill="#102d46" font-size="17" font-weight="500" text-anchor="start">学员号</text>
-<rect x="125" y="66" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="166" y="93" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<rect x="211" y="66" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="252" y="93" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">1</text>
-<rect x="297" y="66" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="338" y="93" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
-<rect x="383" y="66" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="424" y="93" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
-<rect x="469" y="66" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="510" y="93" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">2</text>
-<rect x="125" y="119" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="166" y="146" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">9</text>
-<rect x="211" y="119" width="82" height="42" rx="5" fill="#f1f5f9" stroke="#b8cad9" stroke-width="1.3"/>
-<text x="252" y="146" fill="#102d46" font-size="18" font-weight="500" text-anchor="middle">7</text>
-<rect x="297" y="119" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="338" y="146" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">30</text>
-<rect x="383" y="119" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="424" y="146" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">10</text>
-<rect x="469" y="119" width="82" height="42" rx="5" fill="#d9f5ea" stroke="#007664" stroke-width="1.3"/>
-<text x="510" y="146" fill="#007664" font-size="18" font-weight="700" text-anchor="middle">30</text>
-<path d="M292 59 L292 169" fill="none" stroke="#007664" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<path d="M554 59 L554 169" fill="none" stroke="#9f4706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<text x="292" y="188" fill="#007664" font-size="17" font-weight="500" text-anchor="middle">first</text>
-<text x="561" y="188" fill="#9f4706" font-size="17" font-weight="500" text-anchor="middle">last = end()</text>
-<rect x="16" y="206" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="232" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">从 first 走到 last 之前，依次读出 30、10、30。共 3 条，重复报名也要保留。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="418" viewBox="0 0 744 418" role="img" aria-labelledby="title desc">
+<title id="title">C13 · 把同一组单词放在相同的键下</title>
+<desc id="desc">每个单词按字母排序作为键。acr 有三项，aet 有两项。</desc>
+<rect width="100%" height="100%" fill="#f8fbff" rx="10"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#152f46">
+<text x="22" y="34" font-size="18" text-anchor="start" font-weight="700" fill="#156598">C13</text>
+<text x="82" y="35" font-size="21" text-anchor="start" font-weight="700" fill="#152f46">把同一组单词放在相同的键下</text>
+<path d="M22 53 H722" stroke="#b3cddd"/>
+<text x="88" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">原词</text>
+<text x="259" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">排序后的键</text>
+<text x="455" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">acr 组</text>
+<text x="641" y="85" font-size="16" text-anchor="middle" font-weight="600" fill="#466278">aet 组</text>
+<rect x="25" y="99" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="88" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">arc</text>
+<path d="M157 118 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="189" y="99" width="140" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="259" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">acr</text>
+<rect x="369" y="99" width="172" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="455" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">arc</text>
+<rect x="558" y="99" width="166" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="641" y="124" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">空</text>
+<rect x="25" y="151" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="88" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">tea</text>
+<path d="M157 170 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="189" y="151" width="140" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="259" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">aet</text>
+<rect x="369" y="151" width="172" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="455" y="176" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">arc</text>
+<rect x="558" y="151" width="166" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="641" y="176" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">tea</text>
+<rect x="25" y="203" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="88" y="228" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">car</text>
+<path d="M157 222 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="189" y="203" width="140" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="259" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">acr</text>
+<rect x="369" y="203" width="172" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="455" y="228" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">arc, car</text>
+<rect x="558" y="203" width="166" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="641" y="228" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">tea</text>
+<rect x="25" y="255" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="88" y="280" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">arc</text>
+<path d="M157 274 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="189" y="255" width="140" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="259" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">acr</text>
+<rect x="369" y="255" width="172" height="38" rx="6" fill="#e5f4ff" stroke="#7eafd7" stroke-width="1.2"/>
+<text x="455" y="280" font-size="17" text-anchor="middle" font-weight="650" fill="#12507d">arc, car, arc</text>
+<rect x="558" y="255" width="166" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="641" y="280" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">tea</text>
+<rect x="25" y="307" width="126" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="88" y="332" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">eat</text>
+<path d="M157 326 H183 m-6 -5 l6 5 -6 5" stroke="#467392" stroke-width="1.8" fill="none"/>
+<rect x="189" y="307" width="140" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="259" y="332" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">aet</text>
+<rect x="369" y="307" width="172" height="38" rx="6" fill="#fff" stroke="#b3cddd" stroke-width="1.2"/>
+<text x="455" y="332" font-size="17" text-anchor="middle" font-weight="500" fill="#264965">arc, car, arc</text>
+<rect x="558" y="307" width="166" height="38" rx="6" fill="#dbf5ee" stroke="#68ab9c" stroke-width="1.2"/>
+<text x="641" y="332" font-size="17" text-anchor="middle" font-weight="650" fill="#075e52">tea, eat</text>
+<text x="22" y="398" font-size="17" text-anchor="start" font-weight="600" fill="#205676">遍历时，equal_range 一次取出同一键下的所有原词。第二个 arc 也要保留。</text>
+</g>
 </svg>

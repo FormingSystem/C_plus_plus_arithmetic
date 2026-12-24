@@ -16,7 +16,7 @@ int main() {
         prefix[i + 1] = prefix[i] + x;
     }
 
-    // dp[l][r] 是将闭区间 [l,r] 内的所有堆合成一堆的最小费用。
+    // dp[l][r] 是将闭区间 [l,r] 内的所有史莱姆合为一只的最小费用。
     vector<vector<long long>> dp(n, vector<long long>(n, 0));
     for (int len = 2; len <= n; ++len) {
         for (int l = 0; l + len <= n; ++l) {

@@ -6,8 +6,9 @@ int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
 
-    int n, m, s;
-    if (!(std::cin >> n >> m >> s)) return 0;
+    int n, m;
+    constexpr int s = 1;
+    if (!(std::cin >> n >> m)) return 0;
     std::vector<std::vector<int>> graph(n + 1);
     for (int i = 0; i < m; ++i) {
         int u, v;
@@ -16,7 +17,7 @@ int main() {
         graph[v].push_back(u);
     }
 
-    constexpr int mod = 1000000007;
+    constexpr int mod = 100003;
     std::vector<int> dist(n + 1, -1), ways(n + 1, 0);
     std::queue<int> q;
     dist[s] = 0;
@@ -37,9 +38,5 @@ int main() {
             }
         }
     }
-    for (int v = 1; v <= n; ++v) {
-        if (v > 1) std::cout << ' ';
-        std::cout << ways[v];
-    }
-    std::cout << '\n';
+    for (int v = 1; v <= n; ++v) std::cout << ways[v] << '\n';
 }

@@ -33,5 +33,5 @@
 <text x="580" y="79" fill="#102d46" font-size="17" font-weight="500" text-anchor="middle">第二次成功</text>
 <text x="360" y="173" fill="#102d46" font-size="17" font-weight="500" text-anchor="middle">两个 a 不可区分。末次 .found 为 false，序列恢复到 aab。</text>
 <rect x="16" y="193" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="219" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">先输出，再尝试生成下一个排列。三种排列各输出一次。</text>
+<text x="360" y="219" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">先收录当前排列，再求后继。三种排列各收录一次。</text>
 </svg>

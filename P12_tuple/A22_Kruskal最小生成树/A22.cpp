@@ -48,5 +48,6 @@ int main() {
         total += w;
         if (++used == n - 1) break;
     }
-    std::cout << (used == n - 1 ? total : -1) << '\n';
+    if (used == n - 1) std::cout << total << '\n';
+    else std::cout << "orz\n";
 }

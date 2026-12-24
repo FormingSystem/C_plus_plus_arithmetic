@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="405" viewBox="0 0 740 405" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img" aria-labelledby="M10-title M10-desc">
   <title id="M10-title">两个 multiset 移动一次窗口，只删除一份 5</title>
-  <desc id="M10-desc">窗口长度 4，从 5、1、5、3 移到 1、5、3、3。删除一份 5 后较大集合仍有一份 5。加入 3 后较小集合暂有三项，把一份最大值 3 移到较大集合。较小集合的最大值是 3。</desc>
+  <desc id="M10-desc">窗口长度 4，从 5、1、5、3 移到 1、5、3、3。删除一份 5 后较大集合仍有一份 5。加入 3 后较小集合暂有三项，把一份最大值 3 移到较大集合。首个窗口中位数为 4，平衡后的新窗口中位数为 3。</desc>
   <defs>
     <marker id="M10-155FA3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#155FA3"/></marker>
   </defs>
   <rect width="740" height="405" fill="#fff"/>
   <text x="22" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#15304B">移出一个 5，为什么另一个 5 还要留着？</text>
-  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">k = 4  ·  取第 2 小</text>
+  <text x="718" y="29" text-anchor="end" font-size="16" font-weight="500" fill="#50667C">k = 4  ·  中间两项求平均</text>
   <path d="M22 45 L718 45" fill="none" stroke="#C9D7E3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="22" y="91" text-anchor="start" font-size="17" font-weight="600" fill="#15304B">原始读数</text>
   <rect x="164.5" y="67" width="51" height="36" rx="6" fill="#FFF1CF" stroke="#9E5206" stroke-width="1.6"/>
@@ -30,7 +30,7 @@
   <text x="23" y="149" text-anchor="start" font-size="16" font-weight="400" fill="#50667C">操作</text>
   <text x="290" y="149" text-anchor="middle" font-size="16" font-weight="600" fill="#006B5D">low  较小一半</text>
   <text x="533" y="149" text-anchor="middle" font-size="16" font-weight="600" fill="#155FA3">high  较大一半</text>
-  <text x="710" y="149" text-anchor="end" font-size="16" font-weight="400" fill="#50667C">基准值</text>
+  <text x="710" y="149" text-anchor="end" font-size="16" font-weight="400" fill="#50667C">中位数</text>
   <path d="M419 157 L419 355" fill="none" stroke="#C9D7E3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
   <text x="22" y="187" text-anchor="start" font-size="16" font-weight="600" fill="#15304B">首个窗口</text>
   <rect x="198" y="164" width="54" height="34" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
@@ -41,7 +41,7 @@
   <text x="493" y="187" text-anchor="middle" font-size="17" font-weight="700" fill="#9E5206">5</text>
   <rect x="532" y="164" width="54" height="34" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
   <text x="559" y="187" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">5</text>
-  <text x="676" y="187" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">3</text>
+  <text x="676" y="187" text-anchor="middle" font-size="18" font-weight="700" fill="#006B5D">4</text>
   <text x="22" y="232" text-anchor="start" font-size="16" font-weight="600" fill="#9E5206">只删一份 5</text>
   <rect x="198" y="209" width="54" height="34" rx="6" fill="#FFFFFF" stroke="#C9D7E3" stroke-width="1.5"/>
   <text x="225" y="232" text-anchor="middle" font-size="17" font-weight="500" fill="#15304B">1</text>

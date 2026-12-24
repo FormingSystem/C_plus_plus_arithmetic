@@ -39,7 +39,7 @@ int main() {
 
     for (int v = 1; v <= n; ++v) {
         if (v > 1) std::cout << ' ';
-        std::cout << (dist[v] == inf ? -1 : dist[v]);
+        std::cout << dist[v];
     }
     std::cout << '\n';
 }

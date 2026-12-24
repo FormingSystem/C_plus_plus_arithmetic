@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <vector>
 
@@ -11,10 +12,12 @@ int main() {
     for (int i = 0; i < m; ++i) {
         int u, v;
         std::cin >> u >> v;
-        graph[u].push_back(v);  // 只向起点的表尾追加一次。
+        graph[u].push_back(v);
+        graph[v].push_back(u);
     }
     for (int i = 1; i <= n; ++i) {
-        const auto& row = graph[i];
+        auto& row = graph[i];
+        std::ranges::sort(row);
         std::cout << row.size();
         for (int v : row) std::cout << ' ' << v;
         std::cout << '\n';

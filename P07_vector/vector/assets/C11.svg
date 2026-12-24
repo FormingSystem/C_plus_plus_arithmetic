@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="338" viewBox="0 0 720 338" role="img" aria-labelledby="C11t C11d" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title id="C11t">C11 · 负环 · 哪些点的费用可以无限降低？</title>
-<desc id="C11d">从1可到达2、3的负环，向后影响4。5、6不受影响。7不可达。</desc>
+<desc id="C11d">从1可到达2、3的负环，向后影响4。5、6不受影响。0和7不可达。</desc>
 <defs>
 <marker id="C11007664" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#007664"/></marker>
 <marker id="C11435e74" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e74"/></marker>
@@ -47,5 +47,5 @@
 <text x="606" y="241" fill="#435e74" font-size="19" font-weight="700" text-anchor="middle">7</text>
 <text x="192" y="183" fill="#a12c40" font-size="17" font-weight="650" text-anchor="start">每绕一圈减少 3，影响沿出边传播到 4。</text>
 <rect x="16" y="285" width="688" height="40" rx="7" fill="#ecf6f4" stroke="none" stroke-width="1.5"/>
-<text x="360" y="311" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">从 1 出发　 0　−INF　−INF　−INF　6　4　INF　　7 的负环不可达</text>
+<text x="360" y="311" fill="#007664" font-size="17" font-weight="650" text-anchor="middle">从 1 出发　2、3、4 无下界　5、6 费用为 6、4　0 和 7 不可达</text>
 </svg>

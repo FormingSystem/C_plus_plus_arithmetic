@@ -7,14 +7,15 @@ int main() {
     std::cin.tie(nullptr);
 
     std::string keys;
-    std::cin >> keys;
-    std::list<char> line;
-    auto cursor = line.end();
-    for (char c : keys) {
-        if (c == '[') cursor = line.begin();
-        else if (c == ']') cursor = line.end();
-        else line.insert(cursor, c);
+    while (std::cin >> keys) {
+        std::list<char> line;
+        auto cursor = line.end();
+        for (char c : keys) {
+            if (c == '[') cursor = line.begin();
+            else if (c == ']') cursor = line.end();
+            else line.insert(cursor, c);
+        }
+        for (char c : line) std::cout << c;
+        std::cout << '\n';
     }
-    for (char c : line) std::cout << c;
-    std::cout << '\n';
 }

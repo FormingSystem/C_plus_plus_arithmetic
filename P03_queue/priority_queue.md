@@ -2,11 +2,11 @@
 
 > **[priority_queue · 接口用法与配套题](priority_queue/README.md)**　先处理编号小的站，还是费用低的站？
 >
-> 道路有方向、耗时非负，求从仓库到每站的最短耗时。费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。
+> 道路有方向、耗时非负，求从源点 1 到每个顶点的最短距离。费用放在 `pair` 的第一项。弹出记录后先比距离，跳过已经过期的旧值。
 >
-> [A16 Dijkstra单源最短路](priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](priority_queue/assets/A16.svg)
+> [A16 【模板】单源最短路径（标准版）](priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](priority_queue/assets/A16.svg) · [洛谷 P4779](https://www.luogu.com.cn/problem/P4779)
 >
-> 继续练　[拓扑排序](priority_queue/A21_拓扑排序/题目.md) · [分层最短路与半价券](priority_queue/M12_分层最短路与半价券/题目.md)
+> 继续练　[Restricted Permutation](priority_queue/A21_拓扑排序/题目.md) · [Flight Discount](priority_queue/M12_分层最短路与半价券/题目.md)
 
 在待处理记录中反复挑出最小费用或最大分数，可以使用 `std::priority_queue`。查看堆顶为 O(1)。插入时，堆调整需要 O(log(N+1)) 次比较，默认底层 `vector` 扩容还可能搬移 N 项。对固定大小的整数，连续插入的单次均摊时间为 O(log(N+1))。
 
@@ -73,7 +73,7 @@ void priority_queue_basic_demo()
 
 > **动手试试**　已经能开工的任务有多个时，如何得到字典序最小的方案？
 >
-> [A21 拓扑排序](priority_queue/A21_拓扑排序/题目.md)　[题解](priority_queue/A21_拓扑排序/题解.md) · [C++](priority_queue/A21_拓扑排序/A21.cpp)
+> [A21 Restricted Permutation](priority_queue/A21_拓扑排序/题目.md)　[题解](priority_queue/A21_拓扑排序/题解.md) · [C++](priority_queue/A21_拓扑排序/A21.cpp)
 
 下面直接写出模板参数。比较器位于第三个位置，选 `std::greater<int>` 时需要同时写出第二个参数 `std::vector<int>`。若已有 `std::vector<int> v`，也可以用类模板实参推导写 `std::priority_queue pq(v.begin(), v.end(), std::greater<int>{});`。
 
@@ -126,13 +126,13 @@ struct kernel_node {
 
 ### 4.1 贪心算法：Top-K 问题
 
-实时维护一个大小为 $K$ 的小顶堆，可以在 $O(N \log K)$ 的时间内找到前 $K$ 个最大的元素。
+[C37 数据流中的第 K 大元素](priority_queue/C37_数据流第K大/题目.md) · [力扣 703](https://leetcode.cn/problems/kth-largest-element-in-a-stream/) 要求每次加入一个数后都返回当前第 k 大的值。小顶堆最多保留 k 项，超过 k 项就删掉最小值。重复值分别占名次。堆满后，`top()` 正好读到第 k 大的值。共读入 N 个数耗时 O(N log(k+1))，额外空间 O(k)。
 
 ### 4.2 图论：Dijkstra 堆优化
 
 > **动手试试**　同一个站点有两条费用不同的堆记录，如何识别过期项？
 >
-> [A16 Dijkstra单源最短路](priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](priority_queue/assets/A16.svg)
+> [A16 【模板】单源最短路径（标准版）](priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](priority_queue/assets/A16.svg) · [洛谷 P4779](https://www.luogu.com.cn/problem/P4779)
 
 非负权最短路中，小顶堆存放 `(距离, 节点编号)`。当一个节点的距离变小时，可以直接压入新记录，取出旧记录时再对照当前距离表。以下片段演示到达顶点 2 的费用先为 8，随后降至 3 的情况。完整的邻接表与松弛过程见 [A16 程序](priority_queue/A16_Dijkstra单源最短路/A16.cpp)。
 

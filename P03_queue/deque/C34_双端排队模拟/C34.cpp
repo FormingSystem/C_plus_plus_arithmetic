@@ -1,37 +1,62 @@
 #include <deque>
 #include <iostream>
 #include <string>
+#include <vector>
+using namespace std;
 
+class MyCircularDeque {
+    deque<int> d;
+    int limit;
+
+public:
+    MyCircularDeque(int k) : limit(k) {}
+
+    bool insertFront(int value) {
+        if (isFull()) return false;
+        d.push_front(value);
+        return true;
+    }
+    bool insertLast(int value) {
+        if (isFull()) return false;
+        d.push_back(value);
+        return true;
+    }
+    bool deleteFront() {
+        if (isEmpty()) return false;
+        d.pop_front();
+        return true;
+    }
+    bool deleteLast() {
+        if (isEmpty()) return false;
+        d.pop_back();
+        return true;
+    }
+    int getFront() { return isEmpty() ? -1 : d.front(); }
+    int getRear() { return isEmpty() ? -1 : d.back(); }
+    bool isEmpty() { return d.empty(); }
+    bool isFull() { return static_cast<int>(d.size()) == limit; }
+};
+
+// 本地标准输入输出适配。力扣提交时保留上方的类。
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int q;
-    if (!(std::cin >> q)) return 0;
-    std::deque<int> d;
-    bool reversed = false;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int k, q;
+    cin >> k >> q;
+    MyCircularDeque deq(k);
     while (q--) {
-        std::string op;
-        std::cin >> op;
-        if (op == "REV") {
-            reversed = !reversed;
-            continue;
-        }
-        bool left = op == "L" || op == "PL";
-        bool useFront = left != reversed;
-        if (op == "L" || op == "R") {
-            int x;
-            std::cin >> x;
-            if (useFront) d.push_front(x);
-            else d.push_back(x);
-        } else if (d.empty()) {
-            std::cout << "EMPTY\n";
-        } else if (useFront) {
-            std::cout << d.front() << '\n';
-            d.pop_front();
-        } else {
-            std::cout << d.back() << '\n';
-            d.pop_back();
-        }
+        string op;
+        cin >> op;
+        if (op == "insertFront" || op == "insertLast") {
+            int value;
+            cin >> value;
+            cout << (op == "insertFront" ? deq.insertFront(value) : deq.insertLast(value));
+        } else if (op == "deleteFront") cout << deq.deleteFront();
+        else if (op == "deleteLast") cout << deq.deleteLast();
+        else if (op == "getFront") cout << deq.getFront();
+        else if (op == "getRear") cout << deq.getRear();
+        else if (op == "isEmpty") cout << deq.isEmpty();
+        else cout << deq.isFull();
+        cout << '\n';
     }
 }

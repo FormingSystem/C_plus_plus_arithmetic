@@ -1,7 +1,7 @@
 """核对随书题库与接口课。由自测.py 的 CHECK 和 ALL 模式调用。"""
 import re
 from collections import Counter
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 
 def read(path):
@@ -140,6 +140,34 @@ def check_return_links(item, other, source):
     return text
 
 
+# 仅接受原题页。离线检查只验证页面类型和书内一致性，题意与判题条件仍须对照原站。
+PROBLEM_PAGES = {
+    "力扣": r"leetcode\.cn/problems/[a-z0-9-]+/",
+    "牛客": r"(?:www\.nowcoder\.com/practice/[0-9a-f]{32}|ac\.nowcoder\.com/acm/contest/\d+/[A-Za-z0-9]+)",
+    "洛谷": r"www\.luogu\.com\.cn/problem/P\d+",
+    "CSES": r"cses\.fi/problemset/task/\d+/",
+    "AtCoder": r"atcoder\.jp/contests/[\w-]+/tasks/[\w-]+",
+    "Kattis": r"open\.kattis\.com/problems/[a-z0-9]+",
+    "UVa": r"onlinejudge\.org/external/\d+/\d+\.pdf",
+}
+
+
+def check_origin(key, question, prompt, seen):
+    matches = re.findall(r"^\*\*原题\*\*　\[([^ \n]+) (.+?) · (.+?)\]\((https://[^\s)]+)\)$",
+                         prompt, re.M)
+    require(len(matches) == 1 and prompt.count("**原题**") == 1, question, "应有一个原题编号与链接")
+    platform, number, title, url = matches[0]
+    require(prompt.startswith(f"# {key} · {title}\n"), question, "标题与原题名不一致")
+    require(re.search(r"^\*\*平台要求\*\*　\S", prompt, re.M), question, "缺少平台要求")
+    parsed = urlsplit(url)
+    target = parsed.netloc + parsed.path
+    require(platform in PROBLEM_PAGES and re.fullmatch(PROBLEM_PAGES[platform], target),
+            question, "链接必须指向对应平台的原题页")
+    require(target not in seen, question, f"原题与 {seen.get(target)} 重复")
+    seen[target] = key
+    return title, f"[{platform} {number}]({url})", url
+
+
 def check_calls(key, row, card, source, indices, level):
     """归纳表、例题、题库和源码应展示同一组表达式。"""
     parts = re.split(r"(?<!\\)\|", row)
@@ -213,6 +241,7 @@ def check_material(root, bank, read_examples):
             indices[index][key] = hits[0]
 
     examples = []
+    origins = {}
     for folder, doc in sorted(lessons.items()):
         page = folder / "README.md"
         for index in (guide, root / "README.md"):
@@ -244,6 +273,12 @@ def check_material(root, bank, read_examples):
                     require(item.is_file(), item, "所需文件不存在")
                 prompt = check_return_links(question, solution, source).split("### 输入 1", 1)[0]
                 require("## 输入" in prompt and "输出" in prompt, question, "缺少输入输出说明")
+                title, origin, url = check_origin(key, question, prompt, origins)
+                for index, rows_by_id in indices.items():
+                    if key in rows_by_id:
+                        indexed = rows_by_id[key]
+                        require(origin in indexed and f"[{key} {title}]" in indexed,
+                                index, f"{key} 的原题编号、题名或链接未同步")
                 answer = check_return_links(solution, question, source)
                 require("O(" in answer, solution, "请说明复杂度")
                 require(re.search(r"反例|复验|变式|自测|易错|如果|换成|条件|错误|若", answer),
@@ -259,11 +294,13 @@ def check_material(root, bank, read_examples):
                 check_entries(page, row[0], key, directory, with_source=False)
                 card = block.split("### " + key + "　", 1)[1].split("\n### ", 1)[0]
                 check_entries(page, card, key, directory)
+                require(card.startswith(title + "\n") and f"]({url})" in card, page,
+                        f"{key} 的例题标题或原题链接与题面不一致")
                 check_calls(key, row[0], card, source, indices, level)
                 samples = re.findall(r"```text\n(.*?)\n```", card, re.S)
                 require(samples == list(read_examples(question)[0]), page, f"{key} 首组样例与题面不符")
                 checked.add(key)
         require(checked == set(by_id), page, f"例题未在所属难度下检查 {sorted(set(by_id) - checked)}")
     links = check_links(root, page_sets)
-    print(f"教材检查通过　{len(lessons)} 节接口课，{len(paths)} 道题，{links} 处本地链接")
+    print(f"教材检查通过　{len(lessons)} 节接口课，{len(paths)} 道题，{len(origins)} 个独立原题入口，{links} 处本地链接")
     return examples

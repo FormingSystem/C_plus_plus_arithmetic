@@ -20,7 +20,7 @@ int main() {
 
 **程序输出**　`1 5`
 
-第一项相同，比较第二项，打印 `1 5`。若把第二个点改为 `(1,8)`，第一项就已确定大小，首个输出变为 0。对应练习是 [C41 坐标排序去重](C41_坐标排序去重/题目.md)。
+第一项相同，比较第二项，打印 `1 5`。若把第二个点改为 `(1,8)`，第一项就已确定大小，首个输出变为 0。给骨牌的两端固定一个顺序后，也能把一张牌表示为一对整数。对应练习是 [C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md)。
 
 ## 两个时间放进 pair，哪个写在前面？
 
@@ -44,8 +44,8 @@ auto [finish, start] = a.front();
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::ranges::unique(points)` | 每组相邻的相同坐标只留一个。返回待删尾段，`erase` 后才能读去重后的大小。 | [C41 坐标排序去重](C41_坐标排序去重/题目.md) · [源码](C41_坐标排序去重/C41.cpp) |
-| `auto [finish,start] = item` | 按存入顺序复制两个字段。结束时间在前，就能按最早结束优先扫描。 | [A13 活动选择](A13_活动选择/题目.md) · [源码](A13_活动选择/A13.cpp) |
+| `std::ranges::sort(points)` | 把两端的较小值放到第一项后排序，等价骨牌必然相邻。保留重复项才能数出配对方式。 | [C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md) · [源码](C41_坐标排序去重/C41.cpp) |
+| `auto [finish,start] = item` | 按存入顺序复制两个字段。结束时间在前，就能按最早结束优先扫描。 | [A13 Movie Festival](A13_活动选择/题目.md) · [源码](A13_活动选择/A13.cpp) |
 | `merged.back().second` | 非空时访问最后一段的右端。对它赋值会直接改变结果，不能缩短已有区间。 | [C03 合并区间](C03_合并区间/题目.md) · [源码](C03_合并区间/C03.cpp) |
 
 ## 题型归纳
@@ -56,46 +56,42 @@ auto [finish, start] = a.front();
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 按横纵坐标依次升序，重复位置只留一次。 | `std::ranges::sort(points)、std::ranges::unique(points)` | [C41 坐标排序去重](C41_坐标排序去重/题目.md) · [题解](C41_坐标排序去重/题解.md) |
+| 基础 | 两端可互换的骨牌，求有多少对不同下标代表相同牌面。 | `std::ranges::sort(points)、points[j] == points[i]` | [C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md) · [题解](C41_坐标排序去重/题解.md) |
 | 进阶 | 合并所有相交的闭区间，共用端点也要合并。 | `merged.emplace_back(l, r)、merged.back().second` | [C03 合并区间](C03_合并区间/题目.md) · [题解](C03_合并区间/题解.md) |
-| 综合 | 每个闭区间都要命中，求最少的整数标记数。 | `segments.emplace_back(r, l)` | [C42 区间最少放点](C42_区间最少放点/题目.md) · [题解](C42_区间最少放点/题解.md) |
-| 综合 | 允许会议首尾相接，求最多能举行几场。 | `auto [finish, start] : meetings、std::sort(meetings.begin(), meetings.end())` | [A13 活动选择](A13_活动选择/题目.md) · [题解](A13_活动选择/题解.md) |
+| 综合 | 每支箭命中同一横坐标上的全部气球，求最少箭数。 | `segments.emplace_back(r, l)` | [C42 用最少数量的箭引爆气球](C42_区间最少放点/题目.md) · [题解](C42_区间最少放点/题解.md) |
+| 综合 | 电影可以首尾相接，求最多能从头到尾看完几场。 | `auto [finish, start] : movies、std::sort(movies.begin(), movies.end())` | [A13 Movie Festival](A13_活动选择/题目.md) · [题解](A13_活动选择/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C41`，替换末尾题号即可换题。
 
 ## 基础例题 · 两个字段的次序
 
-### C41　坐标排序去重
+### C41　等价多米诺骨牌对的数量
 
-按横纵坐标依次升序，重复位置只留一次。
+两端可互换的骨牌，求有多少对不同下标代表相同牌面。
 
-[C41 坐标排序去重](C41_坐标排序去重/题目.md)　[题解](C41_坐标排序去重/题解.md) · [C++](C41_坐标排序去重/C41.cpp)
+[C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md)　[题解](C41_坐标排序去重/题解.md) · [C++](C41_坐标排序去重/C41.cpp) · [力扣 1128 · 等价多米诺骨牌对的数量](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/)
 
-**调用**　`std::ranges::sort(points)、std::ranges::unique(points)`。pair 先比第一项再比第二项，排序后相同坐标必定相邻。两项都相等才算同一点，用 `auto tail = std::ranges::unique(points);` 得到尾段，再用 `points.erase(tail.begin(), tail.end())` 删除。
+**调用**　`std::ranges::sort(points)、points[j] == points[i]`。先把较小值放到 `first`，翻转后等价的骨牌得到同一键。排序后按连续段计数，长度 c 的一段贡献 c(c−1)/2 对。
 
-样例输入
+本地样例输入
 
 ```text
 6
 2 1
--1 5
-2 -2
+4 5
+1 2
 2 1
--1 5
-0 0
+5 4
+3 3
 ```
 
 对应输出
 
 ```text
 4
--1 5
-0 0
-2 -2
-2 1
 ```
 
-**易错点**　只按横坐标判重会误删同一竖线上的其他点。
+**易错点**　若先用 `unique` 去重，三张等价骨牌只剩一个代表，原本的三对就无法统计。
 
 
 ## 进阶例题 · 按左端合并
@@ -104,11 +100,11 @@ auto [finish, start] = a.front();
 
 合并所有相交的闭区间，共用端点也要合并。
 
-[C03 合并区间](C03_合并区间/题目.md)　[题解](C03_合并区间/题解.md) · [C++](C03_合并区间/C03.cpp) · [图解](assets/C03.svg)
+[C03 合并区间](C03_合并区间/题目.md)　[题解](C03_合并区间/题解.md) · [C++](C03_合并区间/C03.cpp) · [图解](assets/C03.svg) · [力扣 56 · 合并区间](https://leetcode.cn/problems/merge-intervals/)
 
 **调用**　`merged.emplace_back(l, r)、merged.back().second`。用左端作为第一项。遇到重叠时只扩张右端，包含关系不能缩短结果。
 
-样例输入
+本地样例输入
 
 ```text
 6
@@ -137,15 +133,15 @@ auto [finish, start] = a.front();
 
 ## 综合例题 · 按右端贪心
 
-### C42　区间最少放点
+### C42　用最少数量的箭引爆气球
 
-每个闭区间都要命中，求最少的整数标记数。
+每支箭命中同一横坐标上的全部气球，求最少箭数。
 
-[C42 区间最少放点](C42_区间最少放点/题目.md)　[题解](C42_区间最少放点/题解.md) · [C++](C42_区间最少放点/C42.cpp)
+[C42 用最少数量的箭引爆气球](C42_区间最少放点/题目.md)　[题解](C42_区间最少放点/题解.md) · [C++](C42_区间最少放点/C42.cpp) · [力扣 452 · 用最少数量的箭引爆气球](https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/)
 
-**调用**　`segments.emplace_back(r, l)`。先处理右端最早的区间，在它的右端放点可以兼顾后续区间。
+**调用**　`segments.emplace_back(r, l)`。把气球看成闭区间，按右端升序。遇到还未被引爆的气球，在它的最右端射箭。
 
-样例输入
+本地样例输入
 
 ```text
 5
@@ -164,19 +160,19 @@ auto [finish, start] = a.front();
 
 **易错点**　左端等于上次放点的位置仍算覆盖，不能再次计数。
 
-### A13　活动选择
+### A13　Movie Festival
 
-允许会议首尾相接，求最多能举行几场。
+电影可以首尾相接，求最多能从头到尾看完几场。
 
-[A13 活动选择](A13_活动选择/题目.md)　[题解](A13_活动选择/题解.md) · [C++](A13_活动选择/A13.cpp) · [图解](assets/A13.svg)
+[A13 Movie Festival](A13_活动选择/题目.md)　[题解](A13_活动选择/题解.md) · [C++](A13_活动选择/A13.cpp) · [图解](assets/A13.svg) · [CSES 1629 · Movie Festival](https://cses.fi/problemset/task/1629/)
 
-**调用**　`auto [finish, start] : meetings、std::sort(meetings.begin(), meetings.end())`。把结束时间放到first，默认排序后优先试最早结束的会议。
+**调用**　`auto [finish, start] : movies、std::sort(movies.begin(), movies.end())`。将结束时刻放到 `first`，默认排序后优先尝试最早散场的电影。时间相接时仍能观看下一场。
 
 样例输入
 
 ```text
 5
-0 8
+1 8
 1 3
 2 4
 3 5
@@ -189,16 +185,16 @@ auto [finish, start] = a.front();
 3
 ```
 
-**看图前先想**　为什么先选结束于 3 的活动而不选从 0 开始的活动？
+**看图前先想**　两场电影都从 1 开始，为什么选 3 散场的那场？
 
 ![活动选择 · 样例推演](assets/A13.svg)
 
-选 [1,3) 后可以接 [3,5) 和 [5,8)，而从 0 开始的活动会一直占用到 8。
+选 [1,3) 后可以接 [3,5) 和 [5,8)，而 [1,8) 会一直占用到 8。
 
 ## 相邻题型与其他接口
 
 - [A14 迷宫最短路](../P03_queue/queue/A14_迷宫最短路/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../P03_queue/queue/README.md)
 - [A16 Dijkstra单源最短路](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
-- [M08 带权区间调度](../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　先按结束时间升序排序，再在已处理的订单中用 `upper_bound` 找兼容前缀，选当前单时加前缀最优收益。 [lower_bound 与 upper_bound 用法与题型](../P10_algorithm/lower_upper_bound/README.md)
+- [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　把工作按结束时间升序排序，用 `upper_bound` 找兼容前缀，接下当前工作时加上前缀最优报酬。 [lower_bound 与 upper_bound 用法与题型](../P10_algorithm/lower_upper_bound/README.md)
 
 [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

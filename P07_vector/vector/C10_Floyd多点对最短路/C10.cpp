@@ -15,7 +15,7 @@ int main() {
         int u, v;
         long long w;
         std::cin >> u >> v >> w;
-        dist[u][v] = std::min(dist[u][v], w);
+        dist[v][u] = dist[u][v] = std::min(dist[u][v], w);
     }
 
     // 第 k 轮结束后，只允许 1..k 作为路径的内部站点。

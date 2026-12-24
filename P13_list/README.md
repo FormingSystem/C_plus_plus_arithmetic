@@ -2,7 +2,7 @@
 
 [仓库首页](../README.md) › [七章目录](../周末算法备考/01_标准库/README.md) › [07 排列、链表、位集合与动态规划](../周末算法备考/01_标准库/07_位运算与进阶工具.md)
 
-**本节路线**　固定位置前插入 → 移动已有节点 → 索引与淘汰联动。先看接口的返回值，再用题目条件决定保存什么。
+**本节路线**　固定位置前插入 → 按值定位后增删 → 索引与淘汰联动。先看接口的返回值，再用题目条件决定保存什么。
 
 ## 接口起步
 
@@ -23,7 +23,7 @@ int main() {
 
 **程序输出**　`abx`
 
-打印 `abx`。两次都插在 x 之前，原迭代器仍指向 x。`insert` 返回指向新节点的迭代器，C57 仍要保留原右邻，C58 则用返回值建立索引。若第二次改插到 `begin()` 前面，会得到 `bax`。对应练习是 [C57 破损键盘](C57_破损键盘/题目.md)。
+打印 `abx`。两次都插在 x 之前，原迭代器仍指向 x。`insert` 返回指向新节点的迭代器，C57 仍要保留原右邻，C58 则用返回值建立索引。若第二次改插到 `begin()` 前面，会得到 `bax`。对应练习是 [C57 Broken Keyboard (a.k.a. Beiju Text)](C57_破损键盘/题目.md)。
 
 ## 缓存命中，怎样把这一项移到最前而不重新找位置？
 
@@ -49,9 +49,9 @@ if (p != pos.end()) order.splice(order.begin(), order, p->second);
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `pos.find(key)` | 返回哈希表迭代器。命中时其 second 才是指向链表节点的迭代器。 | [C14 LRU缓存](C14_LRU缓存/题目.md) · [源码](C14_LRU缓存/C14.cpp) |
-| `order.splice(order.begin(),order,it)` | 把已有节点移到表头，无返回值，原来的链表迭代器仍可用。 | [C14 LRU缓存](C14_LRU缓存/题目.md) · [源码](C14_LRU缓存/C14.cpp) |
-| `order.pop_back()` | 非空时删除最久未使用的节点，无返回值。先记住键并清理哈希表。 | [C14 LRU缓存](C14_LRU缓存/题目.md) · [源码](C14_LRU缓存/C14.cpp) |
+| `pos.find(key)` | 返回哈希表迭代器。命中时其 second 才是指向链表节点的迭代器。 | [C14 LRU 缓存](C14_LRU缓存/题目.md) · [源码](C14_LRU缓存/C14.cpp) |
+| `recent.splice(recent.begin(), recent, it->second)` | 把已有节点移到表头，无返回值，原来的链表迭代器仍可用。 | [C14 LRU 缓存](C14_LRU缓存/题目.md) · [源码](C14_LRU缓存/C14.cpp) |
+| `recent.pop_back()` | 非空时删除最久未使用的节点，无返回值。先记住键并清理哈希表。 | [C14 LRU 缓存](C14_LRU缓存/题目.md) · [源码](C14_LRU缓存/C14.cpp) |
 
 ## 题型归纳
 
@@ -61,19 +61,19 @@ if (p != pos.end()) order.splice(order.begin(), order, p->second);
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 依次输入字符，`[` 让光标移到行首，`]` 让光标移到行尾，求最终文本。 | `line.insert(cursor, c)` | [C57 破损键盘](C57_破损键盘/题目.md) · [题解](C57_破损键盘/题解.md) |
-| 进阶 | 把指定人员整体移到另一人之前，执行多次后输出最终次序。 | `line.splice(pos[y], line, pos[x])` | [C58 队列调位](C58_队列调位/题目.md) · [题解](C58_队列调位/题解.md) |
-| 综合 | 容量有限，满时淘汰最久未访问的项，求命中次数。 | `recent.splice(recent.begin(), recent, it->second)、recent.pop_back()` | [C14 LRU缓存](C14_LRU缓存/题目.md) · [题解](C14_LRU缓存/题解.md) |
+| 基础 | 多行独立输入，按 Home 和 End 的键盘操作还原各行文本。 | `line.insert(cursor, c)` | [C57 Broken Keyboard (a.k.a. Beiju Text)](C57_破损键盘/题目.md) · [题解](C57_破损键盘/题解.md) |
+| 进阶 | 按指定值找到位置，在其后插入新值，或删除已存在的值。 | `line.insert(std::next(it->second), y)、line.erase(it->second)` | [C58 Insert or Erase](C58_队列调位/题目.md) · [题解](C58_队列调位/题解.md) |
+| 综合 | 实现 LRU 缓存，读写都要刷新已有键的使用顺序。 | `recent.splice(recent.begin(), recent, it->second)、recent.pop_back()` | [C14 LRU 缓存](C14_LRU缓存/题目.md) · [题解](C14_LRU缓存/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C57`，替换末尾题号即可换题。
 
 ## 基础例题 · 固定位置前插入
 
-### C57　破损键盘
+### C57　Broken Keyboard (a.k.a. Beiju Text)
 
-依次输入字符，`[` 让光标移到行首，`]` 让光标移到行尾，求最终文本。
+多行独立输入，按 Home 和 End 的键盘操作还原各行文本。
 
-[C57 破损键盘](C57_破损键盘/题目.md)　[题解](C57_破损键盘/题解.md) · [C++](C57_破损键盘/C57.cpp)
+[C57 Broken Keyboard (a.k.a. Beiju Text)](C57_破损键盘/题目.md)　[题解](C57_破损键盘/题解.md) · [C++](C57_破损键盘/C57.cpp) · [UVa 11988](https://onlinejudge.org/external/119/11988.pdf)
 
 **调用**　`line.insert(cursor, c)`。光标常在行首和行尾间跳转，链表在已知位置前插入，无需整体搬移字符。
 
@@ -81,77 +81,88 @@ if (p != pos.end()) order.splice(order.begin(), order, p->second);
 
 ```text
 ab[CD]x[yz
+[[a]b]
 ```
 
 对应输出
 
 ```text
 yzCDabx
+ab
 ```
 
 **易错点**　`x[ab` 应得 `abx`。若把插入返回的迭代器赋给光标，下次会插在 a 前，得到 `bax`。
 
+## 进阶例题 · 按值定位后增删
 
-## 进阶例题 · 移动已有节点
+### C58　Insert or Erase
 
-### C58　队列调位
+按指定值找到位置，在其后插入新值，或删除已存在的值。
 
-把指定人员整体移到另一人之前，执行多次后输出最终次序。
+[C58 Insert or Erase](C58_队列调位/题目.md)　[题解](C58_队列调位/题解.md) · [C++](C58_队列调位/C58.cpp) · [AtCoder ABC344_E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en)
 
-[C58 队列调位](C58_队列调位/题目.md)　[题解](C58_队列调位/题解.md) · [C++](C58_队列调位/C58.cpp)
-
-**调用**　`line.splice(pos[y], line, pos[x])`。人员编号连续，可建编号到链表迭代器的表，找到节点后直接改链接。
-
-样例输入
-
-```text
-5 3
-4 2
-1 5
-4 1
-```
-
-对应输出
-
-```text
-2 3 4 1 5
-```
-
-**易错点**　在 `1 2 3` 中把 3 移到 1 前。若把第一个参数错写成 `pos[3]` 并调换两者，就会移动 1 而得到 `2 1 3`。
-
-
-## 综合例题 · 索引与淘汰联动
-
-### C14　LRU缓存
-
-容量有限，满时淘汰最久未访问的项，求命中次数。
-
-[C14 LRU缓存](C14_LRU缓存/题目.md)　[题解](C14_LRU缓存/题解.md) · [C++](C14_LRU缓存/C14.cpp) · [图解](assets/C14.svg)
-
-**调用**　`recent.splice(recent.begin(), recent, it->second)、recent.pop_back()`。哈希表存链表迭代器。命中后把节点移到表头，淘汰时同步删索引。
+**调用**　`line.insert(std::next(it->second), y)、line.erase(it->second)`。有序映射保存值到链表迭代器的对应关系，插入后记录新迭代器，删除后同步清理索引。
 
 样例输入
-
-```text
-7 2
-1 2 1 3 1 2 2
-```
-
-对应输出
 
 ```text
 3
+4 9 2
+3
+1 9 5
+2 9
+1 4 3
 ```
 
-**看图前先想**　容量为 2，访问 1、2、1 后再访问 3，应淘汰谁？
+对应输出
 
-![LRU缓存 · 样例推演](assets/C14.svg)
+```text
+4 3 5 2
+```
 
-第二次访问 1 时要把它移到表头。此时表尾是 2，淘汰它才符合最近最少使用规则。
+**易错点**　`insert` 在指定位置之前插入，要在 x 之后插入，先取得 x 的下一个位置。
+
+## 综合例题 · 索引与淘汰联动
+
+### C14　LRU 缓存
+
+实现 LRU 缓存，读写都要刷新已有键的使用顺序。
+
+[C14 LRU 缓存](C14_LRU缓存/题目.md)　[题解](C14_LRU缓存/题解.md) · [C++](C14_LRU缓存/C14.cpp) · [图解](assets/C14.svg) · [力扣 146](https://leetcode.cn/problems/lru-cache/)
+
+**调用**　`recent.splice(recent.begin(), recent, it->second)、recent.pop_back()`。用哈希表存链表迭代器，命中后把节点移到表头。满载写入新键前，同时删除表尾和它的索引。
+
+样例输入
+
+```text
+2 7
+put 1 10
+put 2 20
+get 1
+put 3 30
+get 2
+get 3
+get 1
+```
+
+对应输出
+
+```text
+10
+-1
+30
+10
+```
+
+**看图前先想**　写入 1、2 后，读取 1 再写入 3，应该淘汰谁？
+
+![LRU 缓存 · 样例推演](assets/C14.svg)
+
+`get(1)` 将 1 移到表头，最久未访问的键变成 2。随后 `get(2)` 返回 −1。
 
 ## 相邻题型与其他接口
 
-- [A04 两数之和](../P05_map/map/A04_两数之和/题目.md)　先查补数，再登记当前位置。同一个数再次出现时，保留最早下标。 [map 用法与题型](../P05_map/map/README.md)
-- [M01 首次重复签到](../P06_set/set/M01_首次重复签到/题目.md)　检查insert返回值的second，首次为假时记位置，仍要处理剩余编号。 [set 用法与题型](../P06_set/set/README.md)
+- [A04 两数之和](../P05_map/map/A04_两数之和/题目.md)　先查补数，再登记当前位置，避免同一个下标被使用两次。 [map 用法与题型](../P05_map/map/README.md)
+- [M01 第一个出现两次的字母](../P06_set/set/M01_首次重复签到/题目.md)　检查 `insert` 返回值的 `second`，首次为假时就找到了第一个重复出现的字母。 [set 用法与题型](../P06_set/set/README.md)
 
 [07 排列、链表、位集合与动态规划](../周末算法备考/01_标准库/07_位运算与进阶工具.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

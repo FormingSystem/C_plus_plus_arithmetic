@@ -37,6 +37,6 @@ int main() {
         int op, u, v;
         std::cin >> op >> u >> v;
         if (op == 1) dsu.unite(u, v);
-        else std::cout << (dsu.find(u) == dsu.find(v) ? "Yes" : "No") << '\n';
+        else std::cout << (dsu.find(u) == dsu.find(v) ? "Y" : "N") << '\n';
     }
 }

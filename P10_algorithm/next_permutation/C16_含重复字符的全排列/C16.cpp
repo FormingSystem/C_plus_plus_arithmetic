@@ -1,16 +1,28 @@
 #include <algorithm>
 #include <iostream>
 #include <string>
+#include <vector>
+using namespace std;
 
+class Solution {
+public:
+    vector<string> goodsOrder(string goods) {
+        auto& s = goods;
+        std::ranges::sort(s);
+        vector<string> answer;
+        do {
+            answer.push_back(s);
+        } while (std::ranges::next_permutation(s).found);
+        return answer;
+    }
+};
+
+// 本地自测入口。提交力扣时只需上面的 Solution 类。
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-    std::string s;
-    if (!(std::cin >> s)) return 0;
-    // ASCII 中大写英文字母先于小写，默认比较符合题目的顺序。
-    std::ranges::sort(s);
-    do {
-        std::cout << s << '\n';
-    } while (std::ranges::next_permutation(s).found);
+    string goods;
+    getline(cin, goods);
+    for (const auto& item : Solution{}.goodsOrder(goods)) cout << item << '\n';
 }

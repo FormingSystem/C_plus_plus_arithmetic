@@ -1,28 +1,41 @@
 #include <functional>
 #include <iostream>
 #include <queue>
-#include <string>
 #include <vector>
+using namespace std;
 
+class KthLargest {
+    int limit;
+    priority_queue<int, vector<int>, greater<int>> best;
+
+    void keep(int x) {
+        best.push(x);
+        if (static_cast<int>(best.size()) > limit) best.pop();
+    }
+
+public:
+    KthLargest(int k, vector<int>& nums) : limit(k) {
+        for (int x : nums) keep(x);
+    }
+
+    int add(int val) {
+        keep(val);
+        return best.top();
+    }
+};
+
+// 本地标准输入输出适配。力扣提交时保留上方的类。
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int q, k;
-    if (!(std::cin >> q >> k)) return 0;
-    std::priority_queue<int, std::vector<int>, std::greater<int>> best;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int k, n, q;
+    cin >> k >> n >> q;
+    vector<int> nums(n);
+    for (int& x : nums) cin >> x;
+    KthLargest stream(k, nums);
     while (q--) {
-        std::string command;
-        std::cin >> command;
-        if (command == "ADD") {
-            int x;
-            std::cin >> x;
-            best.push(x);
-            if (static_cast<int>(best.size()) > k) best.pop();
-        } else if (static_cast<int>(best.size()) < k) {
-            std::cout << "NA\n";
-        } else {
-            std::cout << best.top() << '\n';
-        }
+        int x;
+        cin >> x;
+        cout << stream.add(x) << '\n';
     }
 }

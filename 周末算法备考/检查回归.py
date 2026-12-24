@@ -33,13 +33,30 @@ class MaterialTests(unittest.TestCase):
                     f"[题解]({folder}/C23.cpp) · [C++]({folder}/题解.md)",
                     "C23 的链接文字与文件错配")
         self.reject(self.folders["C23"] / "题目.md",
-                    "[查看题解](题解.md) · [完整 C++20 程序](C23.cpp)",
-                    "[查看题解](C23.cpp) · [完整 C++20 程序](题解.md)",
+                    "[查看题解](题解.md) · [参考程序](C23.cpp)",
+                    "[查看题解](C23.cpp) · [参考程序](题解.md)",
                     "缺少到 题解.md 的对应链接")
 
     def test_code_mentioned_only_in_comment(self):
         source = self.folders["A03"] / "A03.cpp"
-        self.reject(source, "++count[x];", "count[x] += 1; // ++count[x];", "源码中未找到")
+        self.reject(source, "total[x] += y;", "total[x] = total[x] + y; // total[x] += y;", "源码中未找到")
+
+    def test_problem_origin(self):
+        page = self.folders["A04"] / "题目.md"
+        self.reject(page, "**原题**", "**参考**", "应有一个原题编号")
+        self.reject(page, "**平台要求**", "**提示**", "缺少平台要求")
+        self.reject(page, "# A04 · 两数之和", "# A04 · 搭档", "标题与原题名不一致")
+        self.reject(page, "leetcode.cn/problems/two-sum/", "leetcode.cn/problemset/",
+                    "对应平台的原题页")
+        self.reject(page, "力扣 1 · 两数之和", "力扣 2 · 两数之和", "原题编号、题名或链接未同步")
+
+    def test_duplicate_problem(self):
+        page = self.folders["A04"] / "题目.md"
+        text = 内容检查.read(page)
+        seen = {}
+        内容检查.check_origin("A04", page, text, seen)
+        with self.assertRaisesRegex(ValueError, "原题与 A04 重复"):
+            内容检查.check_origin("A04", page, text.replace("two-sum/", "two-sum/?lang=zh"), seen)
 
     def test_stale_catalogue(self):
         self.reject(ROOT / "周末算法备考/题库.md", "first.emplace(sum, i)",

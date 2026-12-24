@@ -1,22 +1,32 @@
 #include <iostream>
 #include <map>
+#include <vector>
+using namespace std;
 
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-    int n;
-    long long k;
-    std::cin >> n >> k;
-    std::map<long long, int> freq;
-    freq[0] = 1;  // 位置 0 的空前缀
-    long long sum = 0, answer = 0;
-    for (int r = 1; r <= n; ++r) {
-        long long x;
-        std::cin >> x;
-        sum += x;
-        auto it = freq.find(sum - k);
-        if (it != freq.end()) answer += it->second;
-        ++freq[sum];  // 当前前缀只能作为以后某段的左边界
+class Solution {
+public:
+    int subarraySum(vector<int>& nums, int k) {
+        map<long long, int> freq;
+        freq[0] = 1;
+        long long sum = 0;
+        int answer = 0;
+        for (int x : nums) {
+            sum += x;
+            auto it = freq.find(sum - k);
+            if (it != freq.end()) answer += it->second;
+            ++freq[sum];
+        }
+        return answer;
     }
-    std::cout << answer << '\n';
+};
+
+// 本地标准输入输出。平台提交保留上面的类型和方法，省略 main。
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, k;
+    cin >> n >> k;
+    vector<int> nums(n);
+    for (int& x : nums) cin >> x;
+    cout << Solution{}.subarraySum(nums, k) << '\n';
 }

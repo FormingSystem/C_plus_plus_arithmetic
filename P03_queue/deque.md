@@ -4,9 +4,9 @@
 >
 > 求每个连续k项窗口的最大值。队头检查下标过期，队尾删除不再可能成为最大值的候选。
 >
-> [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md)　[题解](deque/A12_滑动窗口最大值/题解.md) · [C++](deque/A12_滑动窗口最大值/A12.cpp) · [图解](deque/assets/A12.svg)
+> [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md)　[题解](deque/A12_滑动窗口最大值/题解.md) · [C++](deque/A12_滑动窗口最大值/A12.cpp) · [图解](deque/assets/A12.svg) · [力扣 239](https://leetcode.cn/problems/sliding-window-maximum/)
 >
-> 继续练　[反向道路与0-1最短路](deque/A36_反向道路与0-1最短路/题目.md) · [和至少为K的最短子数组](deque/M11_和至少为K的最短子数组/题目.md)
+> 继续练　[到达角落需要移除障碍物的最小数目](deque/A36_反向道路与0-1最短路/题目.md) · [和至少为K的最短子数组](deque/M11_和至少为K的最短子数组/题目.md)
 
 `std::deque`（双端队列）是一个非常独特的“混合型”容器。它既拥有 `vector` 的随机访问能力，又具备类似 `list` 的两端高效操作性能。
 
@@ -39,7 +39,7 @@
 
 > **动手试试**　免费边和收费边分别往哪一端排？
 >
-> [A36 反向道路与0-1最短路](deque/A36_反向道路与0-1最短路/题目.md)　[题解](deque/A36_反向道路与0-1最短路/题解.md) · [C++](deque/A36_反向道路与0-1最短路/A36.cpp) · [图解](deque/assets/A36.svg)
+> [A36 到达角落需要移除障碍物的最小数目](deque/A36_反向道路与0-1最短路/题目.md)　[题解](deque/A36_反向道路与0-1最短路/题解.md) · [C++](deque/A36_反向道路与0-1最短路/A36.cpp) · [图解](deque/assets/A36.svg)
 
 `deque` 与 `list` 都支持常数时间的两端增删。若还要用下标直接读取中间元素，可以选 `deque`。
 
@@ -96,7 +96,7 @@ void deque_memory_management() {
 
 > **动手试试**　两个相同的最大值先后出现，哪个下标可以先淘汰？
 >
-> [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md)　[题解](deque/A12_滑动窗口最大值/题解.md) · [C++](deque/A12_滑动窗口最大值/A12.cpp) · [图解](deque/assets/A12.svg)
+> [A12 滑动窗口最大值](deque/A12_滑动窗口最大值/题目.md)　[题解](deque/A12_滑动窗口最大值/题解.md) · [C++](deque/A12_滑动窗口最大值/A12.cpp) · [图解](deque/assets/A12.svg) · [力扣 239](https://leetcode.cn/problems/sliding-window-maximum/)
 
 `std::deque` 最经典的算法应用是实现**单调队列**，用于解决“滑动窗口最大/最小值”问题。
 
@@ -156,4 +156,3 @@ std::vector<int> max_sliding_window(const std::vector<int>& nums, int k) {
 2. **[ ] 排序性能**　`std::sort` 需要随机访问迭代器，`deque` 和 `vector` 均满足。二者排序所需的实际时间受实现和输入影响，没有统一的倍数关系。
 3. **[ ] 内存布局：** 记住 `deque` 并没有 `capacity()` 接口，只有 `size()`。它不保证所有元素在物理地址上是连续的（不要尝试用 `&dq[0]` 获取整块数组指针）。
 4. **[ ] BFS 默认容器：** `std::queue` 的底层就是 `deque`。
-

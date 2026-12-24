@@ -1,35 +1,30 @@
 #include <iostream>
-#include <iterator>
 #include <set>
+#include <vector>
+using namespace std;
 
-int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int q;
-    std::cin >> q;
-    std::multiset<long long> values;
-    while (q--) {
-        char op;
-        long long x;
-        std::cin >> op >> x;
-        if (op == '+') {
+class Solution {
+public:
+    bool containsNearbyAlmostDuplicate(vector<int>& nums, int indexDiff, int valueDiff) {
+        multiset<long long> values;
+        for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+            long long x = nums[i];
+            auto it = values.lower_bound(x - valueDiff);
+            if (it != values.end() && *it <= x + valueDiff) return true;
             values.insert(x);
-        } else if (op == '-') {
-            auto it = values.find(x);
-            values.erase(it);
-        } else if (values.empty()) {
-            std::cout << "EMPTY\n";
-        } else {
-            auto right = values.lower_bound(x);
-            if (right == values.begin()) {
-                std::cout << *right << '\n';
-            } else if (right == values.end()) {
-                std::cout << *std::prev(right) << '\n';
-            } else {
-                long long a = *std::prev(right), b = *right;
-                std::cout << (x - a <= b - x ? a : b) << '\n';
-            }
+            if (i >= indexDiff) values.erase(values.find(nums[i - indexDiff]));
         }
+        return false;
     }
+};
+
+// 本地标准输入输出。平台提交保留上面的类型和方法，省略 main。
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, distances, gap;
+    cin >> n >> distances >> gap;
+    vector<int> a(n);
+    for (int& x : a) cin >> x;
+    cout << (Solution{}.containsNearbyAlmostDuplicate(a, distances, gap) ? "YES" : "NO") << '\n';
 }

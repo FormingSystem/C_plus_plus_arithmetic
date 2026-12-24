@@ -11,14 +11,14 @@ int main() {
 
     int n;
     if (!(std::cin >> n)) return 0;
-    // 事件字段依次为时刻、类型、原始编号。释放为 0，借用为 1。
+    // 事件字段依次为时刻、类型、原始编号。入住为 0，退房为 1。同日先安排入住。
     std::vector<std::tuple<int, int, int>> events;
     events.reserve(2 * n);
     for (int i = 0; i < n; ++i) {
         int start, end;
         std::cin >> start >> end;
-        events.emplace_back(start, 1, i);
-        events.emplace_back(end, 0, i);
+        events.emplace_back(start, 0, i);
+        events.emplace_back(end, 1, i);
     }
     std::sort(events.begin(), events.end());
 
@@ -27,7 +27,7 @@ int main() {
     int opened = 0;
     for (const auto& event : events) {
         int type = std::get<1>(event), i = std::get<2>(event);
-        if (type == 0) {
+        if (type == 1) {
             freeRooms.push(room[i]);
         } else if (freeRooms.empty()) {
             room[i] = ++opened;

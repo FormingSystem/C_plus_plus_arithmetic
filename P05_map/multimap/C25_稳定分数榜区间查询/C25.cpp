@@ -1,33 +1,24 @@
 #include <functional>
 #include <iostream>
 #include <map>
+#include <string>
+
+template<class Compare>
+void report(int n, Compare order) {
+    std::multimap<int, std::string, Compare> board(order);
+    while (n--) {
+        std::string name;
+        int score;
+        std::cin >> name >> score;
+        board.emplace(score, name);
+    }
+    for (const auto& [score, name] : board)
+        std::cout << name << ' ' << score << '\n';
+}
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int n, q;
-    std::cin >> n >> q;
-    std::multimap<int, int, std::greater<int>> board;
-    for (int i = 0; i < n; ++i) {
-        int id, score;
-        std::cin >> id >> score;
-        board.emplace(score, id);
-    }
-
-    while (q--) {
-        int lo, hi;
-        std::cin >> lo >> hi;
-        auto first = board.lower_bound(hi);
-        auto stop = board.upper_bound(lo);
-        if (first == stop) {
-            std::cout << "-1\n";
-            continue;
-        }
-        for (auto it = first; it != stop; ++it) {
-            if (it != first) std::cout << ' ';
-            std::cout << it->second;
-        }
-        std::cout << '\n';
-    }
+    int n, op;
+    std::cin >> n >> op;
+    if (op == 0) report(n, std::greater<int>{});
+    else report(n, std::less<int>{});
 }
