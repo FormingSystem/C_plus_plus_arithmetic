@@ -4,11 +4,11 @@
 
 > **[string · 接口用法与配套题](README.md)**　substr 的第二个参数是长度还是结束下标？
 >
-> 找覆盖所需字符及其重复次数的最短子串，并列取最左。收缩时维护还缺的字符总数，只记录最优起点和长度，最后才调用substr。
+> 覆盖目标串的每个字符及其出现次数。原题保证有解时最短答案唯一，找不到则返回空串。窗口只需保留最优起点和长度，最后调用一次 `substr`。
 >
-> [C05 最小覆盖子串](C05_最小覆盖子串/题目.md)　[题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
+> [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
 >
-> 继续练　[KMP重叠匹配](A26_KMP重叠匹配/题目.md) · [编辑距离](C06_编辑距离/题目.md)
+> 继续练　[C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [A26 kmp算法](A26_KMP重叠匹配/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/)
 
 **本章目录**
 
@@ -447,248 +447,55 @@ s[0] = 'H';
 cout << s << '\n';	// Hello
 ```
 
-#### 题目：元音统计与连续区间分析
+#### 用 `operator[]` 维护固定长度窗口
 
-给定一个字符串 `s`，请你完成下面 4 个任务：
+**原题**　[力扣 1456 · 定长子串中元音的最大数目](https://leetcode.cn/problems/maximum-number-of-vowels-in-a-substring-of-given-length/)
 
-1. 统计字符串中元音字母总数
-    元音定义为：`a e i o u`，大小写不敏感。
-2. 分别统计每种元音出现的次数
-    即输出 `a e i o u` 各自出现多少次。
-3. 求出**最长连续元音子串**的长度。
-4. 若存在最长连续元音子串，输出它的**起始下标**（按原字符串下标，从 `0` 开始）。
-    若有多个最长区间，输出最早出现的那个。
+给定长度为 1 到 10⁵ 的小写英文字母串 `s`，以及 `1 ≤ k ≤ s.size()`。从所有长度恰为 k 的连续子串中，找出元音总数的最大值。只统计 `a e i o u`，同一个元音出现两次就计两次。平台方法为 `int maxVowels(string s, int k)`，只返回数量。
 
-注意：
+##### 为什么要同时读两个下标
 
-- 大小写不敏感。
-- 非字母字符不算元音，但仍然参与下标计算。
-- 空字符串需要正确处理。
+取 `s = "beaioz"`、`k = 3`。右端向前走一步时，进来的字符是 `s[right]`，离开的是 `s[right-k]`。中间两个字符没有变，没必要复制子串重新计数。
 
-------
+| 右端下标 | 窗口 | 移出 | 移入 | 元音个数 |
+|---|---|---|---|---:|
+| 2 | `bea` | 无 | 首次读满 | 2 |
+| 3 | `eai` | b | i | 3 |
+| 4 | `aio` | e | o | 3 |
+| 5 | `ioz` | a | z | 2 |
 
-##### 输入示例
+答案为 3。`"baca"` 取 `k = 3` 也能看出限制的作用。窗口 `"aca"` 里的两个元音隔着辅音，答案仍为 2。
 
-```
-Ae!ioUxxaEeiouZ
-```
-
-##### 输出示例
-
-```
-total_vowels=11
-a=2 e=3 i=2 o=2 u=2
-longest_vowel_run=6
-longest_vowel_run_start=8
-```
-
-按从 0 开始的下标，三段连续元音依次是 `Ae`、`ioU`、`aEeiou`。最后一段从下标 8 到 13，长度为 `13 - 8 + 1 = 6`。
-
-------
-
-**算法思路**
-
-整个过程只扫描一遍字符串，时间复杂度为 `O(n)`，空间复杂度为 `O(1)`。
-
-遍历每个字符时做三件事：
-
-1. 判断是不是元音
-2. 如果是元音：
-   - 总数加一
-   - 对应元音计数加一
-   - 当前连续元音段长度加一。只有严格超过历史最长值时才更新长度和起点，这样并列时会保留更早的一段。
-3. 如果不是元音，当前连续段长度清零。
-
-两个实现都在读到元音时立即更新答案，所以即使最长段一直延续到末尾，也不需要再结算一次。若没有元音，长度为 0，起点为 −1。
-
-##### 实现 1　用 `array` 保存五种计数
+##### C++20 实现
 
 ```cpp
-#include <array>
-#include <cctype>
-#include <iostream>
+#include <algorithm>
 #include <string>
 #include <string_view>
 
 class Solution {
 public:
-	struct Result {
-		int total_vowels = 0;
-		std::array<int, 5> vowel_counts {0, 0, 0, 0, 0};
-		int longest_vowel_run = 0;
-		int longest_vowel_run_start = -1;
-	};
-
-	Result analyze_vowels(std::string_view s)
-	{
-		Result result;
-		int current_run_length = 0;
-		int current_run_start = 0;
-
-		for (int i = 0; i < static_cast<int>(s.size()); ++i) {
-			const int vowel_index = get_vowel_index(s[i]);
-
-			if (vowel_index != -1) {
-				++result.total_vowels;
-				++result.vowel_counts[vowel_index];
-
-				if (current_run_length == 0) {
-					current_run_start = i;
-				}
-
-				++current_run_length;
-
-				if (current_run_length > result.longest_vowel_run) {
-					result.longest_vowel_run = current_run_length;
-					result.longest_vowel_run_start = current_run_start;
-				}
-			} else {
-				current_run_length = 0;
-			}
-		}
-
-		return result;
-	}
-
-private:
-	int get_vowel_index(char ch)
-	{
-		ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
-
-		static constexpr std::string_view vowels = "aeiou";
-		const std::size_t pos = vowels.find(ch);
-
-		if (pos == std::string_view::npos) {
-			return -1;
-		}
-
-		return static_cast<int>(pos);
-	}
+    int maxVowels(std::string s, int k) {
+        auto vowel = [](char c) {
+            constexpr std::string_view vowels = "aeiou";
+            return vowels.find(c) != std::string_view::npos;
+        };
+        int count = 0, best = 0;
+        for (int right = 0; right < static_cast<int>(s.size()); ++right) {
+            count += vowel(s[right]);
+            if (right >= k) count -= vowel(s[right - k]);
+            if (right + 1 >= k) best = std::max(best, count);
+        }
+        return best;
+    }
 };
-
-void print_result(const Solution::Result& result)
-{
-	std::cout << "total_vowels=" << result.total_vowels << '\n';
-	std::cout << "a=" << result.vowel_counts[0]
-			  << " e=" << result.vowel_counts[1]
-			  << " i=" << result.vowel_counts[2]
-			  << " o=" << result.vowel_counts[3]
-			  << " u=" << result.vowel_counts[4] << '\n';
-	std::cout << "longest_vowel_run=" << result.longest_vowel_run << '\n';
-	std::cout << "longest_vowel_run_start="
-			  << result.longest_vowel_run_start << '\n';
-}
-
-int main()
-{
-	std::string s;
-	std::getline(std::cin, s);
-
-	Solution solution;
-	const Solution::Result result = solution.analyze_vowels(s);
-
-	print_result(result);
-	return 0;
-}
 ```
 
+##### 下标和复杂度复验
 
+当 `right == k-1` 时刚好读满第一个窗口，不能提前访问 `s[right-k]`。把 `k` 设为串长，整个循环只在最后一次更新答案。用 `"xyz"` 和 `k=1` 检查全无元音时能否返回 0。每轮最多在五个元音中查两次，总时间 O(n)，除传入的字符串外只需 O(1) 空间。
 
-##### 实现 2　用 `unordered_map` 按元音字符计数
-
-```cpp
-#include <cctype>
-#include <iostream>
-#include <string>
-#include <unordered_map>
-
-struct Result {
-	int total_vowels = 0;
-	std::unordered_map<char, int> vowel_counts;
-	int longest_vowel_run = 0;
-	int longest_vowel_run_start = -1;
-};
-
-class Solution {
-public:
-	Result analyze_vowels(const std::string& s)
-	{
-		Result result;
-		result.vowel_counts['a'] = 0;
-		result.vowel_counts['e'] = 0;
-		result.vowel_counts['i'] = 0;
-		result.vowel_counts['o'] = 0;
-		result.vowel_counts['u'] = 0;
-
-		int current_run_length = 0;
-		int current_run_start = 0;
-
-		for (int i = 0; i < static_cast<int>(s.size()); ++i) {
-			char ch = to_lower_char(s[i]);
-
-			if (is_vowel(ch)) {
-				++result.total_vowels;
-				++result.vowel_counts[ch];
-
-				if (current_run_length == 0) {
-					current_run_start = i;
-				}
-
-				++current_run_length;
-
-				if (current_run_length > result.longest_vowel_run) {
-					result.longest_vowel_run = current_run_length;
-					result.longest_vowel_run_start = current_run_start;
-				}
-			} else {
-				current_run_length = 0;
-			}
-		}
-
-		return result;
-	}
-
-private:
-	char to_lower_char(char ch)
-	{
-		return static_cast<char>(
-			std::tolower(static_cast<unsigned char>(ch)));
-	}
-
-	bool is_vowel(char ch)
-	{
-		return ch == 'a' || ch == 'e' || ch == 'i' ||
-			   ch == 'o' || ch == 'u';
-	}
-};
-
-void print_result(const Result& result)
-{
-	std::cout << "total_vowels=" << result.total_vowels << '\n';
-	std::cout << "a=" << result.vowel_counts.at('a')
-			  << " e=" << result.vowel_counts.at('e')
-			  << " i=" << result.vowel_counts.at('i')
-			  << " o=" << result.vowel_counts.at('o')
-			  << " u=" << result.vowel_counts.at('u') << '\n';
-	std::cout << "longest_vowel_run=" << result.longest_vowel_run << '\n';
-	std::cout << "longest_vowel_run_start="
-			  << result.longest_vowel_run_start << '\n';
-}
-
-int main()
-{
-	std::string s;
-	std::getline(std::cin, s);
-
-	Solution solution{};
-	const Result result = solution.analyze_vowels(s);
-
-	print_result(result);
-	return 0;
-}
-```
-
-
+要练习记录**每种字符**的次数，可对照 [C22 找到字符串中所有字母异位词](../P08_array/C22_找出全部异位词起点/题目.md) · [力扣 438](https://leetcode.cn/problems/find-all-anagrams-in-a-string/)。该题要求所有字母的次数都与模式串相等，只记录总数就无法区分 `aab` 和 `abb`。
 
 ------
 
@@ -1009,7 +816,7 @@ cout << s << '\n';	// abcd
 - 模拟读入
 - 栈式逻辑中的“压入字符”
 
-#### 算法题示例：只保留英文字母
+#### 接口实验　用 `push_back` 保留英文字母
 
 扫描原串，只把 `'A'` 到 `'Z'`、`'a'` 到 `'z'` 的字符追加到答案。用 `a1!b2c3` 测试，若只排除数字，标点 `!` 也会被保留。
 
@@ -1071,7 +878,7 @@ cout << s << '\n';	// abc
 - 栈式字符串消除
 - 去掉多余尾字符
 
-#### 算法题示例：模拟路径撤销
+#### 接口实验　用 `pop_back` 撤销一步
 
 ```cpp
 #include <iostream>
@@ -1250,7 +1057,7 @@ cout << s << '\n';	// ac
 
 ------
 
-#### 算法题示例：删除字符串中的所有 `'x'`
+#### 接口实验　比较四种删除字符 `'x'` 的写法
 
 ##### 写法一：重新构造，最稳
 
@@ -1316,7 +1123,7 @@ int main() {
 }
 ```
 
-C++20 的 `std::erase` 返回删除的数量，原串的大小随之改变。程序输出 `4 abcd`。若换成 `"abc"`，输出 `0 abc`。换成整型序列练习 [C43 原地删除指定值](../P07_vector/vector/C43_原地删除指定值/题目.md)，题目若要剩余个数，应读 `size()`。
+C++20 的 `std::erase` 返回删除的数量，原串的大小随之改变。程序输出 `4 abcd`。若换成 `"abc"`，输出 `0 abc`。对照 [C43 移除元素](../P07_vector/vector/C43_原地删除指定值/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/)，平台要求返回剩余元素个数，若使用 `std::erase` 应再读取 `size()`。
 
 ##### 写法四　先用 `std::remove` 移动字符，再删除尾段
 
@@ -1774,9 +1581,9 @@ s.resize(6, '0');
 
 ## 1.6 截取与搜索类 API
 
-> **动手试试**　找到最短覆盖后，怎样把从 1 开始的区间换成 substr 的两个参数？
+> **动手试试**　最短覆盖的零基闭区间是 `[4,6]`，怎样用 `substr` 取出这 3 个字符？
 >
-> [C05 最小覆盖子串](C05_最小覆盖子串/题目.md)　[题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
+> [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
 
 同一个串 `std::string s = "data.csv.bak";`，三种需求对应三种不同的返回值。
 
@@ -1918,7 +1725,9 @@ for (int i = 0; i + m <= n; ++i) {
 
 ------
 
-#### 1.6.1.6 小例题：判断是否为前缀
+#### 1.6.1.6 接口实验　比较前缀
+
+下面先用 `substr` 提取前缀再比较。C++20 还可直接写 `text.starts_with(pattern)`，省去临时字符串。
 
 ```cpp
 #include <iostream>
@@ -2111,9 +1920,9 @@ s.find(target) == string::npos
 
 ------
 
-#### 1.6.2.8 小例题：判断口令是否包含连续片段
+#### 1.6.2.8 接口实验　`find` 能否跨过原串末尾
 
-这里只在原串内查找，不能从末尾绕回开头。例如口令 `"abc"` 中找不到 `"ca"`。
+在 `"abc"` 中找不到 `"ca"`。[C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) 要判断等长目标能否由旋转得到，先比较长度，再在 `s+s` 中查找。例如 `"cab"` 是 `"abcabc"` 从下标 2 开始的连续子串。下方函数仅演示一次普通查找。
 
 ```cpp
 #include <iostream>
@@ -2250,7 +2059,7 @@ int main()
 
 ------
 
-#### 1.6.4.4 小例题：找到第一个数字位置
+#### 1.6.4.4 接口实验　定位第一个数字
 
 ```cpp
 #include <iostream>
@@ -2648,9 +2457,9 @@ for (int i = (int)s.size() - 1; i >= 0; --i) {
 
 ## 1.8 与 `<algorithm>` 联动的高频操作
 
-> **动手试试**　初始串是 baa，为什么先排序才能输出全部排列？
+> **动手试试**　从 `baa` 开始反复调用 `next_permutation` 会漏掉哪些排列？先排序后再收录当前串，为什么能够避免遗漏？
 >
-> [C16 含重复字符的全排列](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md)　[题解](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题解.md) · [C++](../P10_algorithm/next_permutation/C16_含重复字符的全排列/C16.cpp) · [图解](../P10_algorithm/next_permutation/assets/C16.svg)
+> [C16 套餐内商品的排列顺序](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md) · [力扣 LCR 157](https://leetcode.cn/problems/zi-fu-chuan-de-pai-lie-lcof/) · [题解](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题解.md) · [C++](../P10_algorithm/next_permutation/C16_含重复字符的全排列/C16.cpp) · [图解](../P10_algorithm/next_permutation/assets/C16.svg)
 
 这一节开始把 `string` 当作“字符序列容器”看待。
 既然它支持迭代器，那么很多 `<algorithm>` 里的算法都能直接用于 `string`。
@@ -2698,7 +2507,9 @@ int main()
 
 ------
 
-#### 1.8.1.4 小例题：判断是否为回文串
+#### 1.8.1.4 接口实验　比较原串与反转副本
+
+下面逐字节比较。[C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 先忽略非字母数字字符并统一大小写，再比较反转副本。两种操作在 `"Aa"` 上会得到不同的结果。
 
 ```cpp
 #include <algorithm>
@@ -2771,7 +2582,9 @@ int main()
 
 ------
 
-#### 1.8.2.4 小例题：判断异位词
+#### 1.8.2.4 用排序判断字母异位词
+
+[C21 有效的字母异位词](../P08_array/C21_有效异位词/题目.md) · [力扣 242](https://leetcode.cn/problems/valid-anagram/) 给出两个非空小写英文字母串，判断能否通过重排使它们相同。下面的 `is_anagram` 用本地调用演示排序，平台方法为 `isAnagram`。
 
 ```cpp
 #include <algorithm>
@@ -3027,9 +2840,9 @@ int main()
 
 ## 1.9 字符处理函数与字符串题的关系
 
-> **动手试试**　读入 A--a，怎样只在两个词之间留一个空格？
+> **动手试试**　段落 `Red,red! Blue red blue.` 禁用 `red`。怎样让标点结束单词、统一大小写，并选出剩余的最高频词 `blue`？
 >
-> [A01 字符清洗与分词](../P02_cctype/A01_字符清洗与分词/题目.md)　[题解](../P02_cctype/A01_字符清洗与分词/题解.md) · [C++](../P02_cctype/A01_字符清洗与分词/A01.cpp) · [图解](../P02_cctype/assets/A01.svg)
+> [A01 最常见的单词](../P02_cctype/A01_字符清洗与分词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) · [题解](../P02_cctype/A01_字符清洗与分词/题解.md) · [C++](../P02_cctype/A01_字符清洗与分词/A01.cpp) · [图解](../P02_cctype/assets/A01.svg)
 
 这一节不是 `string` 成员函数，但在字符串题里极其高频。
 很多题目都会涉及：
@@ -3119,7 +2932,9 @@ isalnum(ch)
 
 ------
 
-#### 1.9.3.2 小例题：规范化字符串
+#### 1.9.3.2 接口实验　提取字母数字并转小写
+
+下面的拼接适用于 [C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 的预处理。对于 [A01 最常见的单词](../P02_cctype/A01_字符清洗与分词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/)，分隔符应触发一次单词结算，不能把 `Red,red` 拼成 `redred`。
 
 ```cpp
 #include <cctype>
@@ -3235,7 +3050,9 @@ tolower((unsigned char)ch)
 
 ------
 
-#### 1.9.6.2 小例题：忽略大小写和符号判断回文
+#### 1.9.6.2 验证回文串
+
+[C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 允许可打印 ASCII 字符，仅比较字母和数字，忽略字母大小写。平台方法 `isPalindrome` 返回布尔值。下面的本地函数展示双指针写法。
 
 ```cpp
 #include <cctype>

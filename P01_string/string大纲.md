@@ -4,11 +4,11 @@
 
 > **[string · 接口用法与配套题](README.md)**　substr 的第二个参数是长度还是结束下标？
 >
-> 找覆盖所需字符及其重复次数的最短子串，并列取最左。收缩时维护还缺的字符总数，只记录最优起点和长度，最后才调用substr。
+> 覆盖目标串的每个字符及其出现次数。原题保证有解时最短答案唯一，找不到则返回空串。窗口只需保留最优起点和长度，最后调用一次 `substr`。
 >
-> [C05 最小覆盖子串](C05_最小覆盖子串/题目.md)　[题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
+> [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
 >
-> 继续练　[KMP重叠匹配](A26_KMP重叠匹配/题目.md) · [编辑距离](C06_编辑距离/题目.md)
+> 继续练　[C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [A26 kmp算法](A26_KMP重叠匹配/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/)
 
 ## 第0章 主题定位：为什么算法考试一定要会 `string`
 
@@ -544,11 +544,29 @@
 
 ------
 
+## 从提纲进入平台原题
+
+前两章已有正文，其余章列出复习主题。下表按问题中需要保留的状态选题。点题名查看本地输入与程序，点平台编号读原题。
+
+| 复习主题 | 配套题 | 先想清楚的问题 |
+|---|---|---|
+| 分词与计数 | [A01 最常见的单词](../P02_cctype/A01_字符清洗与分词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) | 标点何时结束单词，禁用词何时排除？ |
+| 旋转与查找 | [C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) | 为什么拼接前必须判断两串等长？ |
+| 字符分类 | [C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) | 数字也参与回文比较吗？ |
+| 双指针 | [A08 无重复字符的最长子串](../P08_array/A08_无重复字符的最长子串/题目.md) · [力扣 3](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 重复字符已经离开窗口，左端还要移动吗？ |
+| 滑动窗口 | [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) | 同一字母需要两次，第一次出现时还缺几个？ |
+| 异位词 | [C21 有效的字母异位词](../P08_array/C21_有效异位词/题目.md) · [力扣 242](https://leetcode.cn/problems/valid-anagram/) | 交换两个字母会改变频次吗？ |
+| 固定窗口 | [C22 找到字符串中所有字母异位词](../P08_array/C22_找出全部异位词起点/题目.md) · [力扣 438](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 窗口向右移动时哪两个计数要改？ |
+| KMP | [A26 kmp算法](A26_KMP重叠匹配/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) | 模板串在前，命中后怎样保留可能重叠的后缀？ |
+| 字典树 | [A27 【模板】字典树 / Trie](../P08_array/A27_Trie前缀计数/题目.md) · [洛谷 P8306](https://www.luogu.com.cn/problem/P8306) | 重复插入和大小写会怎样影响前缀计数？ |
+| 动态规划 | [A34 最长公共子序列](../P07_vector/动态规划/A34_最长公共子序列/题目.md) · [力扣 1143](https://leetcode.cn/problems/longest-common-subsequence/) | 允许跳过字符时，前缀表要保留哪些状态？ |
+| 编辑距离 | [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/) | 空串到非空串需要几次操作？ |
+
 ## 后续正文中每道题的统一写法
 
-后面正式展开时，每一道题都固定按下面结构写：
+先标明平台、题号、原题直链、输入限制和提交接口。函数题另列本地序列化约定。手推样例注明用途，不能替换题目本身的输出规则。
 
-### 题目名称
+### 原题和提交要求
 
 #### 1. 题型判断
 
@@ -572,7 +590,7 @@
 
 #### 11. 隐藏测试用例
 
-#### 12. 变形题与扩展题
+#### 12. 对照另一道有出处的原题，说明条件变化
 
 ------
 
