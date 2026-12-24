@@ -22,7 +22,7 @@ int main() {
 
 **程序输出**　`2 1 1`
 
-`<vector>` 中的 `std::erase(a, 2)` 删除所有值为 2 的元素。先输出删除数 2，再输出剩余数 1 和首项 1。若把中间的 1 也改为 2，输出 `3 0`，此时不能再访问 `a[0]`。[C43 移除元素](C43_原地删除指定值/题目.md) 在平台上返回剩余数并让判题器读取有效前缀。仅本地程序打印剩余数和保留项。
+`<vector>` 中的 `std::erase(a, 2)` 删除所有值为 2 的元素。先输出删除数 2，再输出剩余数 1 和首项 1。若把中间的 1 也改为 2，输出 `3 0`，此时不能再访问 `a[0]`。[C43 移除元素](C43_移除元素/题目.md) 在平台上返回剩余数并让判题器读取有效前缀。仅本地程序打印剩余数和保留项。
 
 **换成按条件删。** 对同一初始序列，`std::erase_if(a, [](int v) { return v < 2; })` 只删去中间的 1，返回 1，保留 `[2,2]`。判断函数对要删的元素返回 `true`。若只想删第一个 2，用 `<algorithm>` 的 `std::find` 找到位置，确认命中后调用 `a.erase(it)`。
 
@@ -50,10 +50,10 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::erase(a, x)` | 保留其余元素的相对次序，返回删除数。扫描整表需 O(n)，删完用 `a.size()` 取剩余数。 | [C43 移除元素](C43_原地删除指定值/题目.md) · [源码](C43_原地删除指定值/C43.cpp) |
-| `prefix[r]-prefix[l-1]` | 用两次下标访问求和。表长 n+1，下标 0 保存空前缀。下标运算不做越界检查。 | [A05 Static Range Sum Queries](A05_静态区间和/题目.md) · [源码](A05_静态区间和/A05.cpp) |
-| `path.push_back(x)` | 尾部加入本次选择，递归后用 pop_back() 撤销。两者都无返回值。 | [A20 组合](A20_组合回溯/题目.md) · [源码](A20_组合回溯/A20.cpp) |
-| `dist.swap(next)` | 交换两轮的距离表，无返回值。只有一轮所有候选都已合并才能交换。 | [C11 Single source shortest path, negative weights](C11_Bellman-Ford与负环/题目.md) · [源码](C11_Bellman-Ford与负环/C11.cpp) |
+| `std::erase(a, x)` | 保留其余元素的相对次序，返回删除数。扫描整表需 O(n)，删完用 `a.size()` 取剩余数。 | [C43 移除元素](C43_移除元素/题目.md) · [源码](C43_移除元素/C43.cpp) |
+| `prefix[r]-prefix[l-1]` | 用两次下标访问求和。表长 n+1，下标 0 保存空前缀。下标运算不做越界检查。 | [A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) · [源码](A05_Static_Range_Sum_Queries/A05.cpp) |
+| `path.push_back(x)` | 尾部加入本次选择，递归后用 pop_back() 撤销。两者都无返回值。 | [A20 组合](A20_组合/题目.md) · [源码](A20_组合/A20.cpp) |
+| `dist.swap(next)` | 交换两轮的距离表，无返回值。只有一轮所有候选都已合并才能交换。 | [C11 Single source shortest path, negative weights](C11_Single_source_shortest_path_negative_weights/题目.md) · [源码](C11_Single_source_shortest_path_negative_weights/C11.cpp) |
 
 ## 题型归纳
 
@@ -63,17 +63,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 原地移除所有指定值，返回有效前缀的长度。 | `std::erase(a, x)` | [C43 移除元素](C43_原地删除指定值/题目.md) · [题解](C43_原地删除指定值/题解.md) |
-| 基础 | 无向简单图中，对每个城市列出升序排列的邻居。 | `graph[u].push_back(v)、std::ranges::sort(row)` | [C44 Adjacency List](C44_按输入顺序构建邻接表/题目.md) · [题解](C44_按输入顺序构建邻接表/题解.md) |
-| 基础 | 数组不变，多次求闭区间的和。 | `prefix[i - 1] + x、prefix[r] - prefix[l - 1]` | [A05 Static Range Sum Queries](A05_静态区间和/题目.md) · [题解](A05_静态区间和/题解.md) |
-| 进阶 | 若干批订票各覆盖连续航班，求每班总订座数。 | `delta[l] += d、delta[r + 1] -= d` | [A06 航班预订统计](A06_差分数组/题目.md) · [题解](A06_差分数组/题解.md) |
-| 进阶 | 矩阵固定，多次询问闭矩形中元素之和。 | `sum[r2 + 1][c2 + 1]、sum[r1][c1]` | [M09 二维区域和检索 - 矩阵不可变](M09_二维前缀和/题目.md) · [题解](M09_二维前缀和/题解.md) |
-| 进阶 | 统计闭区间里的质数个数，越界查询单独报告。 | `prime[x] = 0、prefix[r + 1] - prefix[l]` | [A28 A % B Problem](A28_埃氏筛与区间计数/题目.md) · [题解](A28_埃氏筛与区间计数/题解.md) |
-| 进阶 | 从 1 到 n 中选出 k 个不同整数，列出全部组合。 | `path.push_back(x)、path.pop_back()` | [A20 组合](A20_组合回溯/题目.md) · [题解](A20_组合回溯/题解.md) |
-| 综合 | 单点增量与区间求和交替到来。 | `bit[i] += delta、tree.prefix(b) - tree.prefix(a - 1)` | [A23 【模板】树状数组 1](A23_树状数组/题目.md) · [题解](A23_树状数组/题解.md) |
-| 综合 | 整段加与区间和查询交错发生。 | `sum[p] += delta * length、lazy[p] += delta` | [A24 【模板】线段树 1](A24_懒标记线段树/题目.md) · [题解](A24_懒标记线段树/题解.md) |
-| 综合 | 城市间道路双向、长度为正，反复询问两城最短距离。 | `std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]` | [C10 Shortest Routes II](C10_Floyd多点对最短路/题目.md) · [题解](C10_Floyd多点对最短路/题解.md) |
-| 综合 | 从固定起点沿有向边到达指定点，区分有限最短路、不可达和无下界。 | `graph[e.from].push_back(e.to)、dist.swap(next)` | [C11 Single source shortest path, negative weights](C11_Bellman-Ford与负环/题目.md) · [题解](C11_Bellman-Ford与负环/题解.md) |
+| 基础 | 原地移除所有指定值，返回有效前缀的长度。 | `std::erase(a, x)` | [C43 移除元素](C43_移除元素/题目.md) · [题解](C43_移除元素/题解.md) |
+| 基础 | 无向简单图中，对每个城市列出升序排列的邻居。 | `graph[u].push_back(v)、std::ranges::sort(row)` | [C44 Adjacency List](C44_Adjacency_List/题目.md) · [题解](C44_Adjacency_List/题解.md) |
+| 基础 | 数组不变，多次求闭区间的和。 | `prefix[i - 1] + x、prefix[r] - prefix[l - 1]` | [A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) · [题解](A05_Static_Range_Sum_Queries/题解.md) |
+| 进阶 | 若干批订票各覆盖连续航班，求每班总订座数。 | `delta[l] += d、delta[r + 1] -= d` | [A06 航班预订统计](A06_航班预订统计/题目.md) · [题解](A06_航班预订统计/题解.md) |
+| 进阶 | 矩阵固定，多次询问闭矩形中元素之和。 | `sum[r2 + 1][c2 + 1]、sum[r1][c1]` | [M09 二维区域和检索 - 矩阵不可变](M09_二维区域和检索-矩阵不可变/题目.md) · [题解](M09_二维区域和检索-矩阵不可变/题解.md) |
+| 进阶 | 统计闭区间里的质数个数，越界查询单独报告。 | `prime[x] = 0、prefix[r + 1] - prefix[l]` | [A28 A % B Problem](A28_A％BProblem/题目.md) · [题解](A28_A％BProblem/题解.md) |
+| 进阶 | 从 1 到 n 中选出 k 个不同整数，列出全部组合。 | `path.push_back(x)、path.pop_back()` | [A20 组合](A20_组合/题目.md) · [题解](A20_组合/题解.md) |
+| 综合 | 单点增量与区间求和交替到来。 | `bit[i] += delta、tree.prefix(b) - tree.prefix(a - 1)` | [A23 【模板】树状数组 1](A23_树状数组1/题目.md) · [题解](A23_树状数组1/题解.md) |
+| 综合 | 整段加与区间和查询交错发生。 | `sum[p] += delta * length、lazy[p] += delta` | [A24 【模板】线段树 1](A24_线段树1/题目.md) · [题解](A24_线段树1/题解.md) |
+| 综合 | 城市间道路双向、长度为正，反复询问两城最短距离。 | `std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]` | [C10 Shortest Routes II](C10_Shortest_Routes_II/题目.md) · [题解](C10_Shortest_Routes_II/题解.md) |
+| 综合 | 从固定起点沿有向边到达指定点，区分有限最短路、不可达和无下界。 | `graph[e.from].push_back(e.to)、dist.swap(next)` | [C11 Single source shortest path, negative weights](C11_Single_source_shortest_path_negative_weights/题目.md) · [题解](C11_Single_source_shortest_path_negative_weights/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C43`，替换末尾题号即可换题。
 
@@ -83,7 +83,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 原地移除所有指定值，返回有效前缀的长度。
 
-[C43 移除元素](C43_原地删除指定值/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/) · [题解](C43_原地删除指定值/题解.md) · [C++](C43_原地删除指定值/C43.cpp)
+[C43 移除元素](C43_移除元素/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/) · [题解](C43_移除元素/题解.md) · [C++](C43_移除元素/C43.cpp)
 
 **调用**　`std::erase(a, x)`。平台允许重排。参考程序稳定删除，用 `a.size()` 取得剩余数，返回给平台。本地另打印有效前缀。
 
@@ -104,7 +104,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 无向简单图中，对每个城市列出升序排列的邻居。
 
-[C44 Adjacency List](C44_按输入顺序构建邻接表/题目.md) · [AtCoder ABC276 B](https://atcoder.jp/contests/abc276/tasks/abc276_b?lang=en) · [题解](C44_按输入顺序构建邻接表/题解.md) · [C++](C44_按输入顺序构建邻接表/C44.cpp)
+[C44 Adjacency List](C44_Adjacency_List/题目.md) · [AtCoder ABC276 B](https://atcoder.jp/contests/abc276/tasks/abc276_b?lang=en) · [题解](C44_Adjacency_List/题解.md) · [C++](C44_Adjacency_List/C44.cpp)
 
 **调用**　`graph[u].push_back(v)、std::ranges::sort(row)`。每条道路在两个端点各追加一次。所有邻接表建好后分别升序排序，再输出每个城市的度数和邻居。
 
@@ -132,7 +132,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 数组不变，多次求闭区间的和。
 
-[A05 Static Range Sum Queries](A05_静态区间和/题目.md) · [CSES 1646](https://cses.fi/problemset/task/1646/) · [题解](A05_静态区间和/题解.md) · [C++](A05_静态区间和/A05.cpp)
+[A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) · [CSES 1646](https://cses.fi/problemset/task/1646/) · [题解](A05_Static_Range_Sum_Queries/题解.md) · [C++](A05_Static_Range_Sum_Queries/A05.cpp)
 
 **调用**　`prefix[i - 1] + x、prefix[r] - prefix[l - 1]`。用下标 0 保存空前缀。扣掉前 l−1 项后，恰好留下闭区间 [l,r]。
 
@@ -162,7 +162,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 若干批订票各覆盖连续航班，求每班总订座数。
 
-[A06 航班预订统计](A06_差分数组/题目.md) · [力扣 1109](https://leetcode.cn/problems/corporate-flight-bookings/) · [题解](A06_差分数组/题解.md) · [C++](A06_差分数组/A06.cpp)
+[A06 航班预订统计](A06_航班预订统计/题目.md) · [力扣 1109](https://leetcode.cn/problems/corporate-flight-bookings/) · [题解](A06_航班预订统计/题解.md) · [C++](A06_航班预订统计/A06.cpp)
 
 **调用**　`delta[l] += d、delta[r + 1] -= d`。在第 l 班增加订座量，在第 r+1 班撤销。预留 n+1 号位置，最后一班也能统一处理。
 
@@ -185,7 +185,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 矩阵固定，多次询问闭矩形中元素之和。
 
-[M09 二维区域和检索 - 矩阵不可变](M09_二维前缀和/题目.md) · [力扣 304](https://leetcode.cn/problems/range-sum-query-2d-immutable/) · [题解](M09_二维前缀和/题解.md) · [C++](M09_二维前缀和/M09.cpp)
+[M09 二维区域和检索 - 矩阵不可变](M09_二维区域和检索-矩阵不可变/题目.md) · [力扣 304](https://leetcode.cn/problems/range-sum-query-2d-immutable/) · [题解](M09_二维区域和检索-矩阵不可变/题解.md) · [C++](M09_二维区域和检索-矩阵不可变/M09.cpp)
 
 **调用**　`sum[r2 + 1][c2 + 1]、sum[r1][c1]`。第 0 行和第 0 列留作空前缀。零基闭区间的右下坐标先各加一，再用四个前缀和做容斥。
 
@@ -215,7 +215,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 统计闭区间里的质数个数，越界查询单独报告。
 
-[A28 A % B Problem](A28_埃氏筛与区间计数/题目.md) · [洛谷 P1865](https://www.luogu.com.cn/problem/P1865) · [题解](A28_埃氏筛与区间计数/题解.md) · [C++](A28_埃氏筛与区间计数/A28.cpp)
+[A28 A % B Problem](A28_A％BProblem/题目.md) · [洛谷 P1865](https://www.luogu.com.cn/problem/P1865) · [题解](A28_A％BProblem/题解.md) · [C++](A28_A％BProblem/A28.cpp)
 
 **调用**　`prime[x] = 0、prefix[r + 1] - prefix[l]`。先判断两端是否在 [1,m] 内。合法查询才用两个前缀相减，越界时直接输出 `Crossing the line`。
 
@@ -244,7 +244,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 从 1 到 n 中选出 k 个不同整数，列出全部组合。
 
-[A20 组合](A20_组合回溯/题目.md) · [力扣 77](https://leetcode.cn/problems/combinations/) · [题解](A20_组合回溯/题解.md) · [C++](A20_组合回溯/A20.cpp)
+[A20 组合](A20_组合/题目.md) · [力扣 77](https://leetcode.cn/problems/combinations/) · [题解](A20_组合/题解.md) · [C++](A20_组合/A20.cpp)
 
 **调用**　`path.push_back(x)、path.pop_back()`。向路径尾部加一个编号，递归返回就弹出它。避免污染下一个分支。
 
@@ -267,15 +267,15 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 ## 综合例题 · 区间维护与图算法
 
-**区间维护**　[A05 Static Range Sum Queries](A05_静态区间和/题目.md) → [A06 航班预订统计](A06_差分数组/题目.md) → [A23 【模板】树状数组 1](A23_树状数组/题目.md) → [A24 【模板】线段树 1](A24_懒标记线段树/题目.md)。先看修改和查询是否交错，再看每次改变一个点还是整段。
+**区间维护**　[A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) → [A06 航班预订统计](A06_航班预订统计/题目.md) → [A23 【模板】树状数组 1](A23_树状数组1/题目.md) → [A24 【模板】线段树 1](A24_线段树1/题目.md)。先看修改和查询是否交错，再看每次改变一个点还是整段。
 
-**图算法**　从 [C44 Adjacency List](C44_按输入顺序构建邻接表/题目.md) 出发，按[图的边权和查询类型](../../周末算法备考/图论.md)选算法。多点对最短费用练 C10，单源且有负边练 C11。若只问能否到达，再对照 [C60 课程表 IV](../../P14_bitset/C60_有向图可达性/题目.md)。
+**图算法**　从 [C44 Adjacency List](C44_Adjacency_List/题目.md) 出发，按[图的边权和查询类型](../../周末算法备考/图论.md)选算法。多点对最短费用练 C10，单源且有负边练 C11。若只问能否到达，再对照 [C60 课程表 IV](../../P14_bitset/C60_课程表IV/题目.md)。
 
 ### A23　【模板】树状数组 1
 
 单点增量与区间求和交替到来。
 
-[A23 【模板】树状数组 1](A23_树状数组/题目.md) · [洛谷 P3374](https://www.luogu.com.cn/problem/P3374) · [题解](A23_树状数组/题解.md) · [C++](A23_树状数组/A23.cpp)
+[A23 【模板】树状数组 1](A23_树状数组1/题目.md) · [洛谷 P3374](https://www.luogu.com.cn/problem/P3374) · [题解](A23_树状数组1/题解.md) · [C++](A23_树状数组1/A23.cpp)
 
 **调用**　`bit[i] += delta、tree.prefix(b) - tree.prefix(a - 1)`。用下标最低的置位决定下一段。更新必须从正下标开始。
 
@@ -303,7 +303,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 整段加与区间和查询交错发生。
 
-[A24 【模板】线段树 1](A24_懒标记线段树/题目.md) · [洛谷 P3372](https://www.luogu.com.cn/problem/P3372) · [题解](A24_懒标记线段树/题解.md) · [C++](A24_懒标记线段树/A24.cpp)
+[A24 【模板】线段树 1](A24_线段树1/题目.md) · [洛谷 P3372](https://www.luogu.com.cn/problem/P3372) · [题解](A24_线段树1/题解.md) · [C++](A24_线段树1/A24.cpp)
 
 **调用**　`sum[p] += delta * length、lazy[p] += delta`。整段每项加 delta 时，区间和增加段长乘增量。需要访问子段时再下传增量。
 
@@ -333,7 +333,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 城市间道路双向、长度为正，反复询问两城最短距离。
 
-[C10 Shortest Routes II](C10_Floyd多点对最短路/题目.md) · [CSES 1672](https://cses.fi/problemset/task/1672/) · [题解](C10_Floyd多点对最短路/题解.md) · [C++](C10_Floyd多点对最短路/C10.cpp) · [图解](assets/C10.svg)
+[C10 Shortest Routes II](C10_Shortest_Routes_II/题目.md) · [CSES 1672](https://cses.fi/problemset/task/1672/) · [题解](C10_Shortest_Routes_II/题解.md) · [C++](C10_Shortest_Routes_II/C10.cpp) · [图解](assets/C10.svg)
 
 **调用**　`std::vector<long long>(n + 1, inf)、dist[i][k] + dist[k][j]`。双向道路写入两个方向，重边取短。把允许中转的城市放在最外层，逐轮更新距离表。
 
@@ -369,7 +369,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 从固定起点沿有向边到达指定点，区分有限最短路、不可达和无下界。
 
-[C11 Single source shortest path, negative weights](C11_Bellman-Ford与负环/题目.md) · [Kattis shortestpath3](https://open.kattis.com/problems/shortestpath3) · [题解](C11_Bellman-Ford与负环/题解.md) · [C++](C11_Bellman-Ford与负环/C11.cpp) · [图解](assets/C11.svg)
+[C11 Single source shortest path, negative weights](C11_Single_source_shortest_path_negative_weights/题目.md) · [Kattis shortestpath3](https://open.kattis.com/problems/shortestpath3) · [题解](C11_Single_source_shortest_path_negative_weights/题解.md) · [C++](C11_Single_source_shortest_path_negative_weights/C11.cpp) · [图解](assets/C11.svg)
 
 **调用**　`graph[e.from].push_back(e.to)、dist.swap(next)`。起点不可达的边不参与松弛。先按轮次求有限距离，再把负环影响沿出边传播到查询点。
 
@@ -410,7 +410,7 @@ Impossible
 
 ## 接口实验 · 插入邻居后引用是否还有效？
 
-在 [C44 Adjacency List](C44_按输入顺序构建邻接表/题目.md) 的样例 1 中，城市 2 的邻接表先后加入 4、1、3。假定第一次追加后 `size() == capacity() == 1`，立即保存 `int& first = graph[2][0];`。第二次追加后还能用它读第一个邻居吗？
+在 [C44 Adjacency List](C44_Adjacency_List/题目.md) 的样例 1 中，城市 2 的邻接表先后加入 4、1、3。假定第一次追加后 `size() == capacity() == 1`，立即保存 `int& first = graph[2][0];`。第二次追加后还能用它读第一个邻居吗？
 
 **核对。** 不能。追加 1 需要重新分配存储，旧引用失效。保留下标 0，重新用 `graph[2][0]` 读取可得 4。再执行升序排序，位置 0 上的值会变成 1。下标表示位置，顺序改变后同一个位置不保证仍是同一个邻居。
 
@@ -418,8 +418,8 @@ Impossible
 
 ## 相邻题型与其他接口
 
-- [A27 【模板】字典树 / Trie](../../P08_array/A27_Trie前缀计数/题目.md)　第一层按字符直接查数组。更深处只保存实际出现的分支，新增节点后用下标定位，避免引用失效。 [array 用法与题型](../../P08_array/README.md)
-- [A17 Knapsack 1](../动态规划/A17_0-1背包/题目.md)　容量倒序更新，读取的较小容量仍是上一轮的结果。 [vector 与动态规划 用法与题型](../动态规划/README.md)
-- [A16 【模板】单源最短路径（标准版）](../../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../../P03_queue/priority_queue/README.md)
+- [A27 【模板】字典树 / Trie](../../P08_array/A27_字典树_Trie/题目.md)　第一层按字符直接查数组。更深处只保存实际出现的分支，新增节点后用下标定位，避免引用失效。 [array 用法与题型](../../P08_array/README.md)
+- [A17 Knapsack 1](../动态规划/A17_Knapsack_1/题目.md)　容量倒序更新，读取的较小容量仍是上一轮的结果。 [vector 与动态规划 用法与题型](../动态规划/README.md)
+- [A16 【模板】单源最短路径（标准版）](../../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../../P03_queue/priority_queue/README.md)
 
 [02 序列与记录](../../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)

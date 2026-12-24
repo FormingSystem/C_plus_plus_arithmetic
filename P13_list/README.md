@@ -23,7 +23,7 @@ int main() {
 
 **程序输出**　`abx`
 
-打印 `abx`。两次都插在 x 之前，原迭代器仍指向 x。`insert` 返回指向新节点的迭代器，C57 仍要保留原右邻，C58 则用返回值建立索引。若第二次改插到 `begin()` 前面，会得到 `bax`。对应练习是 [C57 Broken Keyboard (a.k.a. Beiju Text)](C57_破损键盘/题目.md)。
+打印 `abx`。两次都插在 x 之前，原迭代器仍指向 x。`insert` 返回指向新节点的迭代器，C57 仍要保留原右邻，C58 则用返回值建立索引。若第二次改插到 `begin()` 前面，会得到 `bax`。对应练习是 [C57 Broken Keyboard (a.k.a. Beiju Text)](C57_Broken_Keyboard/题目.md)。
 
 ## 缓存命中，怎样把这一项移到最前而不重新找位置？
 
@@ -61,8 +61,8 @@ if (p != pos.end()) order.splice(order.begin(), order, p->second);
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 多行独立输入，按 Home 和 End 的键盘操作还原各行文本。 | `line.insert(cursor, c)` | [C57 Broken Keyboard (a.k.a. Beiju Text)](C57_破损键盘/题目.md) · [题解](C57_破损键盘/题解.md) |
-| 进阶 | 按指定值找到位置，在其后插入新值，或删除已存在的值。 | `line.insert(std::next(it->second), y)、line.erase(it->second)` | [C58 Insert or Erase](C58_队列调位/题目.md) · [题解](C58_队列调位/题解.md) |
+| 基础 | 多行独立输入，按 Home 和 End 的键盘操作还原各行文本。 | `line.insert(cursor, c)` | [C57 Broken Keyboard (a.k.a. Beiju Text)](C57_Broken_Keyboard/题目.md) · [题解](C57_Broken_Keyboard/题解.md) |
+| 进阶 | 按指定值找到位置，在其后插入新值，或删除已存在的值。 | `line.insert(std::next(it->second), y)、line.erase(it->second)` | [C58 Insert or Erase](C58_Insert_or_Erase/题目.md) · [题解](C58_Insert_or_Erase/题解.md) |
 | 综合 | 实现 LRU 缓存，读写都要刷新已有键的使用顺序。 | `recent.splice(recent.begin(), recent, it->second)、recent.pop_back()` | [C14 LRU 缓存](C14_LRU缓存/题目.md) · [题解](C14_LRU缓存/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C57`，替换末尾题号即可换题。
@@ -73,7 +73,7 @@ if (p != pos.end()) order.splice(order.begin(), order, p->second);
 
 多行独立输入，按 Home 和 End 的键盘操作还原各行文本。
 
-[C57 Broken Keyboard (a.k.a. Beiju Text)](C57_破损键盘/题目.md)　[题解](C57_破损键盘/题解.md) · [C++](C57_破损键盘/C57.cpp) · [UVa 11988](https://onlinejudge.org/external/119/11988.pdf)
+[C57 Broken Keyboard (a.k.a. Beiju Text)](C57_Broken_Keyboard/题目.md)　[题解](C57_Broken_Keyboard/题解.md) · [C++](C57_Broken_Keyboard/C57.cpp) · [UVa 11988](https://onlinejudge.org/external/119/11988.pdf)
 
 **调用**　`line.insert(cursor, c)`。光标常在行首和行尾间跳转，链表在已知位置前插入，无需整体搬移字符。
 
@@ -99,7 +99,7 @@ ab
 
 按指定值找到位置，在其后插入新值，或删除已存在的值。
 
-[C58 Insert or Erase](C58_队列调位/题目.md)　[题解](C58_队列调位/题解.md) · [C++](C58_队列调位/C58.cpp) · [AtCoder ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en)
+[C58 Insert or Erase](C58_Insert_or_Erase/题目.md)　[题解](C58_Insert_or_Erase/题解.md) · [C++](C58_Insert_or_Erase/C58.cpp) · [AtCoder ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en)
 
 **调用**　`line.insert(std::next(it->second), y)、line.erase(it->second)`。有序映射保存值到链表迭代器的对应关系，插入后记录新迭代器，删除后同步清理索引。
 
@@ -163,6 +163,6 @@ get 1
 ## 相邻题型与其他接口
 
 - [A04 两数之和](../P05_map/map/A04_两数之和/题目.md)　先查补数，再登记当前位置，避免同一个下标被使用两次。 [map 用法与题型](../P05_map/map/README.md)
-- [M01 第一个出现两次的字母](../P06_set/set/M01_首次重复签到/题目.md)　检查 `insert` 返回值的 `second`，首次为假时就找到了第一个重复出现的字母。 [set 用法与题型](../P06_set/set/README.md)
+- [M01 第一个出现两次的字母](../P06_set/set/M01_第一个出现两次的字母/题目.md)　检查 `insert` 返回值的 `second`，首次为假时就找到了第一个重复出现的字母。 [set 用法与题型](../P06_set/set/README.md)
 
 [07 排列、链表、位集合与动态规划](../周末算法备考/01_标准库/07_位运算与进阶工具.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

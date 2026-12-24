@@ -20,7 +20,7 @@ int main() {
 
 **程序输出**　`1 5`
 
-第一项相同，比较第二项，打印 `1 5`。若把第二个点改为 `(1,8)`，第一项就已确定大小，首个输出变为 0。给骨牌的两端固定一个顺序后，也能把一张牌表示为一对整数。对应练习是 [C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md)。
+第一项相同，比较第二项，打印 `1 5`。若把第二个点改为 `(1,8)`，第一项就已确定大小，首个输出变为 0。给骨牌的两端固定一个顺序后，也能把一张牌表示为一对整数。对应练习是 [C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md)。
 
 ## 两个时间放进 pair，哪个写在前面？
 
@@ -44,8 +44,8 @@ auto [finish, start] = a.front();
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::ranges::sort(points)` | 把两端的较小值放到第一项后排序，等价骨牌必然相邻。保留重复项才能数出配对方式。 | [C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md) · [源码](C41_坐标排序去重/C41.cpp) |
-| `auto [finish,start] = item` | 按存入顺序复制两个字段。结束时间在前，就能按最早结束优先扫描。 | [A13 Movie Festival](A13_活动选择/题目.md) · [源码](A13_活动选择/A13.cpp) |
+| `std::ranges::sort(points)` | 把两端的较小值放到第一项后排序，等价骨牌必然相邻。保留重复项才能数出配对方式。 | [C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md) · [源码](C41_等价多米诺骨牌对的数量/C41.cpp) |
+| `auto [finish,start] = item` | 按存入顺序复制两个字段。结束时间在前，就能按最早结束优先扫描。 | [A13 Movie Festival](A13_Movie_Festival/题目.md) · [源码](A13_Movie_Festival/A13.cpp) |
 | `merged.back().second` | 非空时访问最后一段的右端。对它赋值会直接改变结果，不能缩短已有区间。 | [C03 合并区间](C03_合并区间/题目.md) · [源码](C03_合并区间/C03.cpp) |
 
 ## 题型归纳
@@ -56,10 +56,10 @@ auto [finish, start] = a.front();
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 两端可互换的骨牌，求有多少对不同下标代表相同牌面。 | `std::ranges::sort(points)、points[j] == points[i]` | [C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md) · [题解](C41_坐标排序去重/题解.md) |
+| 基础 | 两端可互换的骨牌，求有多少对不同下标代表相同牌面。 | `std::ranges::sort(points)、points[j] == points[i]` | [C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md) · [题解](C41_等价多米诺骨牌对的数量/题解.md) |
 | 进阶 | 合并所有相交的闭区间，共用端点也要合并。 | `merged.emplace_back(l, r)、merged.back().second` | [C03 合并区间](C03_合并区间/题目.md) · [题解](C03_合并区间/题解.md) |
-| 综合 | 每支箭命中同一横坐标上的全部气球，求最少箭数。 | `segments.emplace_back(r, l)` | [C42 用最少数量的箭引爆气球](C42_区间最少放点/题目.md) · [题解](C42_区间最少放点/题解.md) |
-| 综合 | 电影可以首尾相接，求最多能从头到尾看完几场。 | `auto [finish, start] : movies、std::sort(movies.begin(), movies.end())` | [A13 Movie Festival](A13_活动选择/题目.md) · [题解](A13_活动选择/题解.md) |
+| 综合 | 每支箭命中同一横坐标上的全部气球，求最少箭数。 | `segments.emplace_back(r, l)` | [C42 用最少数量的箭引爆气球](C42_用最少数量的箭引爆气球/题目.md) · [题解](C42_用最少数量的箭引爆气球/题解.md) |
+| 综合 | 电影可以首尾相接，求最多能从头到尾看完几场。 | `auto [finish, start] : movies、std::sort(movies.begin(), movies.end())` | [A13 Movie Festival](A13_Movie_Festival/题目.md) · [题解](A13_Movie_Festival/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C41`，替换末尾题号即可换题。
 
@@ -69,7 +69,7 @@ auto [finish, start] = a.front();
 
 两端可互换的骨牌，求有多少对不同下标代表相同牌面。
 
-[C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md)　[题解](C41_坐标排序去重/题解.md) · [C++](C41_坐标排序去重/C41.cpp) · [力扣 1128 · 等价多米诺骨牌对的数量](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/)
+[C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md)　[题解](C41_等价多米诺骨牌对的数量/题解.md) · [C++](C41_等价多米诺骨牌对的数量/C41.cpp) · [力扣 1128 · 等价多米诺骨牌对的数量](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/)
 
 **调用**　`std::ranges::sort(points)、points[j] == points[i]`。先把较小值放到 `first`，翻转后等价的骨牌得到同一键。排序后按连续段计数，长度 c 的一段贡献 c(c−1)/2 对。
 
@@ -137,7 +137,7 @@ auto [finish, start] = a.front();
 
 每支箭命中同一横坐标上的全部气球，求最少箭数。
 
-[C42 用最少数量的箭引爆气球](C42_区间最少放点/题目.md)　[题解](C42_区间最少放点/题解.md) · [C++](C42_区间最少放点/C42.cpp) · [力扣 452 · 用最少数量的箭引爆气球](https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/)
+[C42 用最少数量的箭引爆气球](C42_用最少数量的箭引爆气球/题目.md)　[题解](C42_用最少数量的箭引爆气球/题解.md) · [C++](C42_用最少数量的箭引爆气球/C42.cpp) · [力扣 452 · 用最少数量的箭引爆气球](https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/)
 
 **调用**　`segments.emplace_back(r, l)`。把气球看成闭区间，按右端升序。遇到还未被引爆的气球，在它的最右端射箭。
 
@@ -164,7 +164,7 @@ auto [finish, start] = a.front();
 
 电影可以首尾相接，求最多能从头到尾看完几场。
 
-[A13 Movie Festival](A13_活动选择/题目.md)　[题解](A13_活动选择/题解.md) · [C++](A13_活动选择/A13.cpp) · [图解](assets/A13.svg) · [CSES 1629 · Movie Festival](https://cses.fi/problemset/task/1629/)
+[A13 Movie Festival](A13_Movie_Festival/题目.md)　[题解](A13_Movie_Festival/题解.md) · [C++](A13_Movie_Festival/A13.cpp) · [图解](assets/A13.svg) · [CSES 1629 · Movie Festival](https://cses.fi/problemset/task/1629/)
 
 **调用**　`auto [finish, start] : movies、std::sort(movies.begin(), movies.end())`。将结束时刻放到 `first`，默认排序后优先尝试最早散场的电影。时间相接时仍能观看下一场。
 
@@ -193,8 +193,8 @@ auto [finish, start] = a.front();
 
 ## 相邻题型与其他接口
 
-- [A14 二进制矩阵中的最短路径](../P03_queue/queue/A14_迷宫最短路/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../P03_queue/queue/README.md)
-- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
-- [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　把工作按结束时间升序排序，用 `upper_bound` 找兼容前缀，接下当前工作时加上前缀最优报酬。 [lower_bound 与 upper_bound 用法与题型](../P10_algorithm/lower_upper_bound/README.md)
+- [A14 二进制矩阵中的最短路径](../P03_queue/queue/A14_二进制矩阵中的最短路径/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../P03_queue/queue/README.md)
+- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在pair的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
+- [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_规划兼职工作/题目.md)　把工作按结束时间升序排序，用 `upper_bound` 找兼容前缀，接下当前工作时加上前缀最优报酬。 [lower_bound 与 upper_bound 用法与题型](../P10_algorithm/lower_upper_bound/README.md)
 
 [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)

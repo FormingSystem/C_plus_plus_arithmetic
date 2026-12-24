@@ -51,9 +51,9 @@ pq.pop();
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `pq.emplace(cost,v)` | 用参数构造记录后调整堆，无返回值。发现更短距离时插入新记录。 | [A16 【模板】单源最短路径（标准版）](A16_Dijkstra单源最短路/题目.md) · [源码](A16_Dijkstra单源最短路/A16.cpp) |
-| `pq.top()` | 取最小费用记录的常量引用，非空时先复制再 pop。比较当前距离以跳过过期记录。 | [A16 【模板】单源最短路径（标准版）](A16_Dijkstra单源最短路/题目.md) · [源码](A16_Dijkstra单源最短路/A16.cpp) |
-| `ready.push(v)` | 先将所有初始入度为零的任务入堆。之后每删除一条依赖，若后继入度刚降到 0，再将它入堆。push 和 pop 都无返回值。 | [A21 Restricted Permutation](A21_拓扑排序/题目.md) · [源码](A21_拓扑排序/A21.cpp) |
+| `pq.emplace(cost,v)` | 用参数构造记录后调整堆，无返回值。发现更短距离时插入新记录。 | [A16 【模板】单源最短路径（标准版）](A16_单源最短路径（标准版）/题目.md) · [源码](A16_单源最短路径（标准版）/A16.cpp) |
+| `pq.top()` | 取最小费用记录的常量引用，非空时先复制再 pop。比较当前距离以跳过过期记录。 | [A16 【模板】单源最短路径（标准版）](A16_单源最短路径（标准版）/题目.md) · [源码](A16_单源最短路径（标准版）/A16.cpp) |
+| `ready.push(v)` | 先将所有初始入度为零的任务入堆。之后每删除一条依赖，若后继入度刚降到 0，再将它入堆。push 和 pop 都无返回值。 | [A21 Restricted Permutation](A21_Restricted_Permutation/题目.md) · [源码](A21_Restricted_Permutation/A21.cpp) |
 
 ## 题型归纳
 
@@ -64,11 +64,11 @@ pq.pop();
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
 | 基础 | 任选两堆合并，费用等于两堆之和，求最小总费用。 | `heap.top()、heap.pop()、heap.push(a + b)` | [C36 【NOIP 2004 提高组】 合并果子](C36_合并果子/题目.md) · [题解](C36_合并果子/题解.md) |
-| 基础 | 给出初始数组，每次加入一个新值后返回当前第 k 大。 | `best.push(x)、best.pop()、best.top()` | [C37 数据流中的第 K 大元素](C37_数据流第K大/题目.md) · [题解](C37_数据流第K大/题解.md) |
-| 进阶 | 将 k 条升序链表合成一条有序链表，保留全部结点。 | `heap.top()、heap.pop()、heap.push(p->next)` | [C38 合并 K 个升序链表](C38_多路归并/题目.md) · [题解](C38_多路归并/题解.md) |
-| 进阶 | 任务有先后依赖，求字典序最小的合法顺序。 | `ready.top()、ready.push(v)` | [A21 Restricted Permutation](A21_拓扑排序/题目.md) · [题解](A21_拓扑排序/题解.md) |
-| 综合 | 所有点都能从源点 1 到达，求非负权有向图中的单源最短距离。 | `heap.top()、heap.emplace(dist[v], v)` | [A16 【模板】单源最短路径（标准版）](A16_Dijkstra单源最短路/题目.md) · [题解](A16_Dijkstra单源最短路/题解.md) |
-| 综合 | 航线票价为正，一次半价向下取整，求从 1 到 n 的最低总票价。 | `pq.emplace(cost, v, used)、pq.top()` | [M12 Flight Discount](M12_分层最短路与半价券/题目.md) · [题解](M12_分层最短路与半价券/题解.md) |
+| 基础 | 给出初始数组，每次加入一个新值后返回当前第 k 大。 | `best.push(x)、best.pop()、best.top()` | [C37 数据流中的第 K 大元素](C37_数据流中的第K大元素/题目.md) · [题解](C37_数据流中的第K大元素/题解.md) |
+| 进阶 | 将 k 条升序链表合成一条有序链表，保留全部结点。 | `heap.top()、heap.pop()、heap.push(p->next)` | [C38 合并 K 个升序链表](C38_合并K个升序链表/题目.md) · [题解](C38_合并K个升序链表/题解.md) |
+| 进阶 | 任务有先后依赖，求字典序最小的合法顺序。 | `ready.top()、ready.push(v)` | [A21 Restricted Permutation](A21_Restricted_Permutation/题目.md) · [题解](A21_Restricted_Permutation/题解.md) |
+| 综合 | 所有点都能从源点 1 到达，求非负权有向图中的单源最短距离。 | `heap.top()、heap.emplace(dist[v], v)` | [A16 【模板】单源最短路径（标准版）](A16_单源最短路径（标准版）/题目.md) · [题解](A16_单源最短路径（标准版）/题解.md) |
+| 综合 | 航线票价为正，一次半价向下取整，求从 1 到 n 的最低总票价。 | `pq.emplace(cost, v, used)、pq.top()` | [M12 Flight Discount](M12_Flight_Discount/题目.md) · [题解](M12_Flight_Discount/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C36`，替换末尾题号即可换题。
 
@@ -101,7 +101,7 @@ pq.pop();
 
 给出初始数组，每次加入一个新值后返回当前第 k 大。
 
-[C37 数据流中的第 K 大元素](C37_数据流第K大/题目.md)　[题解](C37_数据流第K大/题解.md) · [C++](C37_数据流第K大/C37.cpp) · [力扣 703](https://leetcode.cn/problems/kth-largest-element-in-a-stream/)
+[C37 数据流中的第 K 大元素](C37_数据流中的第K大元素/题目.md)　[题解](C37_数据流中的第K大元素/题解.md) · [C++](C37_数据流中的第K大元素/C37.cpp) · [力扣 703](https://leetcode.cn/problems/kth-largest-element-in-a-stream/)
 
 **调用**　`best.push(x)、best.pop()、best.top()`。小根堆最多保留 k 项。构造时可以只有 k−1 个值，第一次 add 后一定有足够的元素。
 
@@ -130,7 +130,7 @@ pq.pop();
 
 将 k 条升序链表合成一条有序链表，保留全部结点。
 
-[C38 合并 K 个升序链表](C38_多路归并/题目.md)　[题解](C38_多路归并/题解.md) · [C++](C38_多路归并/C38.cpp) · [力扣 23](https://leetcode.cn/problems/merge-k-sorted-lists/)
+[C38 合并 K 个升序链表](C38_合并K个升序链表/题目.md)　[题解](C38_合并K个升序链表/题解.md) · [C++](C38_合并K个升序链表/C38.cpp) · [力扣 23](https://leetcode.cn/problems/merge-k-sorted-lists/)
 
 **调用**　`heap.top()、heap.pop()、heap.push(p->next)`。小根堆只存各条链表当前的首结点。弹出最小项后，补入同一条链的后继。
 
@@ -156,7 +156,7 @@ pq.pop();
 
 任务有先后依赖，求字典序最小的合法顺序。
 
-[A21 Restricted Permutation](A21_拓扑排序/题目.md)　[题解](A21_拓扑排序/题解.md) · [C++](A21_拓扑排序/A21.cpp) · [AtCoder ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d?lang=en)
+[A21 Restricted Permutation](A21_Restricted_Permutation/题目.md)　[题解](A21_Restricted_Permutation/题解.md) · [C++](A21_Restricted_Permutation/A21.cpp) · [AtCoder ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d?lang=en)
 
 **调用**　`ready.top()、ready.push(v)`。只把入度为零的点放入小根堆。取出的总数不足n说明存在环。
 
@@ -182,7 +182,7 @@ pq.pop();
 
 所有点都能从源点 1 到达，求非负权有向图中的单源最短距离。
 
-[A16 【模板】单源最短路径（标准版）](A16_Dijkstra单源最短路/题目.md)　[题解](A16_Dijkstra单源最短路/题解.md) · [C++](A16_Dijkstra单源最短路/A16.cpp) · [图解](assets/A16.svg) · [洛谷 P4779](https://www.luogu.com.cn/problem/P4779)
+[A16 【模板】单源最短路径（标准版）](A16_单源最短路径（标准版）/题目.md)　[题解](A16_单源最短路径（标准版）/题解.md) · [C++](A16_单源最短路径（标准版）/A16.cpp) · [图解](assets/A16.svg) · [洛谷 P4779](https://www.luogu.com.cn/problem/P4779)
 
 **调用**　`heap.top()、heap.emplace(dist[v], v)`。费用放在 `pair` 的第一项。弹出记录后先比距离，跳过已经过期的旧值。
 
@@ -214,7 +214,7 @@ pq.pop();
 
 航线票价为正，一次半价向下取整，求从 1 到 n 的最低总票价。
 
-[M12 Flight Discount](M12_分层最短路与半价券/题目.md)　[题解](M12_分层最短路与半价券/题解.md) · [C++](M12_分层最短路与半价券/M12.cpp) · [CSES 1195](https://cses.fi/problemset/task/1195/)
+[M12 Flight Discount](M12_Flight_Discount/题目.md)　[题解](M12_Flight_Discount/题解.md) · [C++](M12_Flight_Discount/M12.cpp) · [CSES 1195](https://cses.fi/problemset/task/1195/)
 
 **调用**　`pq.emplace(cost, v, used)、pq.top()`。堆中记录费用、城市和用券状态。所有票价为正且终点可达，最优路线一定用券。
 
@@ -236,15 +236,15 @@ pq.pop();
 
 ## 原题复验 · 堆顶的值能否直接作为答案
 
-[A16](A16_Dijkstra单源最短路/题目.md) 的样例 1 中，旧记录 `(8,2)` 仍会被弹出。此时能否据此把顶点 2 的答案写为 8？
+[A16](A16_单源最短路径（标准版）/题目.md) 的样例 1 中，旧记录 `(8,2)` 仍会被弹出。此时能否据此把顶点 2 的答案写为 8？
 
-**核对**　不能，当前 `dist[2]` 已经是 3，先跳过过期记录。再看 [C37](C37_数据流第K大/题目.md) 的样例 1，两个 4 都在有效范围内，重复值仍应分别保留。
+**核对**　不能，当前 `dist[2]` 已经是 3，先跳过过期记录。再看 [C37](C37_数据流中的第K大元素/题目.md) 的样例 1，两个 4 都在有效范围内，重复值仍应分别保留。
 
 ## 相邻题型与其他接口
 
-- [C51 Room Allocation](../../P12_tuple/C51_最少会议室与编号分配/题目.md)　用三元组排事件，用最小堆取空闲房号。同一天先分配房间，再处理离店。
+- [C51 Room Allocation](../../P12_tuple/C51_Room_Allocation/题目.md)　用三元组排事件，用最小堆取空闲房号。同一天先分配房间，再处理离店。
 
-- [A22 【模板】最小生成树](../../P12_tuple/A22_Kruskal最小生成树/题目.md)　把费用放在三元组首位，排序后用并查集拒绝形成环的边。 [tuple 用法与题型](../../P12_tuple/README.md)
-- [A14 二进制矩阵中的最短路径](../queue/A14_迷宫最短路/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../queue/README.md)
+- [A22 【模板】最小生成树](../../P12_tuple/A22_最小生成树/题目.md)　把费用放在三元组首位，排序后用并查集拒绝形成环的边。 [tuple 用法与题型](../../P12_tuple/README.md)
+- [A14 二进制矩阵中的最短路径](../queue/A14_二进制矩阵中的最短路径/题目.md)　坐标入队时写距离。先把队首坐标拷贝出来，再弹出。 [queue 用法与题型](../queue/README.md)
 
 [05 栈、队列与堆](../../周末算法备考/01_标准库/05_栈队列与堆.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)

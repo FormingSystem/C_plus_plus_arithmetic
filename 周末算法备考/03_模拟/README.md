@@ -10,28 +10,28 @@
 
 | 题目与原题 | 作答目标 | 分值 | 建议用时 |
 |---|---|---:|---:|
-| [M01 第一个出现两次的字母](../../P06_set/set/M01_首次重复签到/题目.md) · [力扣 2351](https://leetcode.cn/problems/first-letter-to-appear-twice/) | 找出最先第二次出现的小写字母。 | 15 | 10 分钟 |
-| [M02 将区间分为最少组数](../../P05_map/map/M02_扫描线与同时在场人数/题目.md) · [力扣 2406](https://leetcode.cn/problems/divide-intervals-into-minimum-number-of-groups/) | 闭区间分组，同组区间不能共享端点，求最少组数。 | 20 | 15 分钟 |
-| [M03 逛画展](../../P05_map/map/M03_至少K种的最短区间/题目.md) · [洛谷 P1638](https://www.luogu.com.cn/problem/P1638) | 求包含全部画家的最短连续画段，同长取最左。 | 30 | 22 分钟 |
-| [M04 网格中的最短路径](../../P03_queue/queue/M04_一次破墙的分层BFS/题目.md) · [力扣 1293](https://leetcode.cn/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | 网格中最多消除 k 个障碍，四向走到终点至少需要几步？ | 35 | 30 分钟 |
+| [M01 第一个出现两次的字母](../../P06_set/set/M01_第一个出现两次的字母/题目.md) · [力扣 2351](https://leetcode.cn/problems/first-letter-to-appear-twice/) | 找出最先第二次出现的小写字母。 | 15 | 10 分钟 |
+| [M02 将区间分为最少组数](../../P05_map/map/M02_将区间分为最少组数/题目.md) · [力扣 2406](https://leetcode.cn/problems/divide-intervals-into-minimum-number-of-groups/) | 闭区间分组，同组区间不能共享端点，求最少组数。 | 20 | 15 分钟 |
+| [M03 逛画展](../../P05_map/map/M03_逛画展/题目.md) · [洛谷 P1638](https://www.luogu.com.cn/problem/P1638) | 求包含全部画家的最短连续画段，同长取最左。 | 30 | 22 分钟 |
+| [M04 网格中的最短路径](../../P03_queue/queue/M04_网格中的最短路径/题目.md) · [力扣 1293](https://leetcode.cn/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | 网格中最多消除 k 个障碍，四向走到终点至少需要几步？ | 35 | 30 分钟 |
 
 ## 卷二 · 90 分钟
 
 | 题目与原题 | 作答目标 | 分值 | 建议用时 |
 |---|---|---:|---:|
-| [M05 最长连续递增序列](../../P15_iostream/M05_最长连续上升段/题目.md) · [力扣 674](https://leetcode.cn/problems/longest-continuous-increasing-subsequence/) | 求数组中最长连续严格递增段的长度。 | 15 | 10 分钟 |
-| [M06 和有限的最长子序列](../../P10_algorithm/lower_upper_bound/M06_最多能买几件/题目.md) · [力扣 2389](https://leetcode.cn/problems/longest-subsequence-with-limited-sum/) | 多次给出和的上限，分别求可选子序列的最大长度。 | 20 | 15 分钟 |
-| [M07 修复公路](../../P11_numeric/M07_最早全线连通/题目.md) · [洛谷 P1111](https://www.luogu.com.cn/problem/P1111) | 公路按时刻修复，求所有村庄最早可以互通的时刻。 | 30 | 22 分钟 |
-| [M08 规划兼职工作](../../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md) · [力扣 1235](https://leetcode.cn/problems/maximum-profit-in-job-scheduling/) | 选择时间不冲突的兼职工作，使总报酬最大。 | 35 | 30 分钟 |
+| [M05 最长连续递增序列](../../P15_iostream/M05_最长连续递增序列/题目.md) · [力扣 674](https://leetcode.cn/problems/longest-continuous-increasing-subsequence/) | 求数组中最长连续严格递增段的长度。 | 15 | 10 分钟 |
+| [M06 和有限的最长子序列](../../P10_algorithm/lower_upper_bound/M06_和有限的最长子序列/题目.md) · [力扣 2389](https://leetcode.cn/problems/longest-subsequence-with-limited-sum/) | 多次给出和的上限，分别求可选子序列的最大长度。 | 20 | 15 分钟 |
+| [M07 修复公路](../../P11_numeric/M07_修复公路/题目.md) · [洛谷 P1111](https://www.luogu.com.cn/problem/P1111) | 公路按时刻修复，求所有村庄最早可以互通的时刻。 | 30 | 22 分钟 |
+| [M08 规划兼职工作](../../P10_algorithm/lower_upper_bound/M08_规划兼职工作/题目.md) · [力扣 1235](https://leetcode.cn/problems/maximum-profit-in-job-scheduling/) | 选择时间不冲突的兼职工作，使总报酬最大。 | 35 | 30 分钟 |
 
 ## 专业挑战卷 · 120 分钟
 
 | 题目与原题 | 作答目标 | 分值 | 建议用时 |
 |---|---|---:|---:|
-| [M09 二维区域和检索 - 矩阵不可变](../../P07_vector/vector/M09_二维前缀和/题目.md) · [力扣 304](https://leetcode.cn/problems/range-sum-query-2d-immutable/) | 矩阵固定，多次询问闭矩形中元素之和。 | 15 | 15 分钟 |
+| [M09 二维区域和检索 - 矩阵不可变](../../P07_vector/vector/M09_二维区域和检索-矩阵不可变/题目.md) · [力扣 304](https://leetcode.cn/problems/range-sum-query-2d-immutable/) | 矩阵固定，多次询问闭矩形中元素之和。 | 15 | 15 分钟 |
 | [M10 滑动窗口中位数](../../P06_set/multiset/M10_滑动窗口中位数/题目.md) · [力扣 480](https://leetcode.cn/problems/sliding-window-median/) | 逐窗报告中位数，偶数窗口取中间两项的平均数。 | 25 | 25 分钟 |
 | [M11 和至少为 K 的最短子数组](../../P03_queue/deque/M11_和至少为K的最短子数组/题目.md) · [力扣 862](https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/) | 有负数，找总和至少为K的最短非空连续段。 | 25 | 30 分钟 |
-| [M12 Flight Discount](../../P03_queue/priority_queue/M12_分层最短路与半价券/题目.md) · [CSES 1195](https://cses.fi/problemset/task/1195/) | 航线票价为正，一次半价向下取整，求从 1 到 n 的最低总票价。 | 35 | 35 分钟 |
+| [M12 Flight Discount](../../P03_queue/priority_queue/M12_Flight_Discount/题目.md) · [CSES 1195](https://cses.fi/problemset/task/1195/) | 航线票价为正，一次半价向下取整，求从 1 到 n 的最低总票价。 | 35 | 35 分钟 |
 
 ## 计时与交卷
 
@@ -63,9 +63,9 @@
 
 在 [总目录](../README.md) 所在的文件夹打开终端，运行 `python 自测.py M10 我的答案.cpp`，把题号和源文件路径换成自己的。脚本会调用 g++ 编译这份代码，再逐组核对输出。省略源文件参数时测试的是本册的参考程序。
 
-- 卷一　[M01](../../P06_set/set/M01_首次重复签到/题解.md) · [M02](../../P05_map/map/M02_扫描线与同时在场人数/题解.md) · [M03](../../P05_map/map/M03_至少K种的最短区间/题解.md) · [M04](../../P03_queue/queue/M04_一次破墙的分层BFS/题解.md)
-- 卷二　[M05](../../P15_iostream/M05_最长连续上升段/题解.md) · [M06](../../P10_algorithm/lower_upper_bound/M06_最多能买几件/题解.md) · [M07](../../P11_numeric/M07_最早全线连通/题解.md) · [M08](../../P10_algorithm/lower_upper_bound/M08_带权区间调度/题解.md)
-- 专业挑战卷　[M09](../../P07_vector/vector/M09_二维前缀和/题解.md) · [M10](../../P06_set/multiset/M10_滑动窗口中位数/题解.md) · [M11](../../P03_queue/deque/M11_和至少为K的最短子数组/题解.md) · [M12](../../P03_queue/priority_queue/M12_分层最短路与半价券/题解.md)
+- 卷一　[M01](../../P06_set/set/M01_第一个出现两次的字母/题解.md) · [M02](../../P05_map/map/M02_将区间分为最少组数/题解.md) · [M03](../../P05_map/map/M03_逛画展/题解.md) · [M04](../../P03_queue/queue/M04_网格中的最短路径/题解.md)
+- 卷二　[M05](../../P15_iostream/M05_最长连续递增序列/题解.md) · [M06](../../P10_algorithm/lower_upper_bound/M06_和有限的最长子序列/题解.md) · [M07](../../P11_numeric/M07_修复公路/题解.md) · [M08](../../P10_algorithm/lower_upper_bound/M08_规划兼职工作/题解.md)
+- 专业挑战卷　[M09](../../P07_vector/vector/M09_二维区域和检索-矩阵不可变/题解.md) · [M10](../../P06_set/multiset/M10_滑动窗口中位数/题解.md) · [M11](../../P03_queue/deque/M11_和至少为K的最短子数组/题解.md) · [M12](../../P03_queue/priority_queue/M12_Flight_Discount/题解.md)
 
 | 题号 | 用时和得分 | 最小失败输入 | 预期与实际 | 哪一步首次有差异 | 隔天重写结果 |
 |---|---|---|---|---|---|

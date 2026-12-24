@@ -8,7 +8,7 @@
 >
 > [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
 >
-> 继续练　[C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [A26 kmp算法](A26_KMP重叠匹配/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/)
+> 继续练　[C18 旋转字符串](C18_旋转字符串/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [A26 kmp算法](A26_kmp算法/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/)
 
 ## 第0章 主题定位：为什么算法考试一定要会 `string`
 
@@ -550,15 +550,15 @@
 
 | 复习主题 | 配套题 | 先想清楚的问题 |
 |---|---|---|
-| 分词与计数 | [A01 最常见的单词](../P02_cctype/A01_字符清洗与分词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) | 标点何时结束单词，禁用词何时排除？ |
-| 旋转与查找 | [C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) | 为什么拼接前必须判断两串等长？ |
-| 字符分类 | [C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) | 数字也参与回文比较吗？ |
+| 分词与计数 | [A01 最常见的单词](../P02_cctype/A01_最常见的单词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) | 标点何时结束单词，禁用词何时排除？ |
+| 旋转与查找 | [C18 旋转字符串](C18_旋转字符串/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) | 为什么拼接前必须判断两串等长？ |
+| 字符分类 | [C19 验证回文串](../P02_cctype/C19_验证回文串/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) | 数字也参与回文比较吗？ |
 | 双指针 | [A08 无重复字符的最长子串](../P08_array/A08_无重复字符的最长子串/题目.md) · [力扣 3](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 重复字符已经离开窗口，左端还要移动吗？ |
 | 滑动窗口 | [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) | 同一字母需要两次，第一次出现时还缺几个？ |
-| 异位词 | [C21 有效的字母异位词](../P08_array/C21_有效异位词/题目.md) · [力扣 242](https://leetcode.cn/problems/valid-anagram/) | 交换两个字母会改变频次吗？ |
-| 固定窗口 | [C22 找到字符串中所有字母异位词](../P08_array/C22_找出全部异位词起点/题目.md) · [力扣 438](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 窗口向右移动时哪两个计数要改？ |
-| KMP | [A26 kmp算法](A26_KMP重叠匹配/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) | 模板串在前，命中后怎样保留可能重叠的后缀？ |
-| 字典树 | [A27 【模板】字典树 / Trie](../P08_array/A27_Trie前缀计数/题目.md) · [洛谷 P8306](https://www.luogu.com.cn/problem/P8306) | 重复插入和大小写会怎样影响前缀计数？ |
+| 异位词 | [C21 有效的字母异位词](../P08_array/C21_有效的字母异位词/题目.md) · [力扣 242](https://leetcode.cn/problems/valid-anagram/) | 交换两个字母会改变频次吗？ |
+| 固定窗口 | [C22 找到字符串中所有字母异位词](../P08_array/C22_找到字符串中所有字母异位词/题目.md) · [力扣 438](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 窗口向右移动时哪两个计数要改？ |
+| KMP | [A26 kmp算法](A26_kmp算法/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) | 模板串在前，命中后怎样保留可能重叠的后缀？ |
+| 字典树 | [A27 【模板】字典树 / Trie](../P08_array/A27_字典树_Trie/题目.md) · [洛谷 P8306](https://www.luogu.com.cn/problem/P8306) | 重复插入和大小写会怎样影响前缀计数？ |
 | 动态规划 | [A34 最长公共子序列](../P07_vector/动态规划/A34_最长公共子序列/题目.md) · [力扣 1143](https://leetcode.cn/problems/longest-common-subsequence/) | 允许跳过字符时，前缀表要保留哪些状态？ |
 | 编辑距离 | [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/) | 空串到非空串需要几次操作？ |
 

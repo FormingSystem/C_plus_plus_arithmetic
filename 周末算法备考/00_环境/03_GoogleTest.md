@@ -1,6 +1,6 @@
 # 03 用 GoogleTest 区分算法错误和输入输出错误
 
-[环境目录](README.md) · [备考总览](../README.md) · [上一章 02 从 VS Code 生成程序，核对标准输入输出](02_编译与样例.md) · [回到 C23 题解](../../P05_map/map/C23_和为K的最长子数组/题解.md)
+[环境目录](README.md) · [备考总览](../README.md) · [上一章 02 从 VS Code 生成程序，核对标准输入输出](02_编译与样例.md) · [回到 C23 题解](../../P05_map/map/C23_未排序数组中累加和为给定值的最长子数组长度/题解.md)
 
 先看资源管理器顶部的文件夹名。若仍是 `practice-A04`，用 **文件 → 打开文件夹…** 切回第一章建立的 C23 练习副本 `algo-lab`。确认 `main.cpp` 有 `solve` 函数和 `first.emplace(sum, i);`，`sample.out` 是 `3`。
 

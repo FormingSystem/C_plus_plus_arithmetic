@@ -4,7 +4,7 @@
 >
 > 相邻电影允许首尾相接，求最多能完整观看几场。把结束时间放到 `first`，默认排序后优先试最早结束的电影。
 >
-> [A13 Movie Festival](A13_活动选择/题目.md)　[题解](A13_活动选择/题解.md) · [C++](A13_活动选择/A13.cpp) · [图解](assets/A13.svg)
+> [A13 Movie Festival](A13_Movie_Festival/题目.md)　[题解](A13_Movie_Festival/题解.md) · [C++](A13_Movie_Festival/A13.cpp) · [图解](assets/A13.svg)
 >
 > 继续练　[合并区间](C03_合并区间/题目.md)
 
@@ -115,7 +115,7 @@ void compare_demo() {
 
 > **动手试试**　按结束时间排序后，如何取回开始时间判断冲突？
 >
-> [A13 Movie Festival](A13_活动选择/题目.md)　[题解](A13_活动选择/题解.md) · [C++](A13_活动选择/A13.cpp) · [图解](assets/A13.svg)
+> [A13 Movie Festival](A13_Movie_Festival/题目.md)　[题解](A13_Movie_Festival/题解.md) · [C++](A13_Movie_Festival/A13.cpp) · [图解](assets/A13.svg)
 
 这是在考试中节省时间、提高代码可读性的神器。
 
@@ -142,7 +142,7 @@ void modern_access() {
 
 ### 4.1 等价多米诺骨牌对的数量
 
-[C41 等价多米诺骨牌对的数量](C41_坐标排序去重/题目.md) · [力扣 1128](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/) · [题解](C41_坐标排序去重/题解.md) · [C++](C41_坐标排序去重/C41.cpp)
+[C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md) · [力扣 1128](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/) · [题解](C41_等价多米诺骨牌对的数量/题解.md) · [C++](C41_等价多米诺骨牌对的数量/C41.cpp)
 
 骨牌 `(2,1)` 可以翻转，和 `(1,2)` 属于同一类。先把小数放在第一位，再用 `pair` 的字典序把等价的骨牌排到一起。只做排序不会自动交换一张牌的两端。
 
@@ -180,7 +180,7 @@ public:
 
 > **动手试试**　邻接表和堆都可以存 pair，为什么第一项的含义不同？
 >
-> [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　[题解](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题解.md) · [C++](../P03_queue/priority_queue/A16_Dijkstra单源最短路/A16.cpp) · [图解](../P03_queue/priority_queue/assets/A16.svg)
+> [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　[题解](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题解.md) · [C++](../P03_queue/priority_queue/A16_单源最短路径（标准版）/A16.cpp) · [图解](../P03_queue/priority_queue/assets/A16.svg)
 
 使用 `std::pair<int, int>` 存储 `(终点, 权值)`。顶点数量 n 在运行时才确定时，标准 C++20 可以用外层 `vector` 创建 n 份邻接表，顶点编号为 0 到 n−1。局部数组 `adj[n]` 要求 n 是常量表达式，不能照搬运行时读入的长度。
 

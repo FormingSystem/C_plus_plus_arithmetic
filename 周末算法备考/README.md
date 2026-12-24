@@ -12,22 +12,22 @@
 
 ## 同一组数，什么时候需要保留前缀和的次数？
 
-用同一组数据 `3 -2 2 3` 练 [A05 Static Range Sum Queries](../P07_vector/vector/A05_静态区间和/题目.md) 和 [A07 和为 K 的子数组](../P05_map/map/A07_和为K的子数组/题目.md)。前者给定左右端点，查询第 2 到第 4 项的和，计算 `6−3=3` 即可。后者只给目标和 3，需要找出所有符合条件的非空连续段。你会把哪些信息存下来？
+用同一组数据 `3 -2 2 3` 练 [A05 Static Range Sum Queries](../P07_vector/vector/A05_Static_Range_Sum_Queries/题目.md) 和 [A07 和为 K 的子数组](../P05_map/map/A07_和为K的子数组/题目.md)。前者给定左右端点，查询第 2 到第 4 项的和，计算 `6−3=3` 即可。后者只给目标和 3，需要找出所有符合条件的非空连续段。你会把哪些信息存下来？
 
 | 题目改动 | 应保存的状态 | 先看哪道题 |
 |---|---|---|
-| 多次查询同一数组，区间端点已知 | `vector<long long>` 存前缀和，两次读表相减 | [A05 Static Range Sum Queries](../P07_vector/vector/A05_静态区间和/题目.md) |
+| 多次查询同一数组，区间端点已知 | `vector<long long>` 存前缀和，两次读表相减 | [A05 Static Range Sum Queries](../P07_vector/vector/A05_Static_Range_Sum_Queries/题目.md) |
 | 求和恰为 K 的连续段数 | `map` 记录每个前缀和的出现次数，`find` 查需要的旧值 | [A07 和为 K 的子数组](../P05_map/map/A07_和为K的子数组/题目.md) |
-| 单点加与区间求和交替进行 | 在 `vector` 上实现树状数组，按最低置位更新 | [A23 【模板】树状数组 1](../P07_vector/vector/A23_树状数组/题目.md) |
-| 整段加与区间求和交替进行 | 线段树维护区间和，整段增加时把增量乘以区间长度，记录待下推的增量 | [A24 【模板】线段树 1](../P07_vector/vector/A24_懒标记线段树/题目.md) |
+| 单点加与区间求和交替进行 | 在 `vector` 上实现树状数组，按最低置位更新 | [A23 【模板】树状数组 1](../P07_vector/vector/A23_树状数组1/题目.md) |
+| 整段加与区间求和交替进行 | 线段树维护区间和，整段增加时把增量乘以区间长度，记录待下推的增量 | [A24 【模板】线段树 1](../P07_vector/vector/A24_线段树1/题目.md) |
 
 按第 1 项起算，和为 3 的四段分别为 [1,1]、[1,3]、[2,4]、[4,4]。如果你只存“见过哪些前缀和”，最后一笔就会漏掉一种选择。更多这样的对照放在 [专项总表](02_专项/README.md) 和 [模拟题复盘表，含提示](03_模拟/复盘对照.md)。
 
 ## 只有一个周末，怎么练
 
 - **只剩 2 小时**　先做 [卷一](03_模拟/README.md)，严格计时 90 分钟。把剩下 30 分钟花在第一道没做对的题上，写下最小反例，关掉题解再写一遍。
-- **还有两个晚上**　第一晚 90 分钟练 [A04](../P05_map/map/A04_两数之和/题目.md)、[A07](../P05_map/map/A07_和为K的子数组/题目.md)、[A10](../P11_numeric/A10_二分答案求最低运力/题目.md)、[A12](../P03_queue/deque/A12_滑动窗口最大值/题目.md)。第二晚练 [A14](../P03_queue/queue/A14_迷宫最短路/题目.md)、[A16](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)、[A17](../P07_vector/动态规划/A17_0-1背包/题目.md)、[A19](../P10_algorithm/lower_upper_bound/A19_最长递增子序列/题目.md)。每题先给自己 15 分钟写出能跑的版本，最后半小时复盘。
-- **基础题已经能独立写完**　用 [专业挑战卷](03_模拟/README.md) 连做 120 分钟。复盘后从 [A21](../P03_queue/priority_queue/A21_拓扑排序/题目.md)、[A23](../P07_vector/vector/A23_树状数组/题目.md)、[A26](../P01_string/A26_KMP重叠匹配/题目.md)、[A29](../P07_vector/动态规划/A29_区间DP合并石堆/题目.md)、[A30](../P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md)、[A35](../P07_vector/动态规划/A35_树上最大独立集/题目.md) 里挑两道薄弱题重写。另一套 90 分钟卷留到考前完整计时。
+- **还有两个晚上**　第一晚 90 分钟练 [A04](../P05_map/map/A04_两数之和/题目.md)、[A07](../P05_map/map/A07_和为K的子数组/题目.md)、[A10](../P11_numeric/A10_在D天内送达包裹的能力/题目.md)、[A12](../P03_queue/deque/A12_滑动窗口最大值/题目.md)。第二晚练 [A14](../P03_queue/queue/A14_二进制矩阵中的最短路径/题目.md)、[A16](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)、[A17](../P07_vector/动态规划/A17_Knapsack_1/题目.md)、[A19](../P10_algorithm/lower_upper_bound/A19_最长递增子序列/题目.md)。每题先给自己 15 分钟写出能跑的版本，最后半小时复盘。
+- **基础题已经能独立写完**　用 [专业挑战卷](03_模拟/README.md) 连做 120 分钟。复盘后从 [A21](../P03_queue/priority_queue/A21_Restricted_Permutation/题目.md)、[A23](../P07_vector/vector/A23_树状数组1/题目.md)、[A26](../P01_string/A26_kmp算法/题目.md)、[A29](../P07_vector/动态规划/A29_Slimes/题目.md)、[A30](../P07_vector/动态规划/A30_Hamiltonian_Flights/题目.md)、[A35](../P07_vector/动态规划/A35_没有上司的舞会/题目.md) 里挑两道薄弱题重写。另一套 90 分钟卷留到考前完整计时。
 
 ## 忘了接口，按操作回查
 
@@ -35,13 +35,13 @@
 
 | 我现在需要做什么 | 标准库与常用接口 | 连起来练 |
 |---|---|---|
-| 整行、空行、多组、直到 EOF，处理大数 | [01 输入与数值](01_标准库/01_输入输出与数值.md) · `cin`、`ignore`、`getline`、`istringstream` | [A05](../P07_vector/vector/A05_静态区间和/题目.md) |
-| 建表、初始化、保留下标、存图 | [02 序列与记录](01_标准库/02_数组与序列.md) · `vector`、`span`、`erase`、`pair`、`tuple` | [A08](../P08_array/A08_无重复字符的最长子串/题目.md) · [A25](../P03_queue/queue/A25_最近公共祖先/题目.md) |
-| 清洗文本、截取字段、判断字符 | [03 字符与字符串](01_标准库/03_字符串与字符.md) · `starts_with`、`ends_with`、`find`、`substr` | [A01](../P02_cctype/A01_字符清洗与分词/题目.md) · [A26](../P01_string/A26_KMP重叠匹配/题目.md) |
-| 计数、去重、查前驱、单删重复项 | [04 映射与集合](01_标准库/04_映射与集合.md) · `map`、`set`、`contains`、`find` | [A03](../P05_map/map/A03_有序频数统计/题目.md) · [A04](../P05_map/map/A04_两数之和/题目.md) |
-| 保留待处理项、按层或按代价取出 | [05 栈、队列与堆](01_标准库/05_栈队列与堆.md) · `stack`、`queue`、`deque`、`priority_queue` | [A11](../P09_stack/A11_每日温度/题目.md) · [A36](../P03_queue/deque/A36_反向道路与0-1最短路/题目.md) |
-| 排序、二分、离散化、累加与过滤 | [06 排序、二分与数值算法](01_标准库/06_排序与常用算法.md) · `ranges::sort`、`ranges::unique`、`ranges::lower_bound`、`midpoint` | [A09](../P10_algorithm/lower_upper_bound/A09_有序区间计数/题目.md) · [A33](../P10_algorithm/sort/A33_归并统计逆序对/题目.md) |
-| 集合状态、部分排序、枚举、周期、LRU | [07 排列、链表、位集合与动态规划](01_标准库/07_位运算与进阶工具.md) · `popcount`、`countr_zero`、`bitset`、`list::splice` | [A20](../P07_vector/vector/A20_组合回溯/题目.md) · [A30](../P07_vector/动态规划/A30_状压DP与哈密顿路径/题目.md) |
+| 整行、空行、多组、直到 EOF，处理大数 | [01 输入与数值](01_标准库/01_输入输出与数值.md) · `cin`、`ignore`、`getline`、`istringstream` | [A05](../P07_vector/vector/A05_Static_Range_Sum_Queries/题目.md) |
+| 建表、初始化、保留下标、存图 | [02 序列与记录](01_标准库/02_数组与序列.md) · `vector`、`span`、`erase`、`pair`、`tuple` | [A08](../P08_array/A08_无重复字符的最长子串/题目.md) · [A25](../P03_queue/queue/A25_最近公共祖先（LCA）/题目.md) |
+| 清洗文本、截取字段、判断字符 | [03 字符与字符串](01_标准库/03_字符串与字符.md) · `starts_with`、`ends_with`、`find`、`substr` | [A01](../P02_cctype/A01_最常见的单词/题目.md) · [A26](../P01_string/A26_kmp算法/题目.md) |
+| 计数、去重、查前驱、单删重复项 | [04 映射与集合](01_标准库/04_映射与集合.md) · `map`、`set`、`contains`、`find` | [A03](../P05_map/map/A03_合并表记录/题目.md) · [A04](../P05_map/map/A04_两数之和/题目.md) |
+| 保留待处理项、按层或按代价取出 | [05 栈、队列与堆](01_标准库/05_栈队列与堆.md) · `stack`、`queue`、`deque`、`priority_queue` | [A11](../P09_stack/A11_每日温度/题目.md) · [A36](../P03_queue/deque/A36_到达角落需要移除障碍物的最小数目/题目.md) |
+| 排序、二分、离散化、累加与过滤 | [06 排序、二分与数值算法](01_标准库/06_排序与常用算法.md) · `ranges::sort`、`ranges::unique`、`ranges::lower_bound`、`midpoint` | [A09](../P10_algorithm/lower_upper_bound/A09_整数域二分/题目.md) · [A33](../P10_algorithm/sort/A33_逆序对/题目.md) |
+| 集合状态、部分排序、枚举、周期、LRU | [07 排列、链表、位集合与动态规划](01_标准库/07_位运算与进阶工具.md) · `popcount`、`countr_zero`、`bitset`、`list::splice` | [A20](../P07_vector/vector/A20_组合/题目.md) · [A30](../P07_vector/动态规划/A30_Hamiltonian_Flights/题目.md) |
 
 ## 四组原题对照
 
@@ -49,10 +49,10 @@
 
 | 第一题 | 第二题 | 读题时要分清什么 |
 |---|---|---|
-| [C61 A+B(1)](../P15_iostream/C61_读到文件结束的两数之和/题目.md) · [牛客 5657/A](https://ac.nowcoder.com/acm/contest/5657/A) | [C62 A+B(7)](../P15_iostream/C62_逐行求和/题目.md) · [牛客 5657/G](https://ac.nowcoder.com/acm/contest/5657/G) | 一组恰好两个数，还是一整行？ |
+| [C61 A+B(1)](../P15_iostream/C61_A+B（1）/题目.md) · [牛客 5657/A](https://ac.nowcoder.com/acm/contest/5657/A) | [C62 A+B(7)](../P15_iostream/C62_A+B（7）/题目.md) · [牛客 5657/G](https://ac.nowcoder.com/acm/contest/5657/G) | 一组恰好两个数，还是一整行？ |
 | [A04 两数之和](../P05_map/map/A04_两数之和/题目.md) · [力扣 1](https://leetcode.cn/problems/two-sum/) | [A07 和为 K 的子数组](../P05_map/map/A07_和为K的子数组/题目.md) · [力扣 560](https://leetcode.cn/problems/subarray-sum-equals-k/) | 要返回两个下标，还是连续段的数量？哈希表的值该存什么？ |
-| [M02 将区间分为最少组数](../P05_map/map/M02_扫描线与同时在场人数/题目.md) · [力扣 2406](https://leetcode.cn/problems/divide-intervals-into-minimum-number-of-groups/) | [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md) · [力扣 1235](https://leetcode.cn/problems/maximum-profit-in-job-scheduling/) | 端点相等的两个区间能否放在一起？前者共享端点会冲突，后者可以在同一时刻交接。 |
-| [A14 二进制矩阵中的最短路径](../P03_queue/queue/A14_迷宫最短路/题目.md) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/) | [M04 网格中的最短路径](../P03_queue/queue/M04_一次破墙的分层BFS/题目.md) · [力扣 1293](https://leetcode.cn/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | 前者允许斜走且计入起点，后者只走四个方向。消除障碍的剩余次数如何进入状态？ |
+| [M02 将区间分为最少组数](../P05_map/map/M02_将区间分为最少组数/题目.md) · [力扣 2406](https://leetcode.cn/problems/divide-intervals-into-minimum-number-of-groups/) | [M08 规划兼职工作](../P10_algorithm/lower_upper_bound/M08_规划兼职工作/题目.md) · [力扣 1235](https://leetcode.cn/problems/maximum-profit-in-job-scheduling/) | 端点相等的两个区间能否放在一起？前者共享端点会冲突，后者可以在同一时刻交接。 |
+| [A14 二进制矩阵中的最短路径](../P03_queue/queue/A14_二进制矩阵中的最短路径/题目.md) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/) | [M04 网格中的最短路径](../P03_queue/queue/M04_网格中的最短路径/题目.md) · [力扣 1293](https://leetcode.cn/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | 前者允许斜走且计入起点，后者只走四个方向。消除障碍的剩余次数如何进入状态？ |
 
 ## 用自己的程序自测
 

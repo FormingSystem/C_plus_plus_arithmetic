@@ -49,8 +49,8 @@ for (int c = 4; c >= 2; --c) {
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `dp[c]` | 倒序枚举容量，可读到上一轮的较小容量。同一件装备不会用两次。 | [A17 Knapsack 1](A17_0-1背包/题目.md) · [源码](A17_0-1背包/A17.cpp) |
-| `std::min(a,b)` | 金额正序允许重复选。取原值和前驱加一的较小者。本题 `inf=x+1`，不可达前驱加一是 `x+2`，不会改进答案。若用 `INT_MAX` 表示不可达，必须先判断再加一。 | [A18 零钱兑换](A18_完全背包与零钱兑换/题目.md) · [源码](A18_完全背包与零钱兑换/A18.cpp) |
+| `dp[c]` | 倒序枚举容量，可读到上一轮的较小容量。同一件装备不会用两次。 | [A17 Knapsack 1](A17_Knapsack_1/题目.md) · [源码](A17_Knapsack_1/A17.cpp) |
+| `std::min(a,b)` | 金额正序允许重复选。取原值和前驱加一的较小者。本题 `inf=x+1`，不可达前驱加一是 `x+2`，不会改进答案。若用 `INT_MAX` 表示不可达，必须先判断再加一。 | [A18 零钱兑换](A18_零钱兑换/题目.md) · [源码](A18_零钱兑换/A18.cpp) |
 | `dp[j]` | 覆盖前先保存正上方的旧值，供下一列作为左上角。只需要一行空间。 | [A34 最长公共子序列](A34_最长公共子序列/题目.md) · [源码](A34_最长公共子序列/A34.cpp) |
 
 ## 题型归纳
@@ -62,14 +62,14 @@ for (int c = 4; c >= 2; --c) {
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
 | 基础 | 每次上 1 级或 2 级，求恰好到顶的走法数。 | `std::vector<int> ways(n + 1, 0)` | [C45 爬楼梯](C45_爬楼梯/题目.md) · [题解](C45_爬楼梯/题解.md) |
-| 基础 | 非负网格中只向右或向下走，求包含起终点的最小路径和。 | `std::min(dp[j], dp[j - 1])` | [C46 最小路径和](C46_网格最小路径和/题目.md) · [题解](C46_网格最小路径和/题解.md) |
-| 基础 | 从三角形顶端走到底部，每次二选一，求最小路径和。 | `std::min(dp[j], dp[j + 1])` | [C47 三角形最小路径和](C47_数字三角形/题目.md) · [题解](C47_数字三角形/题解.md) |
-| 进阶 | 每件物品最多取一次，在不超重的前提下让价值最高。 | `std::max(dp[c], dp[c - w] + v)` | [A17 Knapsack 1](A17_0-1背包/题目.md) · [题解](A17_0-1背包/题解.md) |
-| 进阶 | 硬币数量不限，求恰好付款所需的最少枚数。 | `std::min(dp[amount], dp[amount - coin] + 1)` | [A18 零钱兑换](A18_完全背包与零钱兑换/题目.md) · [题解](A18_完全背包与零钱兑换/题解.md) |
+| 基础 | 非负网格中只向右或向下走，求包含起终点的最小路径和。 | `std::min(dp[j], dp[j - 1])` | [C46 最小路径和](C46_最小路径和/题目.md) · [题解](C46_最小路径和/题解.md) |
+| 基础 | 从三角形顶端走到底部，每次二选一，求最小路径和。 | `std::min(dp[j], dp[j + 1])` | [C47 三角形最小路径和](C47_三角形最小路径和/题目.md) · [题解](C47_三角形最小路径和/题解.md) |
+| 进阶 | 每件物品最多取一次，在不超重的前提下让价值最高。 | `std::max(dp[c], dp[c - w] + v)` | [A17 Knapsack 1](A17_Knapsack_1/题目.md) · [题解](A17_Knapsack_1/题解.md) |
+| 进阶 | 硬币数量不限，求恰好付款所需的最少枚数。 | `std::min(dp[amount], dp[amount - coin] + 1)` | [A18 零钱兑换](A18_零钱兑换/题目.md) · [题解](A18_零钱兑换/题解.md) |
 | 进阶 | 允许删去任意字符，求两串中能保持相同顺序的最长长度。 | `s.swap(t)、std::max(above, dp[j - 1])` | [A34 最长公共子序列](A34_最长公共子序列/题目.md) · [题解](A34_最长公共子序列/题解.md) |
-| 综合 | 每次合并相邻两只史莱姆，求最终只剩一只的最小总费用。 | `min(best, dp[l][k] + dp[k + 1][r] + total)` | [A29 Slimes](A29_区间DP合并石堆/题目.md) · [题解](A29_区间DP合并石堆/题解.md) |
-| 综合 | 直接上下级不能同时参加舞会，求最大快乐指数总和。 | `order.rbegin()、std::max(take[u], skip[u])` | [A35 没有上司的舞会](A35_树上最大独立集/题目.md) · [题解](A35_树上最大独立集/题解.md) |
-| 综合 | 从城市 1 飞到 n，每座城市恰好访问一次，求航线方案数。 | `dp[mask * n + u]、std::countr_zero(unused)` | [A30 Hamiltonian Flights](A30_状压DP与哈密顿路径/题目.md) · [题解](A30_状压DP与哈密顿路径/题解.md) |
+| 综合 | 每次合并相邻两只史莱姆，求最终只剩一只的最小总费用。 | `min(best, dp[l][k] + dp[k + 1][r] + total)` | [A29 Slimes](A29_Slimes/题目.md) · [题解](A29_Slimes/题解.md) |
+| 综合 | 直接上下级不能同时参加舞会，求最大快乐指数总和。 | `order.rbegin()、std::max(take[u], skip[u])` | [A35 没有上司的舞会](A35_没有上司的舞会/题目.md) · [题解](A35_没有上司的舞会/题解.md) |
+| 综合 | 从城市 1 飞到 n，每座城市恰好访问一次，求航线方案数。 | `dp[mask * n + u]、std::countr_zero(unused)` | [A30 Hamiltonian Flights](A30_Hamiltonian_Flights/题目.md) · [题解](A30_Hamiltonian_Flights/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C45`，替换末尾题号即可换题。
 
@@ -99,7 +99,7 @@ for (int c = 4; c >= 2; --c) {
 
 非负网格中只向右或向下走，求包含起终点的最小路径和。
 
-[C46 最小路径和](C46_网格最小路径和/题目.md) · [力扣 64](https://leetcode.cn/problems/minimum-path-sum/) · [题解](C46_网格最小路径和/题解.md) · [C++](C46_网格最小路径和/C46.cpp)
+[C46 最小路径和](C46_最小路径和/题目.md) · [力扣 64](https://leetcode.cn/problems/minimum-path-sum/) · [题解](C46_最小路径和/题解.md) · [C++](C46_最小路径和/C46.cpp)
 
 **调用**　`std::min(dp[j], dp[j - 1])`。首行只能从左边来，首列只能从上面来。其余格子取上方与左方的较小和，再加当前值。
 
@@ -122,7 +122,7 @@ for (int c = 4; c >= 2; --c) {
 
 从三角形顶端走到底部，每次二选一，求最小路径和。
 
-[C47 三角形最小路径和](C47_数字三角形/题目.md) · [力扣 120](https://leetcode.cn/problems/triangle/) · [题解](C47_数字三角形/题解.md) · [C++](C47_数字三角形/C47.cpp)
+[C47 三角形最小路径和](C47_三角形最小路径和/题目.md) · [力扣 120](https://leetcode.cn/problems/triangle/) · [题解](C47_三角形最小路径和/题解.md) · [C++](C47_三角形最小路径和/C47.cpp)
 
 **调用**　`std::min(dp[j], dp[j + 1])`。先复制底行。上一行的第 j 项只能接下方第 j 或 j+1 项，取较小值再加本项。
 
@@ -148,7 +148,7 @@ for (int c = 4; c >= 2; --c) {
 
 每件物品最多取一次，在不超重的前提下让价值最高。
 
-[A17 Knapsack 1](A17_0-1背包/题目.md) · [AtCoder DP D](https://atcoder.jp/contests/dp/tasks/dp_d?lang=en) · [题解](A17_0-1背包/题解.md) · [C++](A17_0-1背包/A17.cpp) · [图解](assets/A17.svg)
+[A17 Knapsack 1](A17_Knapsack_1/题目.md) · [AtCoder DP D](https://atcoder.jp/contests/dp/tasks/dp_d?lang=en) · [题解](A17_Knapsack_1/题解.md) · [C++](A17_Knapsack_1/A17.cpp) · [图解](assets/A17.svg)
 
 **调用**　`std::max(dp[c], dp[c - w] + v)`。容量倒序更新，读取的较小容量仍是上一轮的结果。
 
@@ -171,7 +171,7 @@ for (int c = 4; c >= 2; --c) {
 
 硬币数量不限，求恰好付款所需的最少枚数。
 
-[A18 零钱兑换](A18_完全背包与零钱兑换/题目.md) · [力扣 322](https://leetcode.cn/problems/coin-change/) · [题解](A18_完全背包与零钱兑换/题解.md) · [C++](A18_完全背包与零钱兑换/A18.cpp)
+[A18 零钱兑换](A18_零钱兑换/题目.md) · [力扣 322](https://leetcode.cn/problems/coin-change/) · [题解](A18_零钱兑换/题解.md) · [C++](A18_零钱兑换/A18.cpp)
 
 **调用**　`std::min(dp[amount], dp[amount - coin] + 1)`。金额正序更新，允许读到本轮已有的解。只有零金额初始可达。
 
@@ -215,7 +215,7 @@ ace
 
 每次合并相邻两只史莱姆，求最终只剩一只的最小总费用。
 
-[A29 Slimes](A29_区间DP合并石堆/题目.md) · [AtCoder DP N](https://atcoder.jp/contests/dp/tasks/dp_n?lang=en) · [题解](A29_区间DP合并石堆/题解.md) · [C++](A29_区间DP合并石堆/A29.cpp)
+[A29 Slimes](A29_Slimes/题目.md) · [AtCoder DP N](https://atcoder.jp/contests/dp/tasks/dp_n?lang=en) · [题解](A29_Slimes/题解.md) · [C++](A29_Slimes/A29.cpp)
 
 **调用**　`min(best, dp[l][k] + dp[k + 1][r] + total)`。按区间长度从短到长填表，枚举最后一次合并的分界。
 
@@ -236,7 +236,7 @@ ace
 
 直接上下级不能同时参加舞会，求最大快乐指数总和。
 
-[A35 没有上司的舞会](A35_树上最大独立集/题目.md) · [洛谷 P1352](https://www.luogu.com.cn/problem/P1352) · [题解](A35_树上最大独立集/题解.md) · [C++](A35_树上最大独立集/A35.cpp)
+[A35 没有上司的舞会](A35_没有上司的舞会/题目.md) · [洛谷 P1352](https://www.luogu.com.cn/problem/P1352) · [题解](A35_没有上司的舞会/题解.md) · [C++](A35_没有上司的舞会/A35.cpp)
 
 **调用**　`order.rbegin()、std::max(take[u], skip[u])`。把直接上下级关系连成树。逆序先计算所有子树，再决定邀请当前职员或不邀请的最优结果。
 
@@ -265,7 +265,7 @@ ace
 
 从城市 1 飞到 n，每座城市恰好访问一次，求航线方案数。
 
-[A30 Hamiltonian Flights](A30_状压DP与哈密顿路径/题目.md) · [CSES 1690](https://cses.fi/problemset/task/1690/) · [题解](A30_状压DP与哈密顿路径/题解.md) · [C++](A30_状压DP与哈密顿路径/A30.cpp)
+[A30 Hamiltonian Flights](A30_Hamiltonian_Flights/题目.md) · [CSES 1690](https://cses.fi/problemset/task/1690/) · [题解](A30_Hamiltonian_Flights/题解.md) · [C++](A30_Hamiltonian_Flights/A30.cpp)
 
 **调用**　`dp[mask * n + u]、std::countr_zero(unused)`。用访问集合和当前城市作下标。枚举可直达且未访问的城市，只有其他城市都到过后才能进入终点。
 
@@ -289,7 +289,7 @@ ace
 
 ## 相邻题型与其他接口
 
-- [M08 规划兼职工作](../../P10_algorithm/lower_upper_bound/M08_带权区间调度/题目.md)　从 [A17 Knapsack 1](A17_0-1背包/题目.md) 的选与不选出发。二分确定哪些工作能在当前工作前结束，DP 比较选它和不选它的最高总收益。
+- [M08 规划兼职工作](../../P10_algorithm/lower_upper_bound/M08_规划兼职工作/题目.md)　从 [A17 Knapsack 1](A17_Knapsack_1/题目.md) 的选与不选出发。二分确定哪些工作能在当前工作前结束，DP 比较选它和不选它的最高总收益。
 - [正则表达式匹配专题](../../Dynamic_Programming/大纲.md)　用两个前缀长度定义状态，另练空串和重复匹配。该专题使用平台函数接口。
 
 - [C15 分割等和子集](../../P14_bitset/C15_分割等和子集/题目.md)　第0位表示空选。将旧状态左移本项重量并取或，每个位置只能用一次。 [bitset 用法与题型](../../P14_bitset/README.md)

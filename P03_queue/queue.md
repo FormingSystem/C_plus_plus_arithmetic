@@ -4,9 +4,9 @@
 >
 > 每步可以走向相邻的八个方向。到终点最少要经过多少格？起点长度为 1，坐标入队时写长度。先把队首坐标拷贝出来，再弹出。
 >
-> [A14 二进制矩阵中的最短路径](queue/A14_迷宫最短路/题目.md)　[题解](queue/A14_迷宫最短路/题解.md) · [C++](queue/A14_迷宫最短路/A14.cpp) · [图解](queue/assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
+> [A14 二进制矩阵中的最短路径](queue/A14_二进制矩阵中的最短路径/题目.md)　[题解](queue/A14_二进制矩阵中的最短路径/题解.md) · [C++](queue/A14_二进制矩阵中的最短路径/A14.cpp) · [图解](queue/assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
 >
-> 继续练　[岛屿数量](queue/C07_岛屿数量/题目.md) · [腐烂的橘子](queue/C08_腐烂的橘子/题目.md) · [判断二分图](queue/C09_二分图判定/题目.md) · [Tree Diameter](queue/C12_树的直径/题目.md) · [【模板】最近公共祖先（LCA）](queue/A25_最近公共祖先/题目.md) · [网格中的最短路径](queue/M04_一次破墙的分层BFS/题目.md)
+> 继续练　[岛屿数量](queue/C07_岛屿数量/题目.md) · [腐烂的橘子](queue/C08_腐烂的橘子/题目.md) · [判断二分图](queue/C09_判断二分图/题目.md) · [Tree Diameter](queue/C12_Tree_Diameter/题目.md) · [【模板】最近公共祖先（LCA）](queue/A25_最近公共祖先（LCA）/题目.md) · [网格中的最短路径](queue/M04_网格中的最短路径/题目.md)
 
 `std::queue`（队列）是管理“公平竞争”与“顺序处理”的核心容器。它在 **广度优先搜索 (BFS)**、**层序遍历**以及**任务缓冲区**设计中起着至关重要的作用。
 
@@ -97,7 +97,7 @@ void queue_back_access() {
 
 > **动手试试**　从哪个时刻开始，邻居就不应该再次入队？
 >
-> [A14 二进制矩阵中的最短路径](queue/A14_迷宫最短路/题目.md)　[题解](queue/A14_迷宫最短路/题解.md) · [C++](queue/A14_迷宫最短路/A14.cpp) · [图解](queue/assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
+> [A14 二进制矩阵中的最短路径](queue/A14_二进制矩阵中的最短路径/题目.md)　[题解](queue/A14_二进制矩阵中的最短路径/题解.md) · [C++](queue/A14_二进制矩阵中的最短路径/A14.cpp) · [图解](queue/assets/A14.svg) · [力扣 1091](https://leetcode.cn/problems/shortest-path-in-binary-matrix/)
 
 下面的无权图 BFS 模板接收邻接表。顶点从 0 开始编号，起点和邻居均为有效编号。`adj[u]` 直接列出顶点 u 的邻居，例如 `{1,3}` 表示可以从 u 到达 1 和 3。若手中是 0/1 邻接矩阵，应当先检查每列的值，再把值为 1 的列号当作邻居。
 
@@ -160,4 +160,4 @@ void clear_queue(std::queue<int>& q) {
 1. **[ ] `pop()` 不返回值：** 永远记住 `val = q.pop()` 是语法错误。必须先 `val = q.front()` 再 `q.pop()`。
 2. **[ ] 空队列访问**　调用 `front()`、`back()` 或 `pop()` 的前提是队列非空。若前面的逻辑未保证这一点，先用 `empty()` 检查。
 3. **[ ] 遍历**　`queue` 不提供迭代器。若需保留队列，可以遍历它的副本，或直接用 `deque` 管理元素。
-4. **[ ] BFS 状态标记**　无权图中，第一次入队就标记能保证每个顶点最多入队一次。若两个顶点都指向同一个未标记的邻居，延后标记可能让它重复入队。使用邻接表并在入队时标记，时间为 O(V+E)。若边权有 0 和 1，首次发现的距离还可能被改进，见 [A36](deque/A36_反向道路与0-1最短路/题解.md)。
+4. **[ ] BFS 状态标记**　无权图中，第一次入队就标记能保证每个顶点最多入队一次。若两个顶点都指向同一个未标记的邻居，延后标记可能让它重复入队。使用邻接表并在入队时标记，时间为 O(V+E)。若边权有 0 和 1，首次发现的距离还可能被改进，见 [A36](deque/A36_到达角落需要移除障碍物的最小数目/题解.md)。

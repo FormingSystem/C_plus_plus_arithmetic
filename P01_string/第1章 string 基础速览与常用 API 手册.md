@@ -8,7 +8,7 @@
 >
 > [C05 最小覆盖子串](C05_最小覆盖子串/题目.md) · [力扣 76](https://leetcode.cn/problems/minimum-window-substring/) · [题解](C05_最小覆盖子串/题解.md) · [C++](C05_最小覆盖子串/C05.cpp) · [图解](assets/C05.svg)
 >
-> 继续练　[C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [A26 kmp算法](A26_KMP重叠匹配/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/)
+> 继续练　[C18 旋转字符串](C18_旋转字符串/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [A26 kmp算法](A26_kmp算法/题目.md) · [牛客 NC149](https://www.nowcoder.com/practice/bb1615c381cc4237919d1aa448083bcc) · [C06 编辑距离](C06_编辑距离/题目.md) · [力扣 72](https://leetcode.cn/problems/edit-distance/)
 
 **本章目录**
 
@@ -495,7 +495,7 @@ public:
 
 当 `right == k-1` 时刚好读满第一个窗口，不能提前访问 `s[right-k]`。把 `k` 设为串长，整个循环只在最后一次更新答案。用 `"xyz"` 和 `k=1` 检查全无元音时能否返回 0。每轮最多在五个元音中查两次，总时间 O(n)，除传入的字符串外只需 O(1) 空间。
 
-要练习记录**每种字符**的次数，可对照 [C22 找到字符串中所有字母异位词](../P08_array/C22_找出全部异位词起点/题目.md) · [力扣 438](https://leetcode.cn/problems/find-all-anagrams-in-a-string/)。该题要求所有字母的次数都与模式串相等，只记录总数就无法区分 `aab` 和 `abb`。
+要练习记录**每种字符**的次数，可对照 [C22 找到字符串中所有字母异位词](../P08_array/C22_找到字符串中所有字母异位词/题目.md) · [力扣 438](https://leetcode.cn/problems/find-all-anagrams-in-a-string/)。该题要求所有字母的次数都与模式串相等，只记录总数就无法区分 `aab` 和 `abb`。
 
 ------
 
@@ -1123,7 +1123,7 @@ int main() {
 }
 ```
 
-C++20 的 `std::erase` 返回删除的数量，原串的大小随之改变。程序输出 `4 abcd`。若换成 `"abc"`，输出 `0 abc`。对照 [C43 移除元素](../P07_vector/vector/C43_原地删除指定值/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/)，平台要求返回剩余元素个数，若使用 `std::erase` 应再读取 `size()`。
+C++20 的 `std::erase` 返回删除的数量，原串的大小随之改变。程序输出 `4 abcd`。若换成 `"abc"`，输出 `0 abc`。对照 [C43 移除元素](../P07_vector/vector/C43_移除元素/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/)，平台要求返回剩余元素个数，若使用 `std::erase` 应再读取 `size()`。
 
 ##### 写法四　先用 `std::remove` 移动字符，再删除尾段
 
@@ -1922,7 +1922,7 @@ s.find(target) == string::npos
 
 #### 1.6.2.8 接口实验　`find` 能否跨过原串末尾
 
-在 `"abc"` 中找不到 `"ca"`。[C18 旋转字符串](C18_字符串旋转判定/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) 要判断等长目标能否由旋转得到，先比较长度，再在 `s+s` 中查找。例如 `"cab"` 是 `"abcabc"` 从下标 2 开始的连续子串。下方函数仅演示一次普通查找。
+在 `"abc"` 中找不到 `"ca"`。[C18 旋转字符串](C18_旋转字符串/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) 要判断等长目标能否由旋转得到，先比较长度，再在 `s+s` 中查找。例如 `"cab"` 是 `"abcabc"` 从下标 2 开始的连续子串。下方函数仅演示一次普通查找。
 
 ```cpp
 #include <iostream>
@@ -2459,7 +2459,7 @@ for (int i = (int)s.size() - 1; i >= 0; --i) {
 
 > **动手试试**　从 `baa` 开始反复调用 `next_permutation` 会漏掉哪些排列？先排序后再收录当前串，为什么能够避免遗漏？
 >
-> [C16 套餐内商品的排列顺序](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题目.md) · [力扣 LCR 157](https://leetcode.cn/problems/zi-fu-chuan-de-pai-lie-lcof/) · [题解](../P10_algorithm/next_permutation/C16_含重复字符的全排列/题解.md) · [C++](../P10_algorithm/next_permutation/C16_含重复字符的全排列/C16.cpp) · [图解](../P10_algorithm/next_permutation/assets/C16.svg)
+> [C16 套餐内商品的排列顺序](../P10_algorithm/next_permutation/C16_套餐内商品的排列顺序/题目.md) · [力扣 LCR 157](https://leetcode.cn/problems/zi-fu-chuan-de-pai-lie-lcof/) · [题解](../P10_algorithm/next_permutation/C16_套餐内商品的排列顺序/题解.md) · [C++](../P10_algorithm/next_permutation/C16_套餐内商品的排列顺序/C16.cpp) · [图解](../P10_algorithm/next_permutation/assets/C16.svg)
 
 这一节开始把 `string` 当作“字符序列容器”看待。
 既然它支持迭代器，那么很多 `<algorithm>` 里的算法都能直接用于 `string`。
@@ -2509,7 +2509,7 @@ int main()
 
 #### 1.8.1.4 接口实验　比较原串与反转副本
 
-下面逐字节比较。[C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 先忽略非字母数字字符并统一大小写，再比较反转副本。两种操作在 `"Aa"` 上会得到不同的结果。
+下面逐字节比较。[C19 验证回文串](../P02_cctype/C19_验证回文串/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 先忽略非字母数字字符并统一大小写，再比较反转副本。两种操作在 `"Aa"` 上会得到不同的结果。
 
 ```cpp
 #include <algorithm>
@@ -2584,7 +2584,7 @@ int main()
 
 #### 1.8.2.4 用排序判断字母异位词
 
-[C21 有效的字母异位词](../P08_array/C21_有效异位词/题目.md) · [力扣 242](https://leetcode.cn/problems/valid-anagram/) 给出两个非空小写英文字母串，判断能否通过重排使它们相同。下面的 `is_anagram` 用本地调用演示排序，平台方法为 `isAnagram`。
+[C21 有效的字母异位词](../P08_array/C21_有效的字母异位词/题目.md) · [力扣 242](https://leetcode.cn/problems/valid-anagram/) 给出两个非空小写英文字母串，判断能否通过重排使它们相同。下面的 `is_anagram` 用本地调用演示排序，平台方法为 `isAnagram`。
 
 ```cpp
 #include <algorithm>
@@ -2842,7 +2842,7 @@ int main()
 
 > **动手试试**　段落 `Red,red! Blue red blue.` 禁用 `red`。怎样让标点结束单词、统一大小写，并选出剩余的最高频词 `blue`？
 >
-> [A01 最常见的单词](../P02_cctype/A01_字符清洗与分词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) · [题解](../P02_cctype/A01_字符清洗与分词/题解.md) · [C++](../P02_cctype/A01_字符清洗与分词/A01.cpp) · [图解](../P02_cctype/assets/A01.svg)
+> [A01 最常见的单词](../P02_cctype/A01_最常见的单词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/) · [题解](../P02_cctype/A01_最常见的单词/题解.md) · [C++](../P02_cctype/A01_最常见的单词/A01.cpp) · [图解](../P02_cctype/assets/A01.svg)
 
 这一节不是 `string` 成员函数，但在字符串题里极其高频。
 很多题目都会涉及：
@@ -2934,7 +2934,7 @@ isalnum(ch)
 
 #### 1.9.3.2 接口实验　提取字母数字并转小写
 
-下面的拼接适用于 [C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 的预处理。对于 [A01 最常见的单词](../P02_cctype/A01_字符清洗与分词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/)，分隔符应触发一次单词结算，不能把 `Red,red` 拼成 `redred`。
+下面的拼接适用于 [C19 验证回文串](../P02_cctype/C19_验证回文串/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 的预处理。对于 [A01 最常见的单词](../P02_cctype/A01_最常见的单词/题目.md) · [力扣 819](https://leetcode.cn/problems/most-common-word/)，分隔符应触发一次单词结算，不能把 `Red,red` 拼成 `redred`。
 
 ```cpp
 #include <cctype>
@@ -3052,7 +3052,7 @@ tolower((unsigned char)ch)
 
 #### 1.9.6.2 验证回文串
 
-[C19 验证回文串](../P02_cctype/C19_忽略标点的回文/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 允许可打印 ASCII 字符，仅比较字母和数字，忽略字母大小写。平台方法 `isPalindrome` 返回布尔值。下面的本地函数展示双指针写法。
+[C19 验证回文串](../P02_cctype/C19_验证回文串/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) 允许可打印 ASCII 字符，仅比较字母和数字，忽略字母大小写。平台方法 `isPalindrome` 返回布尔值。下面的本地函数展示双指针写法。
 
 ```cpp
 #include <cctype>

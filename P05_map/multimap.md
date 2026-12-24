@@ -4,7 +4,7 @@
 >
 > 对每个词的副本排序，用排序结果作键、原词作值，逐条插入。`equal_range` 给出同键记录的半开区间。两个相同的词也必须保留两次。
 >
-> [C13 字母异位词分组](multimap/C13_一键多条报名记录/题目.md)　[题解](multimap/C13_一键多条报名记录/题解.md) · [C++](multimap/C13_一键多条报名记录/C13.cpp) · [图解](multimap/assets/C13.svg)
+> [C13 字母异位词分组](multimap/C13_字母异位词分组/题目.md)　[题解](multimap/C13_字母异位词分组/题解.md) · [C++](multimap/C13_字母异位词分组/C13.cpp) · [图解](multimap/assets/C13.svg)
 
 针对 `std::multimap` 的复习，我们将从底层红黑树的变体逻辑、键值对的区间管理以及在算法竞赛中的“一对多”映射场景进行深度拆解。
 
@@ -102,7 +102,7 @@ void erase_strategy_demo()
 
 > **动手试试**　`arc、car、arc` 共用哪个键？为什么不能用一个字符串覆盖旧值？
 >
-> [C13 字母异位词分组](multimap/C13_一键多条报名记录/题目.md)　[题解](multimap/C13_一键多条报名记录/题解.md) · [C++](multimap/C13_一键多条报名记录/C13.cpp) · [图解](multimap/assets/C13.svg)
+> [C13 字母异位词分组](multimap/C13_字母异位词分组/题目.md)　[题解](multimap/C13_字母异位词分组/题解.md) · [C++](multimap/C13_字母异位词分组/C13.cpp) · [图解](multimap/assets/C13.svg)
 
 这是 `multimap` 最精华的接口。
 

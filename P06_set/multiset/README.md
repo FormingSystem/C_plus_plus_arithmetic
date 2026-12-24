@@ -22,7 +22,7 @@ int main() {
 
 **程序输出**　`1`
 
-打印 `1`。第一个超预算的数是 8，退一格取得一个 3。若全部超预算，迭代器已经是开头，不可再向前走。对应练习是 [C29 Concert Tickets](C29_音乐会售票/题目.md)。
+打印 `1`。第一个超预算的数是 8，退一格取得一个 3。若全部超预算，迭代器已经是开头，不可再向前走。对应练习是 [C29 Concert Tickets](C29_Concert_Tickets/题目.md)。
 
 ## 窗口滑出一个 8，另一个还能保留吗？
 
@@ -43,16 +43,16 @@ int largest = *scores.rbegin();
 
 | 调用或表达式 | 操作与边界 | 对照原题 |
 |---|---|---|
-| `tickets.upper_bound(budget)` | 查到的第一个严格超预算位置若为 begin()，就没有前驱。否则退一步并只删一张票。 | [C29 Concert Tickets](C29_音乐会售票/题目.md) · [源码](C29_音乐会售票/C29.cpp) |
-| `values.lower_bound(x - valueDiff)` | 窗口保留下标距离合格的旧项。查第一个不小于下界的值，检查它是否仍在上界内。 | [C30 存在重复元素 III](C30_动态最近邻/题目.md) · [源码](C30_动态最近邻/C30.cpp) |
+| `tickets.upper_bound(budget)` | 查到的第一个严格超预算位置若为 begin()，就没有前驱。否则退一步并只删一张票。 | [C29 Concert Tickets](C29_Concert_Tickets/题目.md) · [源码](C29_Concert_Tickets/C29.cpp) |
+| `values.lower_bound(x - valueDiff)` | 窗口保留下标距离合格的旧项。查第一个不小于下界的值，检查它是否仍在上界内。 | [C30 存在重复元素 III](C30_存在重复元素III/题目.md) · [源码](C30_存在重复元素III/C30.cpp) |
 | `low.erase(it)` | 两半大小相等时取两端平均值。先转浮点数再加，避免 int 相加溢出。 | [M10 滑动窗口中位数](M10_滑动窗口中位数/题目.md) · [源码](M10_滑动窗口中位数/M10.cpp) |
 
 ## 题型归纳
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 按预算拿走不超预算的最贵一张票。 | `tickets.upper_bound(budget)、tickets.erase(it)` | [C29 Concert Tickets](C29_音乐会售票/题目.md) · [题解](C29_音乐会售票/题解.md) |
-| 进阶 | 能否找到同时满足下标差和值差上限的一对元素？ | `values.lower_bound(x - valueDiff)、values.erase(values.find(nums[i - indexDiff]))` | [C30 存在重复元素 III](C30_动态最近邻/题目.md) · [题解](C30_动态最近邻/题解.md) |
+| 基础 | 按预算拿走不超预算的最贵一张票。 | `tickets.upper_bound(budget)、tickets.erase(it)` | [C29 Concert Tickets](C29_Concert_Tickets/题目.md) · [题解](C29_Concert_Tickets/题解.md) |
+| 进阶 | 能否找到同时满足下标差和值差上限的一对元素？ | `values.lower_bound(x - valueDiff)、values.erase(values.find(nums[i - indexDiff]))` | [C30 存在重复元素 III](C30_存在重复元素III/题目.md) · [题解](C30_存在重复元素III/题解.md) |
 | 综合 | 逐窗报告中位数，偶数窗口取中间两项的平均数。 | `low.erase(it)、*low.rbegin()、*high.begin()` | [M10 滑动窗口中位数](M10_滑动窗口中位数/题目.md) · [题解](M10_滑动窗口中位数/题解.md) |
 
 **练习方法**　先点原题确认平台的参数约定。用下方输入手算，写完后再打开题解。要做本地对拍，可在仓库根目录执行 `python 周末算法备考/自测.py C29`，替换题号即可换题。
@@ -63,7 +63,7 @@ int largest = *scores.rbegin();
 
 按预算拿走不超预算的最贵一张票。
 
-[C29 Concert Tickets](C29_音乐会售票/题目.md) · [CSES 1091](https://cses.fi/problemset/task/1091/) · [题解](C29_音乐会售票/题解.md) · [C++](C29_音乐会售票/C29.cpp)
+[C29 Concert Tickets](C29_Concert_Tickets/题目.md) · [CSES 1091](https://cses.fi/problemset/task/1091/) · [题解](C29_Concert_Tickets/题解.md) · [C++](C29_Concert_Tickets/C29.cpp)
 
 **调用**　`tickets.upper_bound(budget)、tickets.erase(it)`。查到的第一个严格超预算位置若为 begin()，就没有前驱。否则退一步并只删一张票。
 
@@ -91,7 +91,7 @@ int largest = *scores.rbegin();
 
 能否找到同时满足下标差和值差上限的一对元素？
 
-[C30 存在重复元素 III](C30_动态最近邻/题目.md) · [力扣 220](https://leetcode.cn/problems/contains-duplicate-iii/) · [题解](C30_动态最近邻/题解.md) · [C++](C30_动态最近邻/C30.cpp)
+[C30 存在重复元素 III](C30_存在重复元素III/题目.md) · [力扣 220](https://leetcode.cn/problems/contains-duplicate-iii/) · [题解](C30_存在重复元素III/题解.md) · [C++](C30_存在重复元素III/C30.cpp)
 
 **调用**　`values.lower_bound(x - valueDiff)、values.erase(values.find(nums[i - indexDiff]))`。窗口保留下标距离合格的旧项。查第一个不小于下界的值，检查它是否仍在上界内。
 
@@ -133,7 +133,7 @@ YES
 
 ## 相邻题型与其他接口
 
-- [M02 将区间分为最少组数](../../P05_map/map/M02_扫描线与同时在场人数/题目.md)　闭区间分组，同组区间不能共享端点，求最少组数。 在 r+1 才释放区间。最大覆盖数是组数下界，按左端点放置可以达到这个下界。
-- [C27 两个数组的交集](../set/C27_集合交集去重/题目.md)　返回两个数组中都出现过的值，每个值只保留一次。 第一张表只查存在性，第二张表负责去重。平台接受任意顺序，本地按升序输出。
+- [M02 将区间分为最少组数](../../P05_map/map/M02_将区间分为最少组数/题目.md)　闭区间分组，同组区间不能共享端点，求最少组数。 在 r+1 才释放区间。最大覆盖数是组数下界，按左端点放置可以达到这个下界。
+- [C27 两个数组的交集](../set/C27_两个数组的交集/题目.md)　返回两个数组中都出现过的值，每个值只保留一次。 第一张表只查存在性，第二张表负责去重。平台接受任意顺序，本地按升序输出。
 
 [04 映射与集合](../../周末算法备考/01_标准库/04_映射与集合.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)

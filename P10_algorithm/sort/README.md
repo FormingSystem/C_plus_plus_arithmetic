@@ -22,7 +22,7 @@ int main() {
 
 **程序输出**　`1 3 3`
 
-打印 `1 3 3`。`sort` 原地重排，不会顺便删除重复项。从这一点出发，再看后面的去重操作。对应练习是 [C52 明明的随机数](C52_排序去重/题目.md)。
+打印 `1 3 3`。`sort` 原地重排，不会顺便删除重复项。从这一点出发，再看后面的去重操作。对应练习是 [C52 明明的随机数](C52_明明的随机数/题目.md)。
 
 ## 排序能保留相同元素原来的次序吗？
 
@@ -47,9 +47,9 @@ a.erase(tail.begin(), tail.end());
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::ranges::sort(a,cmp)` | 原地重排整个数组，返回 `a.end()`。只有严格排在前面才让 cmp 返回真。 | [A02 Guidebook](A02_多关键字排名/题目.md) · [源码](A02_多关键字排名/A02.cpp) |
-| `std::ranges::unique(a)` | 返回待删除的尾段。只合并相邻的重复值，容器长度不变。 | [C52 明明的随机数](C52_排序去重/题目.md) · [源码](C52_排序去重/C52.cpp) |
-| `std::copy(first,last,out)` | 复制到足够大的目标区间，返回写入末尾的下一位置。归并时把临时结果写回原区间。 | [A33 逆序对](A33_归并统计逆序对/题目.md) · [源码](A33_归并统计逆序对/A33.cpp) |
+| `std::ranges::sort(a,cmp)` | 原地重排整个数组，返回 `a.end()`。只有严格排在前面才让 cmp 返回真。 | [A02 Guidebook](A02_Guidebook/题目.md) · [源码](A02_Guidebook/A02.cpp) |
+| `std::ranges::unique(a)` | 返回待删除的尾段。只合并相邻的重复值，容器长度不变。 | [C52 明明的随机数](C52_明明的随机数/题目.md) · [源码](C52_明明的随机数/C52.cpp) |
+| `std::copy(first,last,out)` | 复制到足够大的目标区间，返回写入末尾的下一位置。归并时把临时结果写回原区间。 | [A33 逆序对](A33_逆序对/题目.md) · [源码](A33_逆序对/A33.cpp) |
 
 ## 题型归纳
 
@@ -59,11 +59,11 @@ a.erase(tail.begin(), tail.end());
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 将随机整数去重，按升序逐行输出。 | `std::ranges::sort(a)、std::ranges::unique(a)` | [C52 明明的随机数](C52_排序去重/题目.md) · [题解](C52_排序去重/题解.md) |
-| 基础 | 餐厅先按城市名字典序升序，同城再按评分降序，输出原编号。 | `std::ranges::sort(a, ahead)` | [A02 Guidebook](A02_多关键字排名/题目.md) · [题解](A02_多关键字排名/题解.md) |
-| 进阶 | 每条船至多坐两人且有总重量上限，求运走所有人最少需要几条船。 | `std::sort(a.begin(), a.end())` | [C64 救生艇](C64_救生艇最少数量/题目.md) · [题解](C64_救生艇最少数量/题解.md) |
+| 基础 | 将随机整数去重，按升序逐行输出。 | `std::ranges::sort(a)、std::ranges::unique(a)` | [C52 明明的随机数](C52_明明的随机数/题目.md) · [题解](C52_明明的随机数/题解.md) |
+| 基础 | 餐厅先按城市名字典序升序，同城再按评分降序，输出原编号。 | `std::ranges::sort(a, ahead)` | [A02 Guidebook](A02_Guidebook/题目.md) · [题解](A02_Guidebook/题解.md) |
+| 进阶 | 每条船至多坐两人且有总重量上限，求运走所有人最少需要几条船。 | `std::sort(a.begin(), a.end())` | [C64 救生艇](C64_救生艇/题目.md) · [题解](C64_救生艇/题解.md) |
 | 进阶 | 返回所有不同的零和三元组，三个下标必须互不相同。 | `std::sort(a.begin(), a.end())` | [A32 三数之和](A32_三数之和/题目.md) · [题解](A32_三数之和/题解.md) |
-| 综合 | 统计原来在前且值更大的下标对。 | `std::copy(tmp.begin() + l, tmp.begin() + r, a.begin() + l)` | [A33 逆序对](A33_归并统计逆序对/题目.md) · [题解](A33_归并统计逆序对/题解.md) |
+| 综合 | 统计原来在前且值更大的下标对。 | `std::copy(tmp.begin() + l, tmp.begin() + r, a.begin() + l)` | [A33 逆序对](A33_逆序对/题目.md) · [题解](A33_逆序对/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C52`，替换末尾题号即可换题。
 
@@ -73,7 +73,7 @@ a.erase(tail.begin(), tail.end());
 
 将随机整数去重，按升序逐行输出。
 
-[C52 明明的随机数](C52_排序去重/题目.md)　[题解](C52_排序去重/题解.md) · [C++](C52_排序去重/C52.cpp) · [牛客 HJ3 · 明明的随机数](https://www.nowcoder.com/practice/3245215fffb84b7b81285493eae92ff0)
+[C52 明明的随机数](C52_明明的随机数/题目.md)　[题解](C52_明明的随机数/题解.md) · [C++](C52_明明的随机数/C52.cpp) · [牛客 HJ3 · 明明的随机数](https://www.nowcoder.com/practice/3245215fffb84b7b81285493eae92ff0)
 
 **调用**　`std::ranges::sort(a)、std::ranges::unique(a)`。先排序让同值相邻，压缩后用 `a.erase(tail.begin(), tail.end())` 删掉返回的尾段。
 
@@ -103,7 +103,7 @@ a.erase(tail.begin(), tail.end());
 
 餐厅先按城市名字典序升序，同城再按评分降序，输出原编号。
 
-[A02 Guidebook](A02_多关键字排名/题目.md)　[题解](A02_多关键字排名/题解.md) · [C++](A02_多关键字排名/A02.cpp) · [图解](assets/A02.svg) · [AtCoder ABC128 B · Guidebook](https://atcoder.jp/contests/abc128/tasks/abc128_b)
+[A02 Guidebook](A02_Guidebook/题目.md)　[题解](A02_Guidebook/题解.md) · [C++](A02_Guidebook/A02.cpp) · [图解](assets/A02.svg) · [AtCoder ABC128 B · Guidebook](https://atcoder.jp/contests/abc128/tasks/abc128_b)
 
 **调用**　`std::ranges::sort(a, ahead)`。先比较城市字符串，城市相同才比较评分。保留读入时的编号，排序后按新顺序逐行输出原编号。
 
@@ -141,7 +141,7 @@ kyoto 91
 
 每条船至多坐两人且有总重量上限，求运走所有人最少需要几条船。
 
-[C64 救生艇](C64_救生艇最少数量/题目.md)　[题解](C64_救生艇最少数量/题解.md) · [C++](C64_救生艇最少数量/C64.cpp) · [力扣 881 · 救生艇](https://leetcode.cn/problems/boats-to-save-people/)
+[C64 救生艇](C64_救生艇/题目.md)　[题解](C64_救生艇/题解.md) · [C++](C64_救生艇/C64.cpp) · [力扣 881 · 救生艇](https://leetcode.cn/problems/boats-to-save-people/)
 
 **调用**　`std::sort(a.begin(), a.end())`。要判断最重的人能否和别人同船，先把最轻候选放到能随时读取的位置。
 
@@ -190,7 +190,7 @@ kyoto 91
 
 统计原来在前且值更大的下标对。
 
-[A33 逆序对](A33_归并统计逆序对/题目.md)　[题解](A33_归并统计逆序对/题解.md) · [C++](A33_归并统计逆序对/A33.cpp) · [洛谷 P1908 · 逆序对](https://www.luogu.com.cn/problem/P1908)
+[A33 逆序对](A33_逆序对/题目.md)　[题解](A33_逆序对/题解.md) · [C++](A33_逆序对/A33.cpp) · [洛谷 P1908 · 逆序对](https://www.luogu.com.cn/problem/P1908)
 
 **调用**　`std::copy(tmp.begin() + l, tmp.begin() + r, a.begin() + l)`。相等时先取左项。右项严格更小时，增加左段剩余的元素数。用 `copy` 把结果写回。
 
@@ -210,8 +210,8 @@ kyoto 91
 ## 相邻题型与其他接口
 
 - [C03 合并区间](../../P04_pair/C03_合并区间/题目.md)　用左端作为第一项。遇到重叠时只扩张右端，包含关系不能缩短结果。 [pair 用法与题型](../../P04_pair/README.md)
-- [A13 Movie Festival](../../P04_pair/A13_活动选择/题目.md)　把结束时间放到 `first`，默认排序后优先试最早结束的电影。 [pair 用法与题型](../../P04_pair/README.md)
-- [A22 【模板】最小生成树](../../P12_tuple/A22_Kruskal最小生成树/题目.md)　把费用放在三元组首位，排序后用并查集拒绝形成环的边。 [tuple 用法与题型](../../P12_tuple/README.md)
-- [C16 套餐内商品的排列顺序](../next_permutation/C16_含重复字符的全排列/题目.md)　从最小排列起步，先收录当前串，再生成后继。`.found` 为假时排列已回到最小。 [next_permutation 用法与题型](../next_permutation/README.md)
+- [A13 Movie Festival](../../P04_pair/A13_Movie_Festival/题目.md)　把结束时间放到 `first`，默认排序后优先试最早结束的电影。 [pair 用法与题型](../../P04_pair/README.md)
+- [A22 【模板】最小生成树](../../P12_tuple/A22_最小生成树/题目.md)　把费用放在三元组首位，排序后用并查集拒绝形成环的边。 [tuple 用法与题型](../../P12_tuple/README.md)
+- [C16 套餐内商品的排列顺序](../next_permutation/C16_套餐内商品的排列顺序/题目.md)　从最小排列起步，先收录当前串，再生成后继。`.found` 为假时排列已回到最小。 [next_permutation 用法与题型](../next_permutation/README.md)
 
 [06 排序、二分与数值算法](../../周末算法备考/01_标准库/06_排序与常用算法.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)

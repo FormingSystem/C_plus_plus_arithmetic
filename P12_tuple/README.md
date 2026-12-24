@@ -21,7 +21,7 @@ int main() {
 
 **程序输出**　`1 7`
 
-前两项分别为总分和语文分的相反数，第三项是编号。总分相同，40 分在 35 分之前，打印 `1 7`。若字段可能取到有符号类型最小值，不要直接取负，写比较器。对应练习是 [C50 【NOIP 2007 普及组】 奖学金](C50_多字段成绩排序/题目.md)。
+前两项分别为总分和语文分的相反数，第三项是编号。总分相同，40 分在 35 分之前，打印 `1 7`。若字段可能取到有符号类型最小值，不要直接取负，写比较器。对应练习是 [C50 【NOIP 2007 普及组】 奖学金](C50_奖学金/题目.md)。
 
 ## 一条边有三个量，怎样让最小报价排在前面？
 
@@ -47,8 +47,8 @@ auto [cost, u, v] = e.front();
 
 | 调用或表达式 | 返回值、状态变化与使用条件 | 应用 |
 |---|---|---|
-| `std::sort(edges.begin(),edges.end())` | 按费用、起点、终点依次升序比较，原地排序且无返回值。 | [A22 【模板】最小生成树](A22_Kruskal最小生成树/题目.md) · [源码](A22_Kruskal最小生成树/A22.cpp) |
-| `auto [w,u,v] = edge` | 扫描时复制三个字段即可。读入时用 `for (auto& [w,u,v] : edges) std::cin >> u >> v >> w;` 写入原元组。去掉 `&` 只会改副本，唯一一条边 `1 2 7` 也存不进去。费用最小也可能成环，还得用并查集检查两端是否已连通。 | [A22 【模板】最小生成树](A22_Kruskal最小生成树/题目.md) · [源码](A22_Kruskal最小生成树/A22.cpp) |
+| `std::sort(edges.begin(),edges.end())` | 按费用、起点、终点依次升序比较，原地排序且无返回值。 | [A22 【模板】最小生成树](A22_最小生成树/题目.md) · [源码](A22_最小生成树/A22.cpp) |
+| `auto [w,u,v] = edge` | 扫描时复制三个字段即可。读入时用 `for (auto& [w,u,v] : edges) std::cin >> u >> v >> w;` 写入原元组。去掉 `&` 只会改副本，唯一一条边 `1 2 7` 也存不进去。费用最小也可能成环，还得用并查集检查两端是否已连通。 | [A22 【模板】最小生成树](A22_最小生成树/题目.md) · [源码](A22_最小生成树/A22.cpp) |
 
 ## 题型归纳
 
@@ -58,9 +58,9 @@ auto [cost, u, v] = e.front();
 
 | 顺序 | 题目要求 | 关键调用 | 题面与答案 |
 |---|---|---|---|
-| 基础 | 按总分、语文成绩、学号排序，只输出前五名的学号和总分。 | `rank.emplace_back(-total, -a, id)` | [C50 【NOIP 2007 普及组】 奖学金](C50_多字段成绩排序/题目.md) · [题解](C50_多字段成绩排序/题解.md) |
-| 进阶 | 入住和离店日均占用房间，给出最少房间数与房间分配。 | `events.emplace_back(start, 0, i)、events.emplace_back(end, 1, i)` | [C51 Room Allocation](C51_最少会议室与编号分配/题目.md) · [题解](C51_最少会议室与编号分配/题解.md) |
-| 综合 | 无向图最小生成树，不连通输出 orz。 | `std::sort(edges.begin(), edges.end())、dsu.unite(u, v)` | [A22 【模板】最小生成树](A22_Kruskal最小生成树/题目.md) · [题解](A22_Kruskal最小生成树/题解.md) |
+| 基础 | 按总分、语文成绩、学号排序，只输出前五名的学号和总分。 | `rank.emplace_back(-total, -a, id)` | [C50 【NOIP 2007 普及组】 奖学金](C50_奖学金/题目.md) · [题解](C50_奖学金/题解.md) |
+| 进阶 | 入住和离店日均占用房间，给出最少房间数与房间分配。 | `events.emplace_back(start, 0, i)、events.emplace_back(end, 1, i)` | [C51 Room Allocation](C51_Room_Allocation/题目.md) · [题解](C51_Room_Allocation/题解.md) |
+| 综合 | 无向图最小生成树，不连通输出 orz。 | `std::sort(edges.begin(), edges.end())、dsu.unite(u, v)` | [A22 【模板】最小生成树](A22_最小生成树/题目.md) · [题解](A22_最小生成树/题解.md) |
 
 **练习方法**　先遮住对应输出手算。只看题面写完程序，再打开题解检查状态变化。仓库根目录运行 `python 周末算法备考/自测.py C50`，替换末尾题号即可换题。
 
@@ -70,7 +70,7 @@ auto [cost, u, v] = e.front();
 
 按总分、语文成绩、学号排序，只输出前五名的学号和总分。
 
-[C50 【NOIP 2007 普及组】 奖学金](C50_多字段成绩排序/题目.md)　[题解](C50_多字段成绩排序/题解.md) · [C++](C50_多字段成绩排序/C50.cpp) · [洛谷 P1093](https://www.luogu.com.cn/problem/P1093)
+[C50 【NOIP 2007 普及组】 奖学金](C50_奖学金/题目.md)　[题解](C50_奖学金/题解.md) · [C++](C50_奖学金/C50.cpp) · [洛谷 P1093](https://www.luogu.com.cn/problem/P1093)
 
 **调用**　`rank.emplace_back(-total, -a, id)`。以输入次序作为学号，把两项降序键取负，按元组的默认升序排序。
 
@@ -104,7 +104,7 @@ auto [cost, u, v] = e.front();
 
 入住和离店日均占用房间，给出最少房间数与房间分配。
 
-[C51 Room Allocation](C51_最少会议室与编号分配/题目.md)　[题解](C51_最少会议室与编号分配/题解.md) · [C++](C51_最少会议室与编号分配/C51.cpp) · [CSES 1164](https://cses.fi/problemset/task/1164/)
+[C51 Room Allocation](C51_Room_Allocation/题目.md)　[题解](C51_Room_Allocation/题解.md) · [C++](C51_Room_Allocation/C51.cpp) · [CSES 1164](https://cses.fi/problemset/task/1164/)
 
 **调用**　`events.emplace_back(start, 0, i)、events.emplace_back(end, 1, i)`。按日期排序，同日先入住再退房。小根堆管理已空出的房号。
 
@@ -133,7 +133,7 @@ auto [cost, u, v] = e.front();
 
 无向图最小生成树，不连通输出 orz。
 
-[A22 【模板】最小生成树](A22_Kruskal最小生成树/题目.md)　[题解](A22_Kruskal最小生成树/题解.md) · [C++](A22_Kruskal最小生成树/A22.cpp) · [图解](assets/A22.svg) · [洛谷 P3366](https://www.luogu.com.cn/problem/P3366)
+[A22 【模板】最小生成树](A22_最小生成树/题目.md)　[题解](A22_最小生成树/题解.md) · [C++](A22_最小生成树/A22.cpp) · [图解](assets/A22.svg) · [洛谷 P3366](https://www.luogu.com.cn/problem/P3366)
 
 **调用**　`std::sort(edges.begin(), edges.end())、dsu.unite(u, v)`。把费用放在三元组首位，排序后用并查集拒绝形成环的边。
 
@@ -163,9 +163,9 @@ auto [cost, u, v] = e.front();
 
 ## 相邻题型与其他接口
 
-- [C38 合并 K 个升序链表](../P03_queue/priority_queue/C38_多路归并/题目.md)　堆内只保留各条链表的当前候选，按结点值比较。取出表头后，后继指针就能定位下一个候选。
+- [C38 合并 K 个升序链表](../P03_queue/priority_queue/C38_合并K个升序链表/题目.md)　堆内只保留各条链表的当前候选，按结点值比较。取出表头后，后继指针就能定位下一个候选。
 
-- [M12 Flight Discount](../P03_queue/priority_queue/M12_分层最短路与半价券/题目.md)　堆里放费用、站点和用券状态。距离表也分两层。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
-- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_Dijkstra单源最短路/题目.md)　费用放在 `pair` 的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
+- [M12 Flight Discount](../P03_queue/priority_queue/M12_Flight_Discount/题目.md)　堆里放费用、站点和用券状态。距离表也分两层。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
+- [A16 【模板】单源最短路径（标准版）](../P03_queue/priority_queue/A16_单源最短路径（标准版）/题目.md)　费用放在 `pair` 的第一项。弹出记录后先比距离，跳过已经过期的旧值。 [priority_queue 用法与题型](../P03_queue/priority_queue/README.md)
 
 [02 序列与记录](../周末算法备考/01_标准库/02_数组与序列.md) · [七章目录](../周末算法备考/01_标准库/README.md) · [按题名找](../周末算法备考/题库.md) · [图论与树](../周末算法备考/图论.md) · [模拟卷](../周末算法备考/03_模拟/README.md) · [仓库首页](../README.md)
