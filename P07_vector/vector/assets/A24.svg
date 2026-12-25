@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="360" viewBox="0 0 740 360" role="img" aria-labelledby="A24t A24d" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+<title id="A24t">A24 · 线段树 · 整段加 3 后，第一次部分查询会做什么？</title>
+<desc id="A24d">根节点区间和由 18 增为 30。下传后左右子段和值依次为 13 和 17，第二次查询取 17。</desc>
+<rect x="1" y="1" width="738" height="358" rx="13" fill="#fff" stroke="#b4c9db"/>
+<rect x="18" y="13" width="65" height="33" rx="5" fill="#163956" stroke="#163956"/>
+<text x="50.5" y="36.5" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">A24</text>
+<text x="98" y="36" text-anchor="start" font-size="20" fill="#203c54" font-weight="700">线段树 · 整段加 3 后，第一次部分查询会做什么？</text>
+<path d="M19 57 L720 57" stroke="#d3e2eb" stroke-width="1.3" fill="none"/>
+<rect x="18" y="77" width="195" height="51" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="115.5" y="108.5" text-anchor="middle" font-size="18" fill="#40596c">原总和 18</text>
+<path d="M220 103 L262 103" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M268 103 l-10.0 -4.0 l-0.0 8.0 Z" fill="#00614f"/>
+<rect x="274" y="77" width="446" height="51" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="497" y="108.5" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">根 [1,4]    和 30，待下传的增量为 3</text>
+<path d="M413 129 L213.7 191.2" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M208 193 l10.7 0.8 l-2.4 -7.6 Z" fill="#00614f"/>
+<path d="M559 129 L559 187" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M559 193 l4.0 -10.0 l-8.0 0.0 Z" fill="#00614f"/>
+<text x="431" y="174" text-anchor="middle" font-size="17" fill="#0b538d" font-weight="700">每段加 2 × 3</text>
+<rect x="27" y="196" width="330" height="44" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="192" y="224" text-anchor="middle" font-size="17" fill="#0b538d" font-weight="700">左段 [1,2]    7 + 6 = 13</text>
+<rect x="383" y="196" width="330" height="44" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="548" y="224" text-anchor="middle" font-size="17" fill="#00614f" font-weight="700">右段 [3,4]    11 + 6 = 17</text>
+<text x="370" y="280" text-anchor="middle" font-size="17" fill="#00614f" font-weight="700">查询 [3,4] 得到 17。根的待传增量清零，根的和仍是 30。</text>
+<rect x="17" y="306" width="706" height="39" rx="6" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="370" y="331.5" text-anchor="middle" font-size="16" fill="#00614f" font-weight="700">再给 [2,3] 每项加 6，数组变为 8、11、16、7。四次查询依次为 14、17、35、42。</text>
+</svg>

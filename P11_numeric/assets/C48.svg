@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="323" viewBox="0 0 744 323" role="img" aria-labelledby="C48t C48d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C48t">C48 · 最左中心下标 · 两侧求和都要排除当前值</title>
+<desc id="C48d">下标 0、1、2 两侧分别为 0 与 27、1 与 20、8 与 17。下标 3 左侧与右侧均为 11。</desc>
+<rect x="1" y="1" width="742" height="321" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C48</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">最左中心下标 · 两侧求和都要排除当前值</text>
+<text x="27" y="81" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">下标</text>
+<text x="173" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">0</text>
+<text x="272" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">1</text>
+<text x="371" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">2</text>
+<text x="470" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">3</text>
+<text x="569" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">4</text>
+<text x="668" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">5</text>
+<text x="27" y="126" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">数组</text>
+<rect x="127" y="102" width="93" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="173.5" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="226" y="102" width="93" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="272.5" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">7</text>
+<rect x="325" y="102" width="93" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="371.5" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">3</text>
+<rect x="424" y="102" width="93" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="470.5" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">6</text>
+<rect x="523" y="102" width="93" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="569.5" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="622" y="102" width="93" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="668.5" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">6</text>
+<path d="M127 148 V161 h291 v-13" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="272.5" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">1 + 7 + 3 = 11</text>
+<path d="M523 148 V161 h192 v-13" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="619.0" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">5 + 6 = 11</text>
+<text x="470" y="183" text-anchor="middle" font-size="16" font-weight="700" fill="#944700">排除 6</text>
+<text x="27" y="235" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">依次比较</text>
+<rect x="183" y="211" width="120" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="243.0" y="235.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">0 ≠ 27</text>
+<rect x="316" y="211" width="120" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="376.0" y="235.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">1 ≠ 20</text>
+<rect x="449" y="211" width="120" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="509.0" y="235.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">8 ≠ 17</text>
+<rect x="582" y="211" width="120" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="642.0" y="235.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">11 = 11</text>
+<rect x="16" y="266" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="293" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">总和为 28。右侧和是 28 − 11 − 6 = 11，首次与左侧相等，返回下标 3。</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="337" viewBox="0 0 744 337" role="img" aria-labelledby="C39t C39d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C39t">C39 · 逆波兰求值 · 先弹出右操作数，再弹出左操作数</title>
+<desc id="C39d">栈底的 8 保留到减法。先计算 −7 除以 2 得 −3，再算 8 减 −3 得 11，最后乘 3 得 33。</desc>
+<defs><marker id="C39b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#15529a"/></marker></defs>
+<rect x="1" y="1" width="742" height="335" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C39</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">逆波兰求值 · 先弹出右操作数，再弹出左操作数</text>
+<text x="84" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">读完 8、−7、2</text>
+<path d="M38 98 V230 H130 V98" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="44" y="190" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="84.0" y="213.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">8</text>
+<rect x="44" y="147" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="84.0" y="170.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">−7</text>
+<rect x="44" y="104" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="84.0" y="127.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<text x="228" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">读到 /</text>
+<path d="M182 98 V230 H274 V98" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="188" y="190" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="228.0" y="213.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">8</text>
+<rect x="188" y="147" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="228.0" y="170.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">−3</text>
+<path d="M140 165 L172 165" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C39b)"/>
+<text x="372" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">读到 −</text>
+<path d="M326 98 V230 H418 V98" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="332" y="190" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372.0" y="213.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">11</text>
+<path d="M284 165 L316 165" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C39b)"/>
+<text x="516" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">压入 3</text>
+<path d="M470 98 V230 H562 V98" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="476" y="190" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="516.0" y="213.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">11</text>
+<rect x="476" y="147" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="516.0" y="170.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<path d="M428 165 L460 165" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C39b)"/>
+<text x="660" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">读到 *</text>
+<path d="M614 98 V230 H706 V98" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="620" y="190" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="660.0" y="213.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">33</text>
+<path d="M572 165 L604 165" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C39b)"/>
+<text x="228" y="261" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">−7 / 2 = −3</text>
+<text x="373" y="261" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8 − (−3) = 11</text>
+<text x="660" y="261" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">11 × 3 = 33</text>
+<rect x="16" y="280" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="307" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">绿色是栈顶。整数除法向零截断，−7 除以 2 得 −3。最终栈中只剩 33。</text>
+</svg>

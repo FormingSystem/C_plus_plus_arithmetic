@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="354" viewBox="0 0 744 354" role="img" aria-labelledby="C57t C57d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C57t">C57 · 按下 Home 后，下一段文字插在哪里？</title>
+<desc id="C57d">第一行先写 ab，再在行首插入 CD，末尾追加 x，最后把 yz 放到行首。第二行得到 ab。</desc>
+<rect x="1" y="1" width="742" height="352" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C57</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">按下 Home 后，下一段文字插在哪里？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="297" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="324" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">第一行输出 yzCDabx。第二行重新从空文本开始，输入 [[a]b]，输出 ab。</text>
+<text x="29" y="117" fill="#173550" font-size="19" font-weight="650" text-anchor="start">ab</text>
+<path d="M86 110 L133 110" stroke="#07569b" stroke-width="2"/>
+<path d="M133 110 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="146.5" y="90.5" width="49" height="39" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="171" y="117" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">a</text>
+<rect x="207.5" y="90.5" width="49" height="39" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="232" y="117" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">b</text>
+<path d="M263 89 L263 131" stroke="#9d4305" stroke-width="3"/>
+<text x="29" y="170" fill="#173550" font-size="19" font-weight="650" text-anchor="start">[CD</text>
+<path d="M86 163 L133 163" stroke="#07569b" stroke-width="2"/>
+<path d="M133 163 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="146.5" y="143.5" width="49" height="39" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="171" y="170" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">C</text>
+<rect x="207.5" y="143.5" width="49" height="39" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="232" y="170" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">D</text>
+<rect x="268.5" y="143.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="293" y="170" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">a</text>
+<rect x="329.5" y="143.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="354" y="170" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">b</text>
+<path d="M263 142 L263 184" stroke="#9d4305" stroke-width="3"/>
+<text x="29" y="223" fill="#173550" font-size="19" font-weight="650" text-anchor="start">]x</text>
+<path d="M86 216 L133 216" stroke="#07569b" stroke-width="2"/>
+<path d="M133 216 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="146.5" y="196.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="171" y="223" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">C</text>
+<rect x="207.5" y="196.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="232" y="223" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">D</text>
+<rect x="268.5" y="196.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="293" y="223" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">a</text>
+<rect x="329.5" y="196.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="354" y="223" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">b</text>
+<rect x="390.5" y="196.5" width="49" height="39" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="415" y="223" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">x</text>
+<path d="M446 195 L446 237" stroke="#9d4305" stroke-width="3"/>
+<text x="29" y="276" fill="#173550" font-size="19" font-weight="650" text-anchor="start">[yz</text>
+<path d="M86 269 L133 269" stroke="#07569b" stroke-width="2"/>
+<path d="M133 269 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="146.5" y="249.5" width="49" height="39" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="171" y="276" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">y</text>
+<rect x="207.5" y="249.5" width="49" height="39" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="232" y="276" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">z</text>
+<rect x="268.5" y="249.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="293" y="276" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">C</text>
+<rect x="329.5" y="249.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="354" y="276" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">D</text>
+<rect x="390.5" y="249.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="415" y="276" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">a</text>
+<rect x="451.5" y="249.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="476" y="276" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">b</text>
+<rect x="512.5" y="249.5" width="49" height="39" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="537" y="276" fill="#455f78" font-size="20" font-weight="500" text-anchor="middle">x</text>
+<path d="M263 248 L263 290" stroke="#9d4305" stroke-width="3"/>
+<text x="28" y="85" fill="#173550" font-size="16" font-weight="600" text-anchor="start">按键</text>
+<text x="145" y="85" fill="#173550" font-size="16" font-weight="600" text-anchor="start">已显示的字符</text>
+<path d="M543 78 L543 94" stroke="#9d4305" stroke-width="3"/>
+<text x="556" y="91" fill="#9d4305" font-size="16" font-weight="600" text-anchor="start">橙线表示光标</text>
+</svg>

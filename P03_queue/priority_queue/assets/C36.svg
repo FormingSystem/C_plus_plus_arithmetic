@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="365" viewBox="0 0 744 365" role="img" aria-labelledby="C36t C36d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C36t">C36 · 合并果子 · 新堆放回候选，每轮取最轻两堆</title>
+<desc id="C36d">四个原始结点 1、2、4、8 依次合成 3、7、15。合并树中三个内部结点的重量相加为 25。</desc>
+<defs><marker id="C36g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker></defs>
+<rect x="1" y="1" width="742" height="363" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C36</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">合并果子 · 新堆放回候选，每轮取最轻两堆</text>
+<text x="25" y="83" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">原始四堆</text>
+<circle cx="197" cy="81" r="21" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="197" y="87" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">1</text>
+<circle cx="292" cy="81" r="21" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="292" y="87" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">2</text>
+<circle cx="384" cy="81" r="21" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="384" y="87" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">4</text>
+<circle cx="524" cy="81" r="21" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="524" y="87" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">8</text>
+<path d="M197 105 L226 133" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C36g)"/>
+<path d="M292 105 L262 133" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C36g)"/>
+<path d="M266 167 L300 197" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C36g)"/>
+<path d="M384 105 L332 195" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C36g)"/>
+<path d="M339 230 L398 255" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C36g)"/>
+<path d="M524 105 L430 249" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C36g)"/>
+<circle cx="244" cy="151" r="21" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="244" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">3</text>
+<circle cx="317" cy="215" r="21" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="317" y="221" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">7</text>
+<circle cx="417" cy="269" r="21" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="417" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">15</text>
+<text x="25" y="157" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">第 1 次</text>
+<text x="562" y="157" text-anchor="start" font-size="18" font-weight="700" fill="#005f51">1 + 2 = 3</text>
+<text x="25" y="221" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">第 2 次</text>
+<text x="562" y="221" text-anchor="start" font-size="18" font-weight="700" fill="#005f51">3 + 4 = 7</text>
+<text x="25" y="275" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">第 3 次</text>
+<text x="562" y="275" text-anchor="start" font-size="18" font-weight="700" fill="#005f51">7 + 8 = 15</text>
+<rect x="16" y="308" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="335" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">最后一堆重 15。每次合并均需付费，最少消耗等于三个绿色结点之和 3 + 7 + 15 = 25。</text>
+</svg>

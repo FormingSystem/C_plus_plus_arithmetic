@@ -105,7 +105,7 @@ find 返回匹配起点或 npos。下标 0 表示开头命中。substr 会复制
 
 反复把首字符移到末尾，能否得到目标串？
 
-[C18 旋转字符串](C18_旋转字符串/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [题解](C18_旋转字符串/题解.md) · [C++](C18_旋转字符串/C18.cpp)
+[C18 旋转字符串](C18_旋转字符串/题目.md) · [力扣 796](https://leetcode.cn/problems/rotate-string/) · [题解](C18_旋转字符串/题解.md) · [C++](C18_旋转字符串/C18.cpp) · [放大原图](assets/C18.svg)
 
 **调用**　`doubled.find(t)`。先确认等长，再查拼接后的字符串。两端都不相等时，中间仍有可能命中。
 
@@ -122,13 +122,19 @@ bcaa
 YES
 ```
 
+**看图前先想**　在拼接串下标 2 处开始，跨过两份原串之间的分界后还需要几个字符？
+
+![旋转字符串 · 样例 1 的推演](assets/C18.svg)
+
+`(s + s).find(goal)` 在下标 2 命中。第一份取末尾的 `bc`，第二份补上 `aa`，得到 `bcaa`。先检查等长，才能把命中解释为旋转。
+
 ## 进阶例题 · 找最优连续区间
 
 ### C17　最长回文子串
 
 找最长回文子串，允许返回任意一个最长解。
 
-[C17 最长回文子串](C17_最长回文子串/题目.md) · [力扣 5](https://leetcode.cn/problems/longest-palindromic-substring/) · [题解](C17_最长回文子串/题解.md) · [C++](C17_最长回文子串/C17.cpp)
+[C17 最长回文子串](C17_最长回文子串/题目.md) · [力扣 5](https://leetcode.cn/problems/longest-palindromic-substring/) · [题解](C17_最长回文子串/题解.md) · [C++](C17_最长回文子串/C17.cpp) · [放大原图](assets/C17.svg)
 
 **调用**　`s.substr(bestStart, bestLen)`。分别从字符和相邻字符的间隙扩展。本地同长时选最左，平台接受其他最长解。
 
@@ -143,6 +149,12 @@ babad
 ```text
 bab
 ```
+
+**看图前先想**　以第 3 个字符 b 为中心得到的 `aba` 更晚出现，它能替换 `bab` 吗？
+
+![最长回文子串 · 样例 1 的推演](assets/C17.svg)
+
+两个候选长度都是 3，起点分别为 0 和 1。本地保留较早的 `bab`，最后才调用 `s.substr(0, 3)` 拷贝答案。
 
 ### C05　最小覆盖子串
 

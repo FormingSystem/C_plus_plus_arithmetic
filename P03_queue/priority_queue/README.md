@@ -88,7 +88,7 @@ pq.pop();
 
 任选两堆合并，费用等于两堆之和，求最小总费用。
 
-[C36 【NOIP 2004 提高组】 合并果子](C36_合并果子/题目.md)　[题解](C36_合并果子/题解.md) · [C++](C36_合并果子/C36.cpp) · [洛谷 P1090](https://www.luogu.com.cn/problem/P1090)
+[C36 【NOIP 2004 提高组】 合并果子](C36_合并果子/题目.md)　[题解](C36_合并果子/题解.md) · [C++](C36_合并果子/C36.cpp) · [洛谷 P1090](https://www.luogu.com.cn/problem/P1090) · [放大原图](assets/C36.svg)
 
 **调用**　`heap.top()、heap.pop()、heap.push(a + b)`。最轻两堆可以放在最深的一对兄弟位置，合并后放回小根堆。
 
@@ -105,13 +105,19 @@ pq.pop();
 25
 ```
 
+**看图前先想**　第一轮合出的 3 应该放到 4 的前面还是后面？
+
+![【NOIP 2004 提高组】 合并果子 · 样例 1 的推演](assets/C36.svg)
+
+`heap.push(3)` 后，堆顶比 4 更小。下一轮从 `top()` 先取 3，再取 4，合并成本依次是 3、7、15，总计 25。
+
 **易错点**　若只允许合并相邻两堆，全局最小的两堆未必可选。
 
 ### C37　数据流中的第 K 大元素
 
 给出初始数组，每次加入一个新值后返回当前第 k 大。
 
-[C37 数据流中的第 K 大元素](C37_数据流中的第K大元素/题目.md)　[题解](C37_数据流中的第K大元素/题解.md) · [C++](C37_数据流中的第K大元素/C37.cpp) · [力扣 703](https://leetcode.cn/problems/kth-largest-element-in-a-stream/)
+[C37 数据流中的第 K 大元素](C37_数据流中的第K大元素/题目.md)　[题解](C37_数据流中的第K大元素/题解.md) · [C++](C37_数据流中的第K大元素/C37.cpp) · [力扣 703](https://leetcode.cn/problems/kth-largest-element-in-a-stream/) · [放大原图](assets/C37.svg)
 
 **调用**　`best.push(x)、best.pop()、best.top()`。小根堆最多保留 k 项。构造时可以只有 k−1 个值，第一次 add 后一定有足够的元素。
 
@@ -132,6 +138,12 @@ pq.pop();
 5
 ```
 
+**看图前先想**　初始分数是 −1 和 4。再加入一个 4 后，第二大是多少？
+
+![数据流中的第 K 大元素 · 样例 1 的推演](assets/C37.svg)
+
+`best.push(4)` 后堆里有 −1、4、4，`pop()` 淘汰 −1。两份 4 都计入排名，`top()` 返回 4。
+
 **易错点**　重复值分别占据名次。堆顶只读不删，不能让一次查询影响下一次结果。
 
 ## 进阶例题 · 维护多个可选来源
@@ -140,7 +152,7 @@ pq.pop();
 
 将 k 条升序链表合成一条有序链表，保留全部结点。
 
-[C38 合并 K 个升序链表](C38_合并K个升序链表/题目.md)　[题解](C38_合并K个升序链表/题解.md) · [C++](C38_合并K个升序链表/C38.cpp) · [力扣 23](https://leetcode.cn/problems/merge-k-sorted-lists/)
+[C38 合并 K 个升序链表](C38_合并K个升序链表/题目.md)　[题解](C38_合并K个升序链表/题解.md) · [C++](C38_合并K个升序链表/C38.cpp) · [力扣 23](https://leetcode.cn/problems/merge-k-sorted-lists/) · [放大原图](assets/C38.svg)
 
 **调用**　`heap.top()、heap.pop()、heap.push(p->next)`。小根堆只存各条链表当前的首结点。弹出最小项后，补入同一条链的后继。
 
@@ -160,13 +172,19 @@ pq.pop();
 -3 1 1 2 4 7 8 9
 ```
 
+**看图前先想**　第一条链的 1 出堆后，后面的 4 能直接接入结果吗？
+
+![合并 K 个升序链表 · 样例 1 的推演](assets/C38.svg)
+
+要先把 4 放回堆中比较。若第一条链的 1 先出，第三条链还有 1。即使它后出，堆里也已有 2。`heap.push(p->next)` 只补入一个候选。
+
 **易错点**　空表不能读首项，数值相同也要按来源分别推进。
 
 ### A21　Restricted Permutation
 
 任务有先后依赖，求字典序最小的合法顺序。
 
-[A21 Restricted Permutation](A21_Restricted_Permutation/题目.md)　[题解](A21_Restricted_Permutation/题解.md) · [C++](A21_Restricted_Permutation/A21.cpp) · [AtCoder ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d?lang=en)
+[A21 Restricted Permutation](A21_Restricted_Permutation/题目.md)　[题解](A21_Restricted_Permutation/题解.md) · [C++](A21_Restricted_Permutation/A21.cpp) · [AtCoder ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d?lang=en) · [放大原图](assets/A21.svg)
 
 **调用**　`ready.top()、ready.push(v)`。只把入度为零的点放入小根堆。取出的总数不足n说明存在环。
 
@@ -185,6 +203,12 @@ pq.pop();
 ```text
 1 2 3 4 5
 ```
+
+**看图前先想**　初始候选是 1、3、5，为什么第 2 个输出的却是 2？
+
+![Restricted Permutation · 样例 1 的推演](assets/A21.svg)
+
+弹出 1 后，2 的剩余入度降至零，马上加入小根堆。`ready.top()` 因此变成 2，等到 3 也弹出，4 的前置任务才全部完成。
 
 ## 综合例题 · 带权图里筛掉旧状态
 
@@ -224,7 +248,7 @@ pq.pop();
 
 航线票价为正，一次半价向下取整，求从 1 到 n 的最低总票价。
 
-[M12 Flight Discount](M12_Flight_Discount/题目.md)　[题解](M12_Flight_Discount/题解.md) · [C++](M12_Flight_Discount/M12.cpp) · [CSES 1195](https://cses.fi/problemset/task/1195/)
+[M12 Flight Discount](M12_Flight_Discount/题目.md)　[题解](M12_Flight_Discount/题解.md) · [C++](M12_Flight_Discount/M12.cpp) · [CSES 1195](https://cses.fi/problemset/task/1195/) · [放大原图](assets/M12.svg)
 
 **调用**　`pq.emplace(cost, v, used)、pq.top()`。堆中记录费用、城市和用券状态。所有票价为正且终点可达，最优路线一定用券。
 
@@ -243,6 +267,12 @@ pq.pop();
 ```text
 5
 ```
+
+**看图前先想**　到达城市 3 时，已用券花 0、未用券花 1，能只保留 0 吗？
+
+![Flight Discount · 样例 1 的推演](assets/M12.svg)
+
+若第一段就用券，后面必须付 8。若保留未用券的状态，第二段只付 4，总价为 5。两种状态的下一步费用不同，堆中的记录要区分是否用过券。
 
 ## 原题复验 · 堆顶的值能否直接作为答案
 

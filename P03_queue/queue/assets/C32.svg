@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="327" viewBox="0 0 744 327" role="img" aria-labelledby="C32t C32d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C32t">C32 · 最近的 0 · 两个源点同时向四周扩散</title>
+<desc id="C32d">距离矩阵三行依次为 0 1 2 1、1 2 1 0、2 3 2 1。两个绿色源点同时扩散到距离为 3 的底行格子。</desc>
+<rect x="1" y="1" width="742" height="325" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C32</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">最近的 0 · 两个源点同时向四周扩散</text>
+<text x="78" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">列 0</text>
+<text x="154" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">列 1</text>
+<text x="230" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">列 2</text>
+<text x="306" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">列 3</text>
+<rect x="44" y="97" width="68" height="46" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="78.0" y="126.0" text-anchor="middle" font-size="19" font-weight="700" fill="#005f51">0</text>
+<rect x="120" y="97" width="68" height="46" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="154.0" y="126.0" text-anchor="middle" font-size="19" font-weight="700" fill="#15529a">1</text>
+<rect x="196" y="97" width="68" height="46" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="230.0" y="126.0" text-anchor="middle" font-size="19" font-weight="400" fill="#13314b">2</text>
+<rect x="272" y="97" width="68" height="46" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="306.0" y="126.0" text-anchor="middle" font-size="19" font-weight="700" fill="#15529a">1</text>
+<rect x="44" y="151" width="68" height="46" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="78.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#15529a">1</text>
+<rect x="120" y="151" width="68" height="46" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="154.0" y="180.0" text-anchor="middle" font-size="19" font-weight="400" fill="#13314b">2</text>
+<rect x="196" y="151" width="68" height="46" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="230.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#15529a">1</text>
+<rect x="272" y="151" width="68" height="46" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="306.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#005f51">0</text>
+<rect x="44" y="205" width="68" height="46" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="78.0" y="234.0" text-anchor="middle" font-size="19" font-weight="400" fill="#13314b">2</text>
+<rect x="120" y="205" width="68" height="46" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="154.0" y="234.0" text-anchor="middle" font-size="19" font-weight="700" fill="#944700">3</text>
+<rect x="196" y="205" width="68" height="46" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="230.0" y="234.0" text-anchor="middle" font-size="19" font-weight="400" fill="#13314b">2</text>
+<rect x="272" y="205" width="68" height="46" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="306.0" y="234.0" text-anchor="middle" font-size="19" font-weight="700" fill="#15529a">1</text>
+<text x="389" y="90" text-anchor="start" font-size="18" font-weight="700" fill="#005f51">距离 0 · 两个源点</text>
+<text x="389" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#3f5a76">所有 0 一起入队。</text>
+<text x="389" y="154" text-anchor="start" font-size="18" font-weight="700" fill="#15529a">距离 1 · 右上角</text>
+<text x="389" y="180" text-anchor="start" font-size="17" font-weight="400" fill="#3f5a76">从右侧的源点向上走一步。</text>
+<text x="389" y="218" text-anchor="start" font-size="18" font-weight="700" fill="#944700">距离 3 · 末行第 2 格</text>
+<text x="389" y="244" text-anchor="start" font-size="17" font-weight="400" fill="#3f5a76">到两个源点都要走三步。</text>
+<rect x="16" y="270" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="297" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">格内数字是距离。先标记源点，再按距离 1、2、3 逐层扩展，每格只入队一次。</text>
+</svg>

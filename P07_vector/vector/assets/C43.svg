@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="315" viewBox="0 0 744 315" role="img" aria-labelledby="C43t C43d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C43t">C43 · 原地移除 3 · 返回的是删除数还是保留数？</title>
+<desc id="C43d">原下标 1、4、5 的值依次移到下标 0、1、2。四个 3 被移除，留下 2、8、2，函数返回 3。</desc>
+<defs><marker id="C43g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker></defs>
+<rect x="1" y="1" width="742" height="313" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C43</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">原地移除 3 · 返回的是删除数还是保留数？</text>
+<text x="163" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">0</text>
+<text x="249" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">1</text>
+<text x="335" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">2</text>
+<text x="421" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">3</text>
+<text x="507" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">4</text>
+<text x="593" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">5</text>
+<text x="679" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">6</text>
+<text x="26" y="82" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">下标</text>
+<text x="26" y="124" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">原数组</text>
+<rect x="123" y="100" width="80" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="163.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">3</text>
+<rect x="209" y="100" width="80" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="249.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<rect x="295" y="100" width="80" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="335.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">3</text>
+<rect x="381" y="100" width="80" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="421.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">3</text>
+<rect x="467" y="100" width="80" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="507.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">8</text>
+<rect x="553" y="100" width="80" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="593.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<rect x="639" y="100" width="80" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="679.0" y="124.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">3</text>
+<text x="26" y="223" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">压缩后</text>
+<rect x="123" y="198" width="80" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="163.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<rect x="209" y="198" width="80" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="249.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">8</text>
+<rect x="295" y="198" width="80" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="335.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<path d="M249 141 L163 193" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C43g)"/>
+<path d="M507 141 L249 193" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C43g)"/>
+<path d="M593 141 L335 193" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C43g)"/>
+<text x="535" y="214" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">4 个橙色的 3 被移除</text>
+<text x="535" y="238" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">容器长度从 7 变为 3</text>
+<rect x="16" y="258" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">保留项维持原相对次序。std::erase 返回 4，a.size() 为 3，本地输出 3  2  8  2。</text>
+</svg>

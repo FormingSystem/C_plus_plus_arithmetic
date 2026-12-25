@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="331" viewBox="0 0 744 331" role="img" aria-labelledby="C55t C55d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C55t">C55 · 想让数字只大一点，最右能改哪一位？</title>
+<desc id="C55d">先交换第二位的 2 与末位的 3，再反转 5、4、2，得到 13245。</desc>
+<rect x="1" y="1" width="742" height="329" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C55</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">想让数字只大一点，最右能改哪一位？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="274" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="301" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">保持最左的 1 不变。13245 是直接后继，且未超过 32 位有符号上限。</text>
+<text x="24" y="110" fill="#173550" font-size="17" font-weight="600" text-anchor="start">原数</text>
+<rect x="141.5" y="83.5" width="65" height="41" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="174" y="111" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">1</text>
+<rect x="212.5" y="83.5" width="65" height="41" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="245" y="111" fill="#9d4305" font-size="21" font-weight="650" text-anchor="middle">2</text>
+<rect x="283.5" y="83.5" width="65" height="41" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="316" y="111" fill="#07569b" font-size="21" font-weight="650" text-anchor="middle">5</text>
+<rect x="354.5" y="83.5" width="65" height="41" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="387" y="111" fill="#07569b" font-size="21" font-weight="650" text-anchor="middle">4</text>
+<rect x="425.5" y="83.5" width="65" height="41" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="458" y="111" fill="#9d4305" font-size="21" font-weight="650" text-anchor="middle">3</text>
+<text x="534" y="110" fill="#173550" font-size="17" font-weight="600" text-anchor="start">543 已降序</text>
+<text x="24" y="179" fill="#173550" font-size="17" font-weight="600" text-anchor="start">交换</text>
+<rect x="141.5" y="152.5" width="65" height="41" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="174" y="180" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">1</text>
+<rect x="212.5" y="152.5" width="65" height="41" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="245" y="180" fill="#00695c" font-size="21" font-weight="650" text-anchor="middle">3</text>
+<rect x="283.5" y="152.5" width="65" height="41" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="316" y="180" fill="#07569b" font-size="21" font-weight="650" text-anchor="middle">5</text>
+<rect x="354.5" y="152.5" width="65" height="41" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="387" y="180" fill="#07569b" font-size="21" font-weight="650" text-anchor="middle">4</text>
+<rect x="425.5" y="152.5" width="65" height="41" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="458" y="180" fill="#00695c" font-size="21" font-weight="650" text-anchor="middle">2</text>
+<text x="534" y="179" fill="#00695c" font-size="17" font-weight="600" text-anchor="start">2 与 3 交换</text>
+<text x="24" y="248" fill="#173550" font-size="17" font-weight="600" text-anchor="start">反转后缀</text>
+<rect x="141.5" y="221.5" width="65" height="41" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="174" y="249" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">1</text>
+<rect x="212.5" y="221.5" width="65" height="41" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="245" y="249" fill="#00695c" font-size="21" font-weight="650" text-anchor="middle">3</text>
+<rect x="283.5" y="221.5" width="65" height="41" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="316" y="249" fill="#00695c" font-size="21" font-weight="650" text-anchor="middle">2</text>
+<rect x="354.5" y="221.5" width="65" height="41" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="387" y="249" fill="#00695c" font-size="21" font-weight="650" text-anchor="middle">4</text>
+<rect x="425.5" y="221.5" width="65" height="41" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="458" y="249" fill="#00695c" font-size="21" font-weight="650" text-anchor="middle">5</text>
+<text x="534" y="248" fill="#00695c" font-size="17" font-weight="600" text-anchor="start">后缀 245 升序</text>
+<path d="M245 127 L458 150" stroke="#9d4305" stroke-width="2"/>
+<path d="M458 150 l-9.48 4.00 l1.07 -9.94 Z" fill="#9d4305"/>
+<path d="M458 127 L245 150" stroke="#9d4305" stroke-width="2"/>
+<path d="M245 150 l8.41 -5.94 l1.07 9.94 Z" fill="#9d4305"/>
+<path d="M316 196 L458 219" stroke="#00695c" stroke-width="2"/>
+<path d="M458 219 l-9.68 3.50 l1.60 -9.87 Z" fill="#00695c"/>
+<path d="M387 196 L387 219" stroke="#00695c" stroke-width="2"/>
+<path d="M387 219 l-5.00 -9.00 l10.00 -0.00 Z" fill="#00695c"/>
+<path d="M458 196 L316 219" stroke="#00695c" stroke-width="2"/>
+<path d="M316 219 l8.08 -6.37 l1.60 9.87 Z" fill="#00695c"/>
+</svg>

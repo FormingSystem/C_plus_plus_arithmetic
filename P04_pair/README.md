@@ -79,7 +79,7 @@ auto [finish, start] = a.front();
 
 两端可互换的骨牌，求有多少对不同下标代表相同牌面。
 
-[C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md)　[题解](C41_等价多米诺骨牌对的数量/题解.md) · [C++](C41_等价多米诺骨牌对的数量/C41.cpp) · [力扣 1128 · 等价多米诺骨牌对的数量](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/)
+[C41 等价多米诺骨牌对的数量](C41_等价多米诺骨牌对的数量/题目.md)　[题解](C41_等价多米诺骨牌对的数量/题解.md) · [C++](C41_等价多米诺骨牌对的数量/C41.cpp) · [力扣 1128 · 等价多米诺骨牌对的数量](https://leetcode.cn/problems/number-of-equivalent-domino-pairs/) · [放大原图](assets/C41.svg)
 
 **调用**　`std::ranges::sort(points)、points[j] == points[i]`。先把较小值放到 `first`，翻转后等价的骨牌得到同一键。排序后按连续段计数，长度 c 的一段贡献 c(c−1)/2 对。
 
@@ -100,6 +100,12 @@ auto [finish, start] = a.front();
 ```text
 4
 ```
+
+**看图前先想**　把牌面翻到较小值在前后，三张相同的牌该计一次还是三次？
+
+![等价多米诺骨牌对的数量 · 样例 1 的推演](assets/C41.svg)
+
+`ranges::sort` 把三张 `(1,2)` 放到同一段。三张里任选两张共有 3 对，另外两张 `(4,5)` 再贡献 1 对，答案为 4。
 
 **易错点**　若先用 `unique` 去重，三张等价骨牌只剩一个代表，原本的三对就无法统计。
 
@@ -147,7 +153,7 @@ auto [finish, start] = a.front();
 
 每支箭命中同一横坐标上的全部气球，求最少箭数。
 
-[C42 用最少数量的箭引爆气球](C42_用最少数量的箭引爆气球/题目.md)　[题解](C42_用最少数量的箭引爆气球/题解.md) · [C++](C42_用最少数量的箭引爆气球/C42.cpp) · [力扣 452 · 用最少数量的箭引爆气球](https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/)
+[C42 用最少数量的箭引爆气球](C42_用最少数量的箭引爆气球/题目.md)　[题解](C42_用最少数量的箭引爆气球/题解.md) · [C++](C42_用最少数量的箭引爆气球/C42.cpp) · [力扣 452 · 用最少数量的箭引爆气球](https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/) · [放大原图](assets/C42.svg)
 
 **调用**　`segments.emplace_back(r, l)`。把气球看成闭区间，按右端升序。遇到还未被引爆的气球，在它的最右端射箭。
 
@@ -167,6 +173,12 @@ auto [finish, start] = a.front();
 ```text
 2
 ```
+
+**看图前先想**　第一箭落在 3，能同时命中 [2,3] 和 [3,7] 吗？
+
+![用最少数量的箭引爆气球 · 样例 1 的推演](assets/C42.svg)
+
+能。`pair` 按右端排序后，最早结束的区间右端为 3。只有当新区间左端严格大于 3 才补箭，下一次放在 8，恰好还能命中 `[8,10]`。
 
 **易错点**　左端等于上次放点的位置仍算覆盖，不能再次计数。
 

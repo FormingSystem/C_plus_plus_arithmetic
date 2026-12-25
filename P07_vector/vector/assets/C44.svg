@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="335" viewBox="0 0 744 335" role="img" aria-labelledby="C44t C44d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C44t">C44 · 无向道路 · 同一条边要记进两行</title>
+<desc id="C44d">绿色道路连接 2 和 4，在对应两行各贡献一个邻居。五行度数依次为 2、3、2、1、0。</desc>
+<rect x="1" y="1" width="742" height="333" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C44</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">无向道路 · 同一条边要记进两行</text>
+<text x="27" y="80" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">4 条双向道路</text>
+<path d="M217 129 L360 129" stroke="#005f51" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M73 129 L144 229" stroke="#15529a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M73 129 L217 129" stroke="#15529a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M217 129 L144 229" stroke="#15529a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="73" cy="129" r="22" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="73" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">1</text>
+<circle cx="217" cy="129" r="22" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="217" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">2</text>
+<circle cx="144" cy="229" r="22" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="144" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">3</text>
+<circle cx="360" cy="129" r="22" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="360" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">4</text>
+<circle cx="360" cy="229" r="22" fill="#f2f6fb" stroke="#b5c9df" stroke-width="2"/>
+<text x="360" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#13314b">5</text>
+<text x="474" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">城市</text>
+<text x="615" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">度数与升序邻居</text>
+<text x="474" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">1</text>
+<rect x="533" y="92" width="38" height="30" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="552.0" y="113.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">2</text>
+<rect x="577" y="92" width="39" height="30" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="596.5" y="113.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<rect x="622" y="92" width="39" height="30" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="641.5" y="113.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">3</text>
+<text x="474" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<rect x="533" y="128" width="38" height="30" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="552.0" y="149.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">3</text>
+<rect x="577" y="128" width="39" height="30" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="596.5" y="149.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="622" y="128" width="39" height="30" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="641.5" y="149.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">3</text>
+<rect x="667" y="128" width="39" height="30" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="686.5" y="149.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<text x="474" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">3</text>
+<rect x="533" y="164" width="38" height="30" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="552.0" y="185.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">2</text>
+<rect x="577" y="164" width="39" height="30" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="596.5" y="185.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="622" y="164" width="39" height="30" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="641.5" y="185.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<text x="474" y="222" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="533" y="200" width="38" height="30" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="552.0" y="221.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">1</text>
+<rect x="577" y="200" width="39" height="30" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="596.5" y="221.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<text x="474" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">5</text>
+<rect x="533" y="236" width="38" height="30" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="552.0" y="257.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">0</text>
+<rect x="16" y="278" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="305" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">橙色表示度数。绿色道路分别贡献邻居 4 和 2，所有度数之和为 8，孤点 5 只输出 0。</text>
+</svg>

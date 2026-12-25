@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="389" viewBox="0 0 740 389" role="img" aria-labelledby="C22t C22d" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+<title id="C22t">C22 · 每次右移一格，哪几个窗口能拼成 abc？</title>
+<desc id="C22d">长度三的五个窗口中，bac 和 cab 各含一个 a、b、c，对应起点 1 和 3。</desc>
+<rect x="1" y="1" width="738" height="387" rx="13" fill="#fff" stroke="#b4c9db"/>
+<rect x="18" y="13" width="65" height="33" rx="5" fill="#163956" stroke="#163956"/>
+<text x="50.5" y="36.5" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">C22</text>
+<text x="98" y="36" text-anchor="start" font-size="20" fill="#203c54" font-weight="700">每次右移一格，哪几个窗口能拼成 abc？</text>
+<path d="M19 57 L720 57" stroke="#d3e2eb" stroke-width="1.3" fill="none"/>
+<text x="26" y="88" text-anchor="start" font-size="17" fill="#40596c" font-weight="700">起点</text>
+<text x="126" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">0</text>
+<text x="189" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">1</text>
+<text x="252" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">2</text>
+<text x="315" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">3</text>
+<text x="378" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">4</text>
+<text x="441" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">5</text>
+<text x="504" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">6</text>
+<text x="631" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">次数 (a, b, c)</text>
+<rect x="24" y="105" width="53" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="50.5" y="129" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">0</text>
+<rect x="97" y="105" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="126" y="129" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">a</text>
+<rect x="160" y="105" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="189" y="129" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">b</text>
+<rect x="223" y="105" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="252" y="129" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">a</text>
+<rect x="286" y="105" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="315" y="129" text-anchor="middle" font-size="18" fill="#40596c">c</text>
+<rect x="349" y="105" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="378" y="129" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="412" y="105" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="441" y="129" text-anchor="middle" font-size="18" fill="#40596c">b</text>
+<rect x="475" y="105" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="504" y="129" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="556" y="105" width="150" height="36" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="631" y="129" text-anchor="middle" font-size="17" fill="#944008" font-weight="700">2, 1, 0</text>
+<rect x="24" y="149" width="53" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="50.5" y="173" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">1</text>
+<rect x="97" y="149" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="126" y="173" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="160" y="149" width="58" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="189" y="173" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">b</text>
+<rect x="223" y="149" width="58" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="252" y="173" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">a</text>
+<rect x="286" y="149" width="58" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="315" y="173" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">c</text>
+<rect x="349" y="149" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="378" y="173" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="412" y="149" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="441" y="173" text-anchor="middle" font-size="18" fill="#40596c">b</text>
+<rect x="475" y="149" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="504" y="173" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="556" y="149" width="150" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="631" y="173" text-anchor="middle" font-size="17" fill="#00614f" font-weight="700">1, 1, 1</text>
+<rect x="24" y="193" width="53" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="50.5" y="217" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">2</text>
+<rect x="97" y="193" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="126" y="217" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="160" y="193" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="189" y="217" text-anchor="middle" font-size="18" fill="#40596c">b</text>
+<rect x="223" y="193" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="252" y="217" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">a</text>
+<rect x="286" y="193" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="315" y="217" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">c</text>
+<rect x="349" y="193" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="378" y="217" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">a</text>
+<rect x="412" y="193" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="441" y="217" text-anchor="middle" font-size="18" fill="#40596c">b</text>
+<rect x="475" y="193" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="504" y="217" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="556" y="193" width="150" height="36" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="631" y="217" text-anchor="middle" font-size="17" fill="#944008" font-weight="700">2, 0, 1</text>
+<rect x="24" y="237" width="53" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="50.5" y="261" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">3</text>
+<rect x="97" y="237" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="126" y="261" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="160" y="237" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="189" y="261" text-anchor="middle" font-size="18" fill="#40596c">b</text>
+<rect x="223" y="237" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="252" y="261" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="286" y="237" width="58" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="315" y="261" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">c</text>
+<rect x="349" y="237" width="58" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="378" y="261" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">a</text>
+<rect x="412" y="237" width="58" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="441" y="261" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">b</text>
+<rect x="475" y="237" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="504" y="261" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="556" y="237" width="150" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="631" y="261" text-anchor="middle" font-size="17" fill="#00614f" font-weight="700">1, 1, 1</text>
+<rect x="24" y="281" width="53" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="50.5" y="305" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">4</text>
+<rect x="97" y="281" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="126" y="305" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="160" y="281" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="189" y="305" text-anchor="middle" font-size="18" fill="#40596c">b</text>
+<rect x="223" y="281" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="252" y="305" text-anchor="middle" font-size="18" fill="#40596c">a</text>
+<rect x="286" y="281" width="58" height="36" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="315" y="305" text-anchor="middle" font-size="18" fill="#40596c">c</text>
+<rect x="349" y="281" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="378" y="305" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">a</text>
+<rect x="412" y="281" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="441" y="305" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">b</text>
+<rect x="475" y="281" width="58" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="504" y="305" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">a</text>
+<rect x="556" y="281" width="150" height="36" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="631" y="305" text-anchor="middle" font-size="17" fill="#944008" font-weight="700">2, 1, 0</text>
+<rect x="17" y="335" width="706" height="39" rx="6" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="370" y="360.5" text-anchor="middle" font-size="17" fill="#00614f" font-weight="700">绿色窗口的三项次数都等于 1。下标从 0 开始，按扫描顺序输出 1 3。</text>
+</svg>

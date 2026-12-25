@@ -87,7 +87,7 @@ auto count = hi - lo;
 
 在非递减数组里查找目标第一次和最后一次出现的零基下标。
 
-[C53 在排序数组中查找元素的第一个和最后一个位置](C53_在排序数组中查找元素的第一个和最后一个位置/题目.md)　[题解](C53_在排序数组中查找元素的第一个和最后一个位置/题解.md) · [C++](C53_在排序数组中查找元素的第一个和最后一个位置/C53.cpp) · [力扣 34 · 在排序数组中查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/)
+[C53 在排序数组中查找元素的第一个和最后一个位置](C53_在排序数组中查找元素的第一个和最后一个位置/题目.md)　[题解](C53_在排序数组中查找元素的第一个和最后一个位置/题解.md) · [C++](C53_在排序数组中查找元素的第一个和最后一个位置/C53.cpp) · [力扣 34 · 在排序数组中查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/) · [放大原图](assets/C53.svg)
 
 **调用**　`std::ranges::equal_range(nums, target)`。得到半开区间 `[lo,hi)` 后先检查是否为空。非空时左端偏移是首次下标，右端偏移减 1 是末次下标。
 
@@ -103,6 +103,12 @@ auto count = hi - lo;
 ```text
 1 3
 ```
+
+**看图前先想**　右边界指向 7，为什么要把它的下标减一？
+
+![在排序数组中查找元素的第一个和最后一个位置 · 样例 1 的推演](assets/C53.svg)
+
+`equal_range` 给出半开区间。图中绿色的 4 从下标 1 延伸到下标 3，右边界 4 本身不在区间内。先判非空，再计算 `4 - 1`。
 
 **易错点**　`1 4 8` 查 5，两端都指向 8。只查 `lo != end()` 会误报。
 
@@ -147,7 +153,7 @@ auto count = hi - lo;
 
 从有序数组中选最接近 x 的 k 项，等距选较小值，按升序返回。
 
-[C63 找到 K 个最接近的元素](C63_找到K个最接近的元素/题目.md)　[题解](C63_找到K个最接近的元素/题解.md) · [C++](C63_找到K个最接近的元素/C63.cpp) · [力扣 658 · 找到 K 个最接近的元素](https://leetcode.cn/problems/find-k-closest-elements/)
+[C63 找到 K 个最接近的元素](C63_找到K个最接近的元素/题目.md)　[题解](C63_找到K个最接近的元素/题解.md) · [C++](C63_找到K个最接近的元素/C63.cpp) · [力扣 658 · 找到 K 个最接近的元素](https://leetcode.cn/problems/find-k-closest-elements/) · [放大原图](assets/C63.svg)
 
 **调用**　`std::lower_bound(arr.begin(), arr.end(), x)`。从第一个不小于 x 的位置向两侧扩张 k 次。两边都能选且距离相等时优先取左侧，最后复制选中的有序段。
 
@@ -164,13 +170,19 @@ auto count = hi - lo;
 3 4 5
 ```
 
+**看图前先想**　取完 4 后，3 和 5 与目标等距，哪一边先向外移动？
+
+![找到 K 个最接近的元素 · 样例 1 的推演](assets/C63.svg)
+
+从 `lower_bound` 找到 4。等距时先取左侧的 3，此时新候选 1 比 5 更远，第三次取 5。按原数组连续复制，结果为 `3 4 5`。
+
 **易错点**　`2 4` 查 3 且 k=1，若只在左侧严格更近时才选左邻，就会错选 4。
 
 ### M06　和有限的最长子序列
 
 多次给出和的上限，分别求可选子序列的最大长度。
 
-[M06 和有限的最长子序列](M06_和有限的最长子序列/题目.md)　[题解](M06_和有限的最长子序列/题解.md) · [C++](M06_和有限的最长子序列/M06.cpp) · [力扣 2389 · 和有限的最长子序列](https://leetcode.cn/problems/longest-subsequence-with-limited-sum/)
+[M06 和有限的最长子序列](M06_和有限的最长子序列/题目.md)　[题解](M06_和有限的最长子序列/题解.md) · [C++](M06_和有限的最长子序列/M06.cpp) · [力扣 2389 · 和有限的最长子序列](https://leetcode.cn/problems/longest-subsequence-with-limited-sum/) · [放大原图](assets/M06.svg)
 
 **调用**　`upper_bound(cost.begin(), cost.end(), budget)`。正整数升序后，最小的 k 项之和就是长度 k 的最低代价。前缀和含 `cost[0]=0`，首个超限位置的偏移减 1 即为最大长度。
 
@@ -187,6 +199,12 @@ auto count = hi - lo;
 ```text
 1 2 3 5
 ```
+
+**看图前先想**　上限是 7 时，二分应该找第一个等于 7 的位置，还是第一个超过 7 的位置？
+
+![和有限的最长子序列 · 样例 1 的推演](assets/M06.svg)
+
+`cost[3]=7` 仍合法，`upper_bound` 指向 `cost[4]=11`，偏移 4 减一得到长度 3。上限 20 时没有超限项，尾后偏移为 6，答案是 5。
 
 
 ## 综合例题 · 维护最优状态的分界
@@ -222,7 +240,7 @@ auto count = hi - lo;
 
 选择时间不冲突的兼职工作，使总报酬最大。
 
-[M08 规划兼职工作](M08_规划兼职工作/题目.md)　[题解](M08_规划兼职工作/题解.md) · [C++](M08_规划兼职工作/M08.cpp) · [力扣 1235 · 规划兼职工作](https://leetcode.cn/problems/maximum-profit-in-job-scheduling/)
+[M08 规划兼职工作](M08_规划兼职工作/题目.md)　[题解](M08_规划兼职工作/题解.md) · [C++](M08_规划兼职工作/M08.cpp) · [力扣 1235 · 规划兼职工作](https://leetcode.cn/problems/maximum-profit-in-job-scheduling/) · [放大原图](assets/M08.svg)
 
 **调用**　`upper_bound(ends.begin(), ends.begin() + i, a[i].start)`。按结束时间升序，在已处理的工作中用 `upper_bound` 找出兼容前缀。若接下当前工作，就加上该前缀的最优报酬。
 
@@ -243,6 +261,12 @@ auto count = hi - lo;
 ```text
 18
 ```
+
+**看图前先想**　最后一份从 7 开始，前面有三份能接上，必须选第三份吗？
+
+![规划兼职工作 · 样例 1 的推演](assets/M08.svg)
+
+`upper_bound` 找到前面三份工作的结束时间都不晚于 7。取这三份的最优值 11，再加最后一份的 7，得到 18。绿线是最后选中的两份工作，空心端点允许当时立即交接。
 
 ## M08 边界复验 · 上一份恰好结束
 

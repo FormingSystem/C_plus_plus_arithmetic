@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="303" viewBox="0 0 744 303" role="img" aria-labelledby="C45t C45d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C45t">C45 · 第 5 级的走法 · 把最后一步分成两类</title>
+<desc id="C45d">第 0 至 5 级的走法数依次为 1、1、2、3、5、8。到第 5 级时从第 3、4 级分别贡献 3、5 种。</desc>
+<defs><marker id="C45b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#15529a"/></marker><marker id="C45g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker></defs>
+<rect x="1" y="1" width="742" height="301" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C45</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">第 5 级的走法 · 把最后一步分成两类</text>
+<text x="24" y="80" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">级数</text>
+<text x="185" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">0</text>
+<text x="277" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">1</text>
+<text x="369" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">2</text>
+<text x="461" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">3</text>
+<text x="553" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">4</text>
+<text x="645" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">5</text>
+<text x="24" y="125" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">走法总数</text>
+<rect x="142" y="101" width="86" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="185.0" y="125.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="234" y="101" width="86" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="277.0" y="125.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">1</text>
+<rect x="326" y="101" width="86" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="369.0" y="125.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">2</text>
+<rect x="418" y="101" width="86" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="461.0" y="125.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">3</text>
+<rect x="510" y="101" width="86" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="553.0" y="125.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="602" y="101" width="86" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="645.0" y="125.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">8</text>
+<path d="M553 144 V167 H634 V144" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C45g)"/>
+<path d="M461 144 V214 H656 V144" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C45b)"/>
+<text x="24" y="172" text-anchor="start" font-size="17" font-weight="700" fill="#005f51">从第 4 级再走 1 级，末步前有 5 种走法。</text>
+<text x="24" y="220" text-anchor="start" font-size="17" font-weight="700" fill="#15529a">从第 3 级再走 2 级，末步前有 3 种走法。</text>
+<rect x="16" y="246" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="273" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">起点算一种空走法。到达第 5 级的两类末步互不重复，合计 5 + 3 = 8 种。</text>
+</svg>

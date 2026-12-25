@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="315" viewBox="0 0 744 315" role="img" aria-labelledby="C28t C28d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C28t">C28 · 连续整数 · 为什么从 1 出发，不再从 2 出发？</title>
+<desc id="C28d">去重后绿色起点为 1、100、200。第一条链为 1、2、3、4，另两段各只有一个数。</desc>
+<defs><marker id="C28g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker></defs>
+<rect x="1" y="1" width="742" height="313" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C28</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">连续整数 · 为什么从 1 出发，不再从 2 出发？</text>
+<text x="26" y="92" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">输入顺序</text>
+<rect x="142" y="68" width="75" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="179.5" y="92.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">100</text>
+<rect x="223" y="68" width="75" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="260.5" y="92.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">4</text>
+<rect x="304" y="68" width="75" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="341.5" y="92.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">200</text>
+<rect x="385" y="68" width="75" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="422.5" y="92.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="466" y="68" width="75" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="503.5" y="92.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">3</text>
+<rect x="547" y="68" width="75" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="584.5" y="92.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<rect x="628" y="68" width="75" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="665.5" y="92.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">2</text>
+<text x="26" y="142" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">去重后按数值分段</text>
+<circle cx="75" cy="184" r="26" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="75" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">1</text>
+<path d="M106 184 L134 184" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C28g)"/>
+<circle cx="166" cy="184" r="26" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="166" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">2</text>
+<path d="M197 184 L225 184" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C28g)"/>
+<circle cx="257" cy="184" r="26" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="257" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">3</text>
+<path d="M288 184 L316 184" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C28g)"/>
+<circle cx="348" cy="184" r="26" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="348" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">4</text>
+<circle cx="520" cy="184" r="26" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="520" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">100</text>
+<circle cx="658" cy="184" r="26" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="658" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">200</text>
+<text x="211" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">1 没有前驱，连续 4 项</text>
+<text x="520" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">长 1</text>
+<text x="658" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">长 1</text>
+<rect x="16" y="258" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">绿色标记每段的起点。重复的 2 不延长序列，三个段长的最大值为 4。</text>
+</svg>

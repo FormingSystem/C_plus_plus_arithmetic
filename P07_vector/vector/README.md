@@ -97,7 +97,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 原地移除所有指定值，返回有效前缀的长度。
 
-[C43 移除元素](C43_移除元素/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/) · [题解](C43_移除元素/题解.md) · [C++](C43_移除元素/C43.cpp)
+[C43 移除元素](C43_移除元素/题目.md) · [力扣 27](https://leetcode.cn/problems/remove-element/) · [题解](C43_移除元素/题解.md) · [C++](C43_移除元素/C43.cpp) · [放大原图](assets/C43.svg)
 
 **调用**　`std::erase(a, x)`。平台允许重排。参考程序稳定删除，用 `a.size()` 取得剩余数，返回给平台。本地另打印有效前缀。
 
@@ -114,11 +114,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 3 2 8 2
 ```
 
+**看图前先想**　七项里删掉四个 3，函数应该返回 4 还是 3？
+
+![移除元素 · 样例 1 的推演](assets/C43.svg)
+
+`std::erase(a, 3)` 返回移除的个数 4，剩下的是 `2 8 2`。平台要返回剩余长度 3，所以删除后再读 `a.size()`。
+
 ### C44　Adjacency List
 
 无向简单图中，对每个城市列出升序排列的邻居。
 
-[C44 Adjacency List](C44_Adjacency_List/题目.md) · [AtCoder ABC276 B](https://atcoder.jp/contests/abc276/tasks/abc276_b?lang=en) · [题解](C44_Adjacency_List/题解.md) · [C++](C44_Adjacency_List/C44.cpp)
+[C44 Adjacency List](C44_Adjacency_List/题目.md) · [AtCoder ABC276 B](https://atcoder.jp/contests/abc276/tasks/abc276_b?lang=en) · [题解](C44_Adjacency_List/题解.md) · [C++](C44_Adjacency_List/C44.cpp) · [放大原图](assets/C44.svg)
 
 **调用**　`graph[u].push_back(v)、std::ranges::sort(row)`。每条道路在两个端点各追加一次。所有邻接表建好后分别升序排序，再输出每个城市的度数和邻居。
 
@@ -142,11 +148,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 0
 ```
 
+**看图前先想**　道路 2—4 出现在两行里，会让度数统计多算吗？
+
+![Adjacency List · 样例 1 的推演](assets/C44.svg)
+
+一条无向边在两个端点各执行一次 `push_back`。城市 2 的邻居排序后为 1、3、4，城市 4 只有邻居 2。总度数为道路数的两倍，正好是 8。
+
 ### A05　Static Range Sum Queries
 
 数组不变，多次求闭区间的和。
 
-[A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) · [CSES 1646](https://cses.fi/problemset/task/1646/) · [题解](A05_Static_Range_Sum_Queries/题解.md) · [C++](A05_Static_Range_Sum_Queries/A05.cpp)
+[A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) · [CSES 1646](https://cses.fi/problemset/task/1646/) · [题解](A05_Static_Range_Sum_Queries/题解.md) · [C++](A05_Static_Range_Sum_Queries/A05.cpp) · [放大原图](assets/A05.svg)
 
 **调用**　`prefix[i - 1] + x、prefix[r] - prefix[l - 1]`。用下标 0 保存空前缀。扣掉前 l−1 项后，恰好留下闭区间 [l,r]。
 
@@ -170,13 +182,19 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 4
 ```
 
+**看图前先想**　第 2 至 4 项的和，为什么不能减去前两项的和？
+
+![Static Range Sum Queries · 样例 1 的推演](assets/A05.svg)
+
+`prefix[4]` 包含前四项。去掉第 1 项就得到 `11 − 3 = 8`，若减 `prefix[2]` 会把第 2 项也删掉。
+
 ## 进阶例题 · 改变写入时机或维度
 
 ### A06　航班预订统计
 
 若干批订票各覆盖连续航班，求每班总订座数。
 
-[A06 航班预订统计](A06_航班预订统计/题目.md) · [力扣 1109](https://leetcode.cn/problems/corporate-flight-bookings/) · [题解](A06_航班预订统计/题解.md) · [C++](A06_航班预订统计/A06.cpp)
+[A06 航班预订统计](A06_航班预订统计/题目.md) · [力扣 1109](https://leetcode.cn/problems/corporate-flight-bookings/) · [题解](A06_航班预订统计/题解.md) · [C++](A06_航班预订统计/A06.cpp) · [放大原图](assets/A06.svg)
 
 **调用**　`delta[l] += d、delta[r + 1] -= d`。在第 l 班增加订座量，在第 r+1 班撤销。预留 n+1 号位置，最后一班也能统一处理。
 
@@ -195,11 +213,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 10 55 45 25 25
 ```
 
+**看图前先想**　最后一份记录覆盖到第 5 班，减去 25 应写在哪里？
+
+![航班预订统计 · 样例 1 的推演](assets/A06.svg)
+
+`delta[2] += 25` 从第 2 班开始生效，`delta[6] -= 25` 在第 5 班之后撤销。只累计并输出第 1 至 5 班。
+
 ### M09　二维区域和检索 - 矩阵不可变
 
 矩阵固定，多次询问闭矩形中元素之和。
 
-[M09 二维区域和检索 - 矩阵不可变](M09_二维区域和检索-矩阵不可变/题目.md) · [力扣 304](https://leetcode.cn/problems/range-sum-query-2d-immutable/) · [题解](M09_二维区域和检索-矩阵不可变/题解.md) · [C++](M09_二维区域和检索-矩阵不可变/M09.cpp)
+[M09 二维区域和检索 - 矩阵不可变](M09_二维区域和检索-矩阵不可变/题目.md) · [力扣 304](https://leetcode.cn/problems/range-sum-query-2d-immutable/) · [题解](M09_二维区域和检索-矩阵不可变/题解.md) · [C++](M09_二维区域和检索-矩阵不可变/M09.cpp) · [放大原图](assets/M09.svg)
 
 **调用**　`sum[r2 + 1][c2 + 1]、sum[r1][c1]`。第 0 行和第 0 列留作空前缀。零基闭区间的右下坐标先各加一，再用四个前缀和做容斥。
 
@@ -225,11 +249,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 2
 ```
 
+**看图前先想**　第二次查询去掉第 0 行和第 0 列后，为什么还要补回左上角？
+
+![二维区域和检索 - 矩阵不可变 · 样例 1 的推演](assets/M09.svg)
+
+在前三行与前三列的交集中，第 0 行之和为 0，第 0 列之和为 −3。两者都含坐标 `(0,0)`，所以要加回 1。直接核对绿色四格，−6 + 7 + 10 + 11 = 22。
+
 ### A28　A % B Problem
 
 统计闭区间里的质数个数，越界查询单独报告。
 
-[A28 A % B Problem](A28_A％BProblem/题目.md) · [洛谷 P1865](https://www.luogu.com.cn/problem/P1865) · [题解](A28_A％BProblem/题解.md) · [C++](A28_A％BProblem/A28.cpp)
+[A28 A % B Problem](A28_A％BProblem/题目.md) · [洛谷 P1865](https://www.luogu.com.cn/problem/P1865) · [题解](A28_A％BProblem/题解.md) · [C++](A28_A％BProblem/A28.cpp) · [放大原图](assets/A28.svg)
 
 **调用**　`prime[x] = 0、prefix[r + 1] - prefix[l]`。先判断两端是否在 [1,m] 内。合法查询才用两个前缀相减，越界时直接输出 `Crossing the line`。
 
@@ -254,11 +284,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 8
 ```
 
+**看图前先想**　对区间 3 至 11，为什么要查 `prefix[12]`？
+
+![A % B Problem · 样例 1 的推演](assets/A28.svg)
+
+`prefix[t]` 只计入小于 t 的质数。查 3 至 11 时取 `prefix[12] - prefix[3]`，从 5 个质数中减掉 2 这一个，剩下 4 个。
+
 ### A20　组合
 
 从 1 到 n 中选出 k 个不同整数，列出全部组合。
 
-[A20 组合](A20_组合/题目.md) · [力扣 77](https://leetcode.cn/problems/combinations/) · [题解](A20_组合/题解.md) · [C++](A20_组合/A20.cpp)
+[A20 组合](A20_组合/题目.md) · [力扣 77](https://leetcode.cn/problems/combinations/) · [题解](A20_组合/题解.md) · [C++](A20_组合/A20.cpp) · [放大原图](assets/A20.svg)
 
 **调用**　`path.push_back(x)、path.pop_back()`。向路径尾部加一个编号，递归返回就弹出它。避免污染下一个分支。
 
@@ -279,6 +315,12 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 3 4
 ```
 
+**看图前先想**　第一层能直接选 4 吗？选了 2 后下一层又该从哪里开始？
+
+![组合 · 样例 1 的推演](assets/A20.svg)
+
+选 4 就凑不齐两个数。把 2 用 `push_back` 放入路径后，只从 3 和 4 中选第二个数；沿分支返回时用 `pop_back` 撤销选择。
+
 ## 综合例题 · 区间维护与图算法
 
 **区间维护**　[A05 Static Range Sum Queries](A05_Static_Range_Sum_Queries/题目.md) → [A06 航班预订统计](A06_航班预订统计/题目.md) → [A23 【模板】树状数组 1](A23_树状数组1/题目.md) → [A24 【模板】线段树 1](A24_线段树1/题目.md)。先看修改和查询是否交错，再看每次改变一个点还是整段。
@@ -289,7 +331,7 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 
 单点增量与区间求和交替到来。
 
-[A23 【模板】树状数组 1](A23_树状数组1/题目.md) · [洛谷 P3374](https://www.luogu.com.cn/problem/P3374) · [题解](A23_树状数组1/题解.md) · [C++](A23_树状数组1/A23.cpp)
+[A23 【模板】树状数组 1](A23_树状数组1/题目.md) · [洛谷 P3374](https://www.luogu.com.cn/problem/P3374) · [题解](A23_树状数组1/题解.md) · [C++](A23_树状数组1/A23.cpp) · [放大原图](assets/A23.svg)
 
 **调用**　`bit[i] += delta、tree.prefix(b) - tree.prefix(a - 1)`。用下标最低的置位决定下一段。更新必须从正下标开始。
 
@@ -313,11 +355,17 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 1
 ```
 
+**看图前先想**　给第 3 项加 −4 后，第 6 块为什么没有变化？
+
+![【模板】树状数组 1 · 样例 1 的推演](assets/A23.svg)
+
+`i += i & -i` 让更新从 3 跳到 4，再到越界的 8。第 6 块只管第 5、6 项，仍等于 3。新查询用 `prefix(6) - prefix(1)` 得到 3。
+
 ### A24　【模板】线段树 1
 
 整段加与区间和查询交错发生。
 
-[A24 【模板】线段树 1](A24_线段树1/题目.md) · [洛谷 P3372](https://www.luogu.com.cn/problem/P3372) · [题解](A24_线段树1/题解.md) · [C++](A24_线段树1/A24.cpp)
+[A24 【模板】线段树 1](A24_线段树1/题目.md) · [洛谷 P3372](https://www.luogu.com.cn/problem/P3372) · [题解](A24_线段树1/题解.md) · [C++](A24_线段树1/A24.cpp) · [放大原图](assets/A24.svg)
 
 **调用**　`sum[p] += delta * length、lazy[p] += delta`。整段每项加 delta 时，区间和增加段长乘增量。需要访问子段时再下传增量。
 
@@ -342,6 +390,12 @@ reserve 只改变容量，resize 才改变元素数。下标访问 O(1)，尾插
 35
 42
 ```
+
+**看图前先想**　给整个区间加 3，右半段的总和增加 3 还是 6？
+
+![【模板】线段树 1 · 样例 1 的推演](assets/A24.svg)
+
+根节点的和先变为 `18 + 4 × 3 = 30`。查询右半段时执行 `push`，两个子段各增加 6，右段得到 17，根的标记清零。
 
 ### C10　Shortest Routes II
 

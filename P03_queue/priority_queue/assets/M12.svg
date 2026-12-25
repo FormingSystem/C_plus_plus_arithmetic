@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="367" viewBox="0 0 744 367" role="img" aria-labelledby="M12t M12d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="M12t">M12 · 先选原价最低的路，再打折会怎样？</title>
+<desc id="M12d">经 2 的两段各花 4，打折后总价 6。经 3 原价 1 加 8，折第二段后总价 5。</desc>
+<rect x="1" y="1" width="742" height="365" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">M12</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">先选原价最低的路，再打折会怎样？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="310" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="337" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">到 3 时，花 1 留券比花 0 用券更划算。把 8 折成 4，最低总价 1 + 4 = 5。</text>
+<circle cx="57" cy="130" r="22" fill="#e4f1ff" stroke="#458ed1" stroke-width="2"/>
+<text x="57" y="137" fill="#07569b" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<circle cx="206" cy="130" r="22" fill="#e4f1ff" stroke="#458ed1" stroke-width="2"/>
+<text x="206" y="137" fill="#07569b" font-size="19" font-weight="600" text-anchor="middle">2</text>
+<circle cx="355" cy="130" r="22" fill="#e4f1ff" stroke="#458ed1" stroke-width="2"/>
+<text x="355" y="137" fill="#07569b" font-size="19" font-weight="600" text-anchor="middle">4</text>
+<path d="M82 130 L180 130" stroke="#07569b" stroke-width="2"/>
+<path d="M180 130 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<text x="131" y="115" fill="#07569b" font-size="19" font-weight="600" text-anchor="middle">4</text>
+<path d="M231 130 L329 130" stroke="#07569b" stroke-width="2"/>
+<path d="M329 130 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<text x="280" y="115" fill="#07569b" font-size="19" font-weight="600" text-anchor="middle">4</text>
+<text x="453" y="104" fill="#173550" font-size="18" font-weight="500" text-anchor="start">原价 4 + 4 = 8</text>
+<text x="453" y="136" fill="#173550" font-size="18" font-weight="500" text-anchor="start">折第一段 2 + 4 = 6</text>
+<text x="453" y="168" fill="#07569b" font-size="18" font-weight="650" text-anchor="start">折第二段 4 + 2 = 6</text>
+<circle cx="57" cy="249" r="22" fill="#dcf6ed" stroke="#139179" stroke-width="2"/>
+<text x="57" y="256" fill="#00695c" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<circle cx="206" cy="249" r="22" fill="#dcf6ed" stroke="#139179" stroke-width="2"/>
+<text x="206" y="256" fill="#00695c" font-size="19" font-weight="600" text-anchor="middle">3</text>
+<circle cx="355" cy="249" r="22" fill="#dcf6ed" stroke="#139179" stroke-width="2"/>
+<text x="355" y="256" fill="#00695c" font-size="19" font-weight="600" text-anchor="middle">4</text>
+<path d="M82 249 L180 249" stroke="#00695c" stroke-width="2"/>
+<path d="M180 249 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<text x="131" y="234" fill="#00695c" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<path d="M231 249 L329 249" stroke="#00695c" stroke-width="2"/>
+<path d="M329 249 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<text x="280" y="234" fill="#00695c" font-size="19" font-weight="600" text-anchor="middle">8</text>
+<text x="453" y="223" fill="#173550" font-size="18" font-weight="500" text-anchor="start">原价 1 + 8 = 9</text>
+<text x="453" y="255" fill="#173550" font-size="18" font-weight="500" text-anchor="start">折第一段 0 + 8 = 8</text>
+<text x="453" y="287" fill="#00695c" font-size="18" font-weight="650" text-anchor="start">折第二段 1 + 4 = 5</text>
+<path d="M23 190 L717 190" stroke="#b3c8dc" stroke-width="1" stroke-dasharray="5 5"/>
+</svg>

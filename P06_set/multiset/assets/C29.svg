@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="366" viewBox="0 0 744 366" role="img" aria-labelledby="C29t C29d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C29t">C29 · 卖票 · 预算以内，取尚未售出的最高价</title>
+<desc id="C29d">前两位顾客各买一张 5，随后卖出 3。第四位预算 5 买不到，最后以 8 成交。</desc>
+<defs><marker id="C29g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker><marker id="C29o" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#944700"/></marker></defs>
+<rect x="1" y="1" width="742" height="364" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C29</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">卖票 · 预算以内，取尚未售出的最高价</text>
+<text x="61" y="83" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">预算</text>
+<text x="301" y="83" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">售票前 · 绿色是本次卖出的票</text>
+<text x="590" y="83" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">本次成交</text>
+<rect x="29" y="94" width="64" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="61.0" y="118.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">5</text>
+<rect x="130" y="94" width="79" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="169.5" y="118.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">3</text>
+<rect x="215" y="94" width="79" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="254.5" y="118.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">5</text>
+<rect x="300" y="94" width="79" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="339.5" y="118.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="385" y="94" width="79" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="424.5" y="118.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">8</text>
+<path d="M483 112 L530 112" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C29g)"/>
+<rect x="543" y="94" width="96" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="591.0" y="118.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="29" y="136" width="64" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="61.0" y="160.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">6</text>
+<rect x="130" y="136" width="79" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="169.5" y="160.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">3</text>
+<rect x="215" y="136" width="79" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="254.5" y="160.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="300" y="136" width="79" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="339.5" y="160.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">8</text>
+<path d="M483 154 L530 154" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C29g)"/>
+<rect x="543" y="136" width="96" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="591.0" y="160.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="29" y="178" width="64" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="61.0" y="202.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">4</text>
+<rect x="130" y="178" width="79" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="169.5" y="202.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<rect x="215" y="178" width="79" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="254.5" y="202.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">8</text>
+<path d="M483 196 L530 196" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C29g)"/>
+<rect x="543" y="178" width="96" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="591.0" y="202.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<rect x="29" y="220" width="64" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="61.0" y="244.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">5</text>
+<rect x="130" y="220" width="79" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="169.5" y="244.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">8</text>
+<path d="M483 238 L530 238" stroke="#944700" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C29o)"/>
+<rect x="543" y="220" width="96" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="591.0" y="244.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">-1</text>
+<text x="654" y="244" text-anchor="start" font-size="16" font-weight="700" fill="#944700">无票可买</text>
+<rect x="29" y="262" width="64" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="61.0" y="286.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">10</text>
+<rect x="130" y="262" width="79" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="169.5" y="286.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">8</text>
+<path d="M483 280 L530 280" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C29g)"/>
+<rect x="543" y="262" width="96" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="591.0" y="286.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">8</text>
+<rect x="16" y="309" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="336" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">用 upper_bound 找到首张超预算的票，再取前驱。每次成交只移除一张。</text>
+</svg>

@@ -82,7 +82,7 @@ do {
 
 重排十进制数字，求仍在 32 位有符号范围内的最小严格后继。
 
-[C55 下一个更大元素 III](C55_下一个更大元素III/题目.md)　[题解](C55_下一个更大元素III/题解.md) · [C++](C55_下一个更大元素III/C55.cpp) · [力扣 556 · 下一个更大元素 III](https://leetcode.cn/problems/next-greater-element-iii/)
+[C55 下一个更大元素 III](C55_下一个更大元素III/题目.md)　[题解](C55_下一个更大元素III/题解.md) · [C++](C55_下一个更大元素III/C55.cpp) · [力扣 556 · 下一个更大元素 III](https://leetcode.cn/problems/next-greater-element-iii/) · [放大原图](assets/C55.svg)
 
 **调用**　`std::ranges::next_permutation(s).found`。等长数字串的字典序与数值顺序一致。若有直接后继，用 `stoll` 读入，再检查是否超过 32 位有符号整数上限。
 
@@ -97,6 +97,12 @@ do {
 ```text
 13245
 ```
+
+**看图前先想**　为什么不能只调整末尾的 543 得到更大的数？
+
+![下一个更大元素 III · 样例 1 的推演](assets/C55.svg)
+
+543 已是这三位的最大排列。向左找到 2，与右边比它大的最小数字 3 交换，再反转末三位，得到 `13245`。若有多个同样大的最小候选，交换最右边的那个。比如 `133` 要交换末尾的 3，才能在反转后得到 `313`。
 
 **易错点**　`330` 已经最大。若无视返回值，恢复后的 `033` 会被误读成 33。
 
@@ -138,7 +144,7 @@ baa 已经最大。先排序到 aab，再逐次得到 aba 和 baa，两个 a 互
 
 从城市 1 出发访问其余城市各一次并返回，求总耗时恰好为 K 的路线数。
 
-[C56 Travel](C56_Travel/题目.md)　[题解](C56_Travel/题解.md) · [C++](C56_Travel/C56.cpp) · [AtCoder ABC183 C · Travel](https://atcoder.jp/contests/abc183/tasks/abc183_c)
+[C56 Travel](C56_Travel/题目.md)　[题解](C56_Travel/题解.md) · [C++](C56_Travel/C56.cpp) · [AtCoder ABC183 C · Travel](https://atcoder.jp/contests/abc183/tasks/abc183_c) · [放大原图](assets/C56.svg)
 
 **调用**　`std::next_permutation(order.begin(), order.end())`。这里用迭代器接口，直接返回布尔值。固定起点，只排列其余城市，算上返程时间后恰好等于 K 才计数。
 
@@ -157,6 +163,12 @@ baa 已经最大。先排序到 aab，再逐次得到 aba 和 baa，两个 a 互
 ```text
 2
 ```
+
+**看图前先想**　只把最后一段从城市 4 返回城市 1 的用时漏掉，第一条路线会得到多少？
+
+![Travel · 样例 1 的推演](assets/C56.svg)
+
+正向先走 1 + 2 + 4 = 7，回程再加 3 才是 10。反向依次花 3、4、2、1，也命中目标。两条路线的访问顺序不同，分别计数。
 
 **易错点**　两个城市只有一种次序。若把更新排列写到循环体之前，第一次就返回 false，唯一路线会漏算。
 

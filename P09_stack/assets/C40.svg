@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="355" viewBox="0 0 744 355" role="img" aria-labelledby="C40t C40d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C40t">C40 · 遇到矮柱，先结算高度 6 还是高度 5？</title>
+<desc id="C40d">当高度 2 出现在下标 4 时，下标 3 的高度 6 结算为 6，下标 2、3 组成的高度 5 矩形结算为 10。</desc>
+<rect x="1" y="1" width="742" height="353" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C40</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">遇到矮柱，先结算高度 6 还是高度 5？</text>
+<text x="36" y="254" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">0</text>
+<path d="M57 248 L400 248" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="225" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">1</text>
+<path d="M57 219 L400 219" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="196" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">2</text>
+<path d="M57 190 L400 190" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="167" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">3</text>
+<path d="M57 161 L400 161" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="138" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">4</text>
+<path d="M57 132 L400 132" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="109" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">5</text>
+<path d="M57 103 L400 103" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="36" y="80" text-anchor="middle" font-size="16" font-weight="400" fill="#3f5a76">6</text>
+<path d="M57 74 L400 74" stroke="#d5e1ed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="61" y="190" width="54" height="58" rx="0" fill="#e4efff" stroke="#3a83ca"/>
+<text x="88" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">0</text>
+<rect x="117" y="219" width="54" height="29" rx="0" fill="#e4efff" stroke="#3a83ca"/>
+<text x="144" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">1</text>
+<rect x="173" y="103" width="54" height="145" rx="0" fill="#e4efff" stroke="#3a83ca"/>
+<rect x="173" y="103" width="54" height="145" rx="0" fill="#d9f6ed" stroke="#008371"/>
+<text x="200" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">2</text>
+<rect x="229" y="74" width="54" height="174" rx="0" fill="#e4efff" stroke="#3a83ca"/>
+<rect x="229" y="103" width="54" height="145" rx="0" fill="#d9f6ed" stroke="#008371"/>
+<text x="256" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">3</text>
+<rect x="285" y="190" width="54" height="58" rx="0" fill="#fff1db" stroke="#d77b18"/>
+<text x="312" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">4</text>
+<rect x="341" y="161" width="54" height="87" rx="0" fill="#e4efff" stroke="#3a83ca"/>
+<text x="368" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">5</text>
+<rect x="173" y="103" width="110" height="145" rx="0" fill="#d9f6ed" stroke="#008371"/>
+<path d="M173 103 H283 V248 H173 Z" stroke="#005f51" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="228" y="169" text-anchor="middle" font-size="21" font-weight="700" fill="#005f51">5 × 2</text>
+<text x="228" y="197" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">面积 10</text>
+<text x="435" y="86" text-anchor="start" font-size="20" font-weight="700" fill="#944700">下标 4 · 当前高度 2</text>
+<text x="435" y="116" text-anchor="start" font-size="19" font-weight="400" fill="#3f5a76">比栈顶低，触发连续弹栈。</text>
+<text x="435" y="160" text-anchor="start" font-size="20" font-weight="700" fill="#15529a">先弹高度 6</text>
+<text x="435" y="190" text-anchor="start" font-size="19" font-weight="400" fill="#3f5a76">左端为 3，面积 6 × (4 − 3) = 6。</text>
+<text x="435" y="234" text-anchor="start" font-size="20" font-weight="700" fill="#005f51">再弹高度 5</text>
+<text x="435" y="264" text-anchor="start" font-size="19" font-weight="400" fill="#3f5a76">左端为 2，面积 5 × (4 − 2) = 10。</text>
+<rect x="16" y="298" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="325" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">横轴是从 0 开始的下标，纵轴是高度。最大矩形包含下标 2、3 两根柱子的底部五层。</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="330" viewBox="0 0 744 330" role="img" aria-labelledby="C26t C26d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C26t">C26 · 同站上下车 · 位置 4 需要几个座位？</title>
+<desc id="C26d">两段行程分别占用从 4 到 7 的三个座位和从 1 到 4 的两个座位。在 4 先下后上，最高载客 3 人。</desc>
+<rect x="1" y="1" width="742" height="328" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C26</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">同站上下车 · 位置 4 需要几个座位？</text>
+<text x="151" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">位置 1</text>
+<path d="M151 94 L151 231" stroke="#9eafc4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="403" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">位置 4</text>
+<path d="M403 94 L403 231" stroke="#9eafc4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="655" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">位置 7</text>
+<path d="M655 94 L655 231" stroke="#9eafc4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="24" y="127" text-anchor="start" font-size="17" font-weight="400" fill="#3f5a76">行程 1</text>
+<path d="M403 121 L655 121" stroke="#15529a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="403" cy="121" r="15" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="403" y="127" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">+</text>
+<circle cx="655" cy="121" r="15" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="655" y="127" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">−</text>
+<text x="529.0" y="107" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">3 人乘车</text>
+<text x="24" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#3f5a76">行程 2</text>
+<path d="M151 170 L403 170" stroke="#005f51" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="151" cy="170" r="15" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="151" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">+</text>
+<circle cx="403" cy="170" r="15" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="403" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">−</text>
+<text x="277.0" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2 人乘车</text>
+<rect x="72" y="210" width="158" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="151.0" y="234.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">上 2 → 载 2</text>
+<rect x="305" y="210" width="196" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="403.0" y="234.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">下 2，上 3 → 载 3</text>
+<rect x="576" y="210" width="158" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="655.0" y="234.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">下 3 → 空车</text>
+<rect x="16" y="273" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="300" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">同一站合计变化后再判断。位置 4 发车时有 2 − 2 + 3 = 3 人，恰好满座，输出 YES。</text>
+</svg>

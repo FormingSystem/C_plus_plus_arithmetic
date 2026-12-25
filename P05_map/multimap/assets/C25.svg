@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="331" viewBox="0 0 744 331" role="img" aria-labelledby="C25t C25d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C25t">C25 · 成绩降序 · 同分的两个人谁先输出？</title>
+<desc id="C25d">降序输出 Qin 90、Li 80、An 80、Li 70。同为 80 分的两条箭头保持相对顺序。</desc>
+<defs><marker id="C25b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#15529a"/></marker><marker id="C25g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker></defs>
+<rect x="1" y="1" width="742" height="329" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C25</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">成绩降序 · 同分的两个人谁先输出？</text>
+<text x="108" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">输入次序</text>
+<text x="373" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">以成绩为键</text>
+<text x="614" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">输出次序</text>
+<rect x="27" y="95" width="162" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="108.0" y="119.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">#1　Li    80</text>
+<rect x="531" y="138" width="168" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="615.0" y="162.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">Li    80</text>
+<path d="M196 113 L524 156" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C25g)"/>
+<rect x="27" y="138" width="162" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="108.0" y="162.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">#2　Qin   90</text>
+<rect x="531" y="95" width="168" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="615.0" y="119.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">Qin   90</text>
+<path d="M196 156 L524 113" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C25b)"/>
+<rect x="27" y="181" width="162" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="108.0" y="205.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">#3　An   80</text>
+<rect x="531" y="181" width="168" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="615.0" y="205.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">An   80</text>
+<path d="M196 199 L524 199" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C25g)"/>
+<rect x="27" y="224" width="162" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="108.0" y="248.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">#4　Li    70</text>
+<rect x="531" y="224" width="168" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="615.0" y="248.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">Li    70</text>
+<path d="M196 242 L524 242" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C25b)"/>
+<rect x="16" y="274" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="301" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">op = 0，按分数降序。两条 80 分记录仍按输入次序排列，先 Li 后 An。</text>
+</svg>

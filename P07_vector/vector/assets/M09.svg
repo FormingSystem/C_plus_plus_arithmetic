@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="355" viewBox="0 0 744 355" role="img" aria-labelledby="M09t M09d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="M09t">M09 · 求第二个矩形，哪一格被减掉了两次？</title>
+<desc id="M09d">第二次查询行 1 至 2、列 1 至 2，四个值为负 6、7、10、11，总和 22。左上角 1 需要补回。</desc>
+<rect x="1" y="1" width="742" height="353" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">M09</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">求第二个矩形，哪一格被减掉了两次？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="298" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="325" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">第二次查询得到 18 − 0 − (−3) + 1 = 22。四次依次输出 42、22、−3、2。</text>
+<text x="25" y="96" fill="#173550" font-size="17" font-weight="500" text-anchor="start">行 / 列</text>
+<text x="127" y="96" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">0</text>
+<text x="198" y="96" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">1</text>
+<text x="269" y="96" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">2</text>
+<text x="340" y="96" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">3</text>
+<text x="24" y="145" fill="#173550" font-size="17" font-weight="600" text-anchor="start">0</text>
+<rect x="94.5" y="116.0" width="65" height="46" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="127" y="146" fill="#9d4305" font-size="20" font-weight="650" text-anchor="middle">1</text>
+<rect x="165.5" y="116.0" width="65" height="46" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="198" y="146" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">2</text>
+<rect x="236.5" y="116.0" width="65" height="46" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="269" y="146" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">−3</text>
+<rect x="307.5" y="116.0" width="65" height="46" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="340" y="146" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">4</text>
+<text x="24" y="202" fill="#173550" font-size="17" font-weight="600" text-anchor="start">1</text>
+<rect x="94.5" y="173.0" width="65" height="46" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="127" y="203" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">5</text>
+<rect x="165.5" y="173.0" width="65" height="46" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="198" y="203" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">−6</text>
+<rect x="236.5" y="173.0" width="65" height="46" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="269" y="203" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">7</text>
+<rect x="307.5" y="173.0" width="65" height="46" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="340" y="203" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">8</text>
+<text x="24" y="259" fill="#173550" font-size="17" font-weight="600" text-anchor="start">2</text>
+<rect x="94.5" y="230.0" width="65" height="46" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="127" y="260" fill="#07569b" font-size="20" font-weight="650" text-anchor="middle">−9</text>
+<rect x="165.5" y="230.0" width="65" height="46" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="198" y="260" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">10</text>
+<rect x="236.5" y="230.0" width="65" height="46" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="269" y="260" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">11</text>
+<rect x="307.5" y="230.0" width="65" height="46" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="340" y="260" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">12</text>
+<text x="421" y="110" fill="#173550" font-size="17" font-weight="600" text-anchor="start">前三行、前三列</text>
+<rect x="622.5" y="87.5" width="77" height="33" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="661" y="110" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">18</text>
+<text x="421" y="156" fill="#07569b" font-size="17" font-weight="600" text-anchor="start">减上方一行</text>
+<rect x="622.5" y="133.5" width="77" height="33" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="661" y="156" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<text x="421" y="202" fill="#07569b" font-size="17" font-weight="600" text-anchor="start">减左侧一列</text>
+<rect x="622.5" y="179.5" width="77" height="33" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="661" y="202" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">−3</text>
+<text x="421" y="248" fill="#9d4305" font-size="17" font-weight="600" text-anchor="start">补回左上角</text>
+<rect x="622.5" y="225.5" width="77" height="33" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="661" y="248" fill="#9d4305" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<text x="415" y="289" fill="#00695c" font-size="17" font-weight="600" text-anchor="start">下标从 0 开始，绿色为所求区域。</text>
+</svg>

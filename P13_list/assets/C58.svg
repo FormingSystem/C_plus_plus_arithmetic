@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="354" viewBox="0 0 744 354" role="img" aria-labelledby="C58t C58d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C58t">C58 · 按值插入和删除，谁应该接在谁后面？</title>
+<desc id="C58d">在 9 后插入 5，删除 9 时让 4 接到 5，再把 3 插入 4 和 5 之间。</desc>
+<rect x="1" y="1" width="742" height="352" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C58</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">按值插入和删除，谁应该接在谁后面？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="297" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="324" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">最终从头到尾依次为 4、3、5、2。按值查位置，按链表顺序输出。</text>
+<text x="27" y="108" fill="#173550" font-size="18" font-weight="650" text-anchor="start">初始</text>
+<rect x="132.5" y="83.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="159" y="109" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<path d="M188 102 L220 102" stroke="#07569b" stroke-width="2"/>
+<path d="M220 102 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="222.5" y="83.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="249" y="109" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">9</text>
+<path d="M278 102 L310 102" stroke="#07569b" stroke-width="2"/>
+<path d="M310 102 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="312.5" y="83.0" width="53" height="38" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="339" y="109" fill="#9d4305" font-size="19" font-weight="650" text-anchor="middle">2</text>
+<text x="514" y="108" fill="#173550" font-size="17" font-weight="500" text-anchor="start">9 的后继是 2</text>
+<text x="27" y="162" fill="#173550" font-size="18" font-weight="650" text-anchor="start">1 9 5</text>
+<rect x="132.5" y="137.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="159" y="163" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<path d="M188 156 L220 156" stroke="#07569b" stroke-width="2"/>
+<path d="M220 156 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="222.5" y="137.0" width="53" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="249" y="163" fill="#07569b" font-size="19" font-weight="650" text-anchor="middle">9</text>
+<path d="M278 156 L310 156" stroke="#07569b" stroke-width="2"/>
+<path d="M310 156 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="312.5" y="137.0" width="53" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="339" y="163" fill="#00695c" font-size="19" font-weight="650" text-anchor="middle">5</text>
+<path d="M368 156 L400 156" stroke="#07569b" stroke-width="2"/>
+<path d="M400 156 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="402.5" y="137.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="429" y="163" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="514" y="162" fill="#173550" font-size="17" font-weight="500" text-anchor="start">在 9 后插入 5</text>
+<text x="27" y="216" fill="#173550" font-size="18" font-weight="650" text-anchor="start">2 9</text>
+<rect x="132.5" y="191.0" width="53" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="159" y="217" fill="#07569b" font-size="19" font-weight="650" text-anchor="middle">4</text>
+<path d="M188 210 L220 210" stroke="#07569b" stroke-width="2"/>
+<path d="M220 210 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="222.5" y="191.0" width="53" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="249" y="217" fill="#00695c" font-size="19" font-weight="650" text-anchor="middle">5</text>
+<path d="M278 210 L310 210" stroke="#07569b" stroke-width="2"/>
+<path d="M310 210 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="312.5" y="191.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="339" y="217" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="514" y="216" fill="#173550" font-size="17" font-weight="500" text-anchor="start">删 9，4 接到 5</text>
+<text x="27" y="270" fill="#173550" font-size="18" font-weight="650" text-anchor="start">1 4 3</text>
+<rect x="132.5" y="245.0" width="53" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="159" y="271" fill="#07569b" font-size="19" font-weight="650" text-anchor="middle">4</text>
+<path d="M188 264 L220 264" stroke="#07569b" stroke-width="2"/>
+<path d="M220 264 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="222.5" y="245.0" width="53" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="249" y="271" fill="#00695c" font-size="19" font-weight="650" text-anchor="middle">3</text>
+<path d="M278 264 L310 264" stroke="#07569b" stroke-width="2"/>
+<path d="M310 264 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="312.5" y="245.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="339" y="271" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">5</text>
+<path d="M368 264 L400 264" stroke="#07569b" stroke-width="2"/>
+<path d="M400 264 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="402.5" y="245.0" width="53" height="38" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="429" y="271" fill="#455f78" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="514" y="270" fill="#173550" font-size="17" font-weight="500" text-anchor="start">在 4 后插入 3</text>
+</svg>

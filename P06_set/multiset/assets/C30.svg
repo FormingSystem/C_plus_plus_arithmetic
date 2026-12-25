@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="321" viewBox="0 0 744 321" role="img" aria-labelledby="C30t C30d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C30t">C30 · 近邻重复 · 下标和值分别满足哪个范围？</title>
+<desc id="C30d">上方下标 0、1 构成旧窗口，下方数值轴高亮 2 到 4。旧值 2 在范围内，8 在范围外。</desc>
+<rect x="1" y="1" width="742" height="319" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C30</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">近邻重复 · 下标和值分别满足哪个范围？</text>
+<text x="22" y="88" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">下标</text>
+<text x="204" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">0</text>
+<text x="298" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">1</text>
+<text x="392" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">2</text>
+<text x="486" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">3</text>
+<text x="22" y="126" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">读入顺序</text>
+<rect x="160" y="102" width="88" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="204.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<rect x="254" y="102" width="88" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="298.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">8</text>
+<rect x="348" y="102" width="88" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="392.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">3</text>
+<rect x="442" y="102" width="88" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="486.0" y="126.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">9</text>
+<text x="565" y="125" text-anchor="start" font-size="17" font-weight="700" fill="#944700">当前值 x = 3</text>
+<path d="M163 146 V157 H339 V146" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="251" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">旧窗口含 2 和 8</text>
+<text x="22" y="222" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">数值轴</text>
+<rect x="256" y="195" width="136" height="35" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<path d="M138 216 L680 216" stroke="#66849b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M147 211 L147 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="147" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">0</text>
+<path d="M206 211 L206 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="206" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">1</text>
+<path d="M265 211 L265 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="265" y="247" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">2</text>
+<path d="M324 211 L324 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="324" y="247" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<path d="M383 211 L383 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="383" y="247" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<path d="M442 211 L442 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="442" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">5</text>
+<path d="M501 211 L501 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="501" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">6</text>
+<path d="M560 211 L560 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="560" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">7</text>
+<path d="M619 211 L619 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="619" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">8</text>
+<path d="M678 211 L678 221" stroke="#3f5a76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="678" y="247" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">9</text>
+<circle cx="265" cy="216" r="16" fill="#d9f6ed" stroke="#008371" stroke-width="2"/>
+<text x="265" y="222" text-anchor="middle" font-size="18" font-weight="700" fill="#005f51">2</text>
+<circle cx="619" cy="216" r="16" fill="#e4efff" stroke="#3a83ca" stroke-width="2"/>
+<text x="619" y="222" text-anchor="middle" font-size="18" font-weight="700" fill="#15529a">8</text>
+<rect x="16" y="264" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="291" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">下标差 2，数值差 1。lower_bound(2) 找到 2，没有超过上界 4，输出 YES。</text>
+</svg>

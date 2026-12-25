@@ -89,7 +89,7 @@ for (int c = 4; c >= 2; --c) {
 
 每次上 1 级或 2 级，求恰好到顶的走法数。
 
-[C45 爬楼梯](C45_爬楼梯/题目.md) · [力扣 70](https://leetcode.cn/problems/climbing-stairs/) · [题解](C45_爬楼梯/题解.md) · [C++](C45_爬楼梯/C45.cpp)
+[C45 爬楼梯](C45_爬楼梯/题目.md) · [力扣 70](https://leetcode.cn/problems/climbing-stairs/) · [题解](C45_爬楼梯/题解.md) · [C++](C45_爬楼梯/C45.cpp) · [放大原图](assets/C45.svg)
 
 **调用**　`std::vector<int> ways(n + 1, 0)`。设第 0 级有一种空走法。到达第 i 级的最后一步来自第 i−1 级或第 i−2 级，直接相加。
 
@@ -105,11 +105,17 @@ for (int c = 4; c >= 2; --c) {
 8
 ```
 
+**看图前先想**　到达第 5 级的最后一步若跨两级，之前共有几种走法？
+
+![爬楼梯 · 样例 1 的推演](assets/C45.svg)
+
+跨两级必须先到第 3 级，`ways[3] = 3`。另有 `ways[4] = 5` 种走法从第 4 级跨一级，两类相加为 8。
+
 ### C46　最小路径和
 
 非负网格中只向右或向下走，求包含起终点的最小路径和。
 
-[C46 最小路径和](C46_最小路径和/题目.md) · [力扣 64](https://leetcode.cn/problems/minimum-path-sum/) · [题解](C46_最小路径和/题解.md) · [C++](C46_最小路径和/C46.cpp)
+[C46 最小路径和](C46_最小路径和/题目.md) · [力扣 64](https://leetcode.cn/problems/minimum-path-sum/) · [题解](C46_最小路径和/题解.md) · [C++](C46_最小路径和/C46.cpp) · [放大原图](assets/C46.svg)
 
 **调用**　`std::min(dp[j], dp[j - 1])`。首行只能从左边来，首列只能从上面来。其余格子取上方与左方的较小和，再加当前值。
 
@@ -128,11 +134,17 @@ for (int c = 4; c >= 2; --c) {
 8
 ```
 
+**看图前先想**　更新终点之前，`dp[1]` 和 `dp[2]` 分别来自哪一格？
+
+![最小路径和 · 样例 1 的推演](assets/C46.svg)
+
+终点左侧已经更新为 8，`dp[j]` 仍保存上方的 7。当前格写入 `min(7, 8) + 1 = 8`，最优路径经过 1、3、1、2、1。
+
 ### C47　三角形最小路径和
 
 从三角形顶端走到底部，每次二选一，求最小路径和。
 
-[C47 三角形最小路径和](C47_三角形最小路径和/题目.md) · [力扣 120](https://leetcode.cn/problems/triangle/) · [题解](C47_三角形最小路径和/题解.md) · [C++](C47_三角形最小路径和/C47.cpp)
+[C47 三角形最小路径和](C47_三角形最小路径和/题目.md) · [力扣 120](https://leetcode.cn/problems/triangle/) · [题解](C47_三角形最小路径和/题解.md) · [C++](C47_三角形最小路径和/C47.cpp) · [放大原图](assets/C47.svg)
 
 **调用**　`std::min(dp[j], dp[j + 1])`。先复制底行。上一行的第 j 项只能接下方第 j 或 j+1 项，取较小值再加本项。
 
@@ -151,6 +163,12 @@ for (int c = 4; c >= 2; --c) {
 ```text
 15
 ```
+
+**看图前先想**　第三行中间的 1 可以接到哪两个底行值？
+
+![三角形最小路径和 · 样例 1 的推演](assets/C47.svg)
+
+两个后继是 7 和 4。计算 `1 + min(7, 4) = 5`，再往上得到 3 + 5 = 8，最后根结点为 7 + 8 = 15。
 
 ## 进阶例题 · 滚动数组与使用次数
 
@@ -187,7 +205,7 @@ for (int c = 4; c >= 2; --c) {
 
 硬币数量不限，求恰好付款所需的最少枚数。
 
-[A18 零钱兑换](A18_零钱兑换/题目.md) · [力扣 322](https://leetcode.cn/problems/coin-change/) · [题解](A18_零钱兑换/题解.md) · [C++](A18_零钱兑换/A18.cpp)
+[A18 零钱兑换](A18_零钱兑换/题目.md) · [力扣 322](https://leetcode.cn/problems/coin-change/) · [题解](A18_零钱兑换/题解.md) · [C++](A18_零钱兑换/A18.cpp) · [放大原图](assets/A18.svg)
 
 **调用**　`std::min(dp[amount], dp[amount - coin] + 1)`。金额正序更新，允许读到本轮已有的解。只有零金额初始可达。
 
@@ -204,11 +222,17 @@ for (int c = 4; c >= 2; --c) {
 2
 ```
 
+**看图前先想**　处理面额 3 时，金额 6 应该读哪一轮的金额 3？
+
+![零钱兑换 · 样例 1 的推演](assets/A18.svg)
+
+正序枚举会先把 `dp[3]` 更新为 1，再用 `dp[3] + 1` 把 `dp[6]` 更新为 2。这一步允许重复使用面额 3。
+
 ### A34　最长公共子序列
 
 允许删去任意字符，求两串中能保持相同顺序的最长长度。
 
-[A34 最长公共子序列](A34_最长公共子序列/题目.md) · [力扣 1143](https://leetcode.cn/problems/longest-common-subsequence/) · [题解](A34_最长公共子序列/题解.md) · [C++](A34_最长公共子序列/A34.cpp)
+[A34 最长公共子序列](A34_最长公共子序列/题目.md) · [力扣 1143](https://leetcode.cn/problems/longest-common-subsequence/) · [题解](A34_最长公共子序列/题解.md) · [C++](A34_最长公共子序列/A34.cpp) · [放大原图](assets/A34.svg)
 
 **调用**　`s.swap(t)、std::max(above, dp[j - 1])`。把较短字符串放在列上，复用一行 `dp`。用 `diagonal` 保存匹配所需的旧左上角。
 
@@ -225,13 +249,19 @@ ace
 3
 ```
 
+**看图前先想**　读到 b 时，前面已匹配的 a 会丢掉吗？
+
+![最长公共子序列 · 样例 1 的推演](assets/A34.svg)
+
+两串末字符不同时，`std::max` 保留上方和左侧的较大值。读到 c 时用左上格的 1 加一，读到 e 时用 2 加一，最终长度是 3。
+
 ## 综合例题 · 区间、树和已访问集合
 
 ### A29　Slimes
 
 每次合并相邻两只史莱姆，求最终只剩一只的最小总费用。
 
-[A29 Slimes](A29_Slimes/题目.md) · [AtCoder DP N](https://atcoder.jp/contests/dp/tasks/dp_n?lang=en) · [题解](A29_Slimes/题解.md) · [C++](A29_Slimes/A29.cpp)
+[A29 Slimes](A29_Slimes/题目.md) · [AtCoder DP N](https://atcoder.jp/contests/dp/tasks/dp_n?lang=en) · [题解](A29_Slimes/题解.md) · [C++](A29_Slimes/A29.cpp) · [放大原图](assets/A29.svg)
 
 **调用**　`min(best, dp[l][k] + dp[k + 1][r] + total)`。按区间长度从短到长填表，枚举最后一次合并的分界。
 
@@ -248,11 +278,17 @@ ace
 28
 ```
 
+**看图前先想**　先合中间两个 3，只花 6，为什么仍然输给先花 7 的方案？
+
+![Slimes · 样例 1 的推演](assets/A29.svg)
+
+先合中间得到 `4 6 4`，下一次至少要花 10。把最后一次合并的分界放在中间，左右各花 7，最后花 14，`dp[0][3]` 取 28。
+
 ### A35　没有上司的舞会
 
 直接上下级不能同时参加舞会，求最大快乐指数总和。
 
-[A35 没有上司的舞会](A35_没有上司的舞会/题目.md) · [洛谷 P1352](https://www.luogu.com.cn/problem/P1352) · [题解](A35_没有上司的舞会/题解.md) · [C++](A35_没有上司的舞会/A35.cpp)
+[A35 没有上司的舞会](A35_没有上司的舞会/题目.md) · [洛谷 P1352](https://www.luogu.com.cn/problem/P1352) · [题解](A35_没有上司的舞会/题解.md) · [C++](A35_没有上司的舞会/A35.cpp) · [放大原图](assets/A35.svg)
 
 **调用**　`order.rbegin()、std::max(take[u], skip[u])`。把直接上下级关系连成树。逆序先计算所有子树，再决定邀请当前职员或不邀请的最优结果。
 
@@ -277,11 +313,17 @@ ace
 13
 ```
 
+**看图前先想**　如果邀请 1，为什么还能邀请 4 和 5？
+
+![没有上司的舞会 · 样例 1 的推演](assets/A35.svg)
+
+1 和 4、5 之间隔着 2。`take[1]` 只能接上 `skip[2]` 和 `skip[3]`，总和为 `5 + 8 + 0 = 13`。跳过 1 最多得到 11。
+
 ### A30　Hamiltonian Flights
 
 从城市 1 飞到 n，每座城市恰好访问一次，求航线方案数。
 
-[A30 Hamiltonian Flights](A30_Hamiltonian_Flights/题目.md) · [CSES 1690](https://cses.fi/problemset/task/1690/) · [题解](A30_Hamiltonian_Flights/题解.md) · [C++](A30_Hamiltonian_Flights/A30.cpp)
+[A30 Hamiltonian Flights](A30_Hamiltonian_Flights/题目.md) · [CSES 1690](https://cses.fi/problemset/task/1690/) · [题解](A30_Hamiltonian_Flights/题解.md) · [C++](A30_Hamiltonian_Flights/A30.cpp) · [放大原图](assets/A30.svg)
 
 **调用**　`dp[mask * n + u]、std::countr_zero(unused)`。用访问集合和当前城市作下标。枚举可直达且未访问的城市，只有其他城市都到过后才能进入终点。
 
@@ -302,6 +344,12 @@ ace
 ```text
 2
 ```
+
+**看图前先想**　状态 `0111` 已经访问了前三座城市，还缺少哪条信息？
+
+![Hamiltonian Flights · 样例 1 的推演](assets/A30.svg)
+
+要知道最后停在 2 还是 3，才能查当前城市的出边。样例两种末站都能飞到 4，因此完整状态的计数是 `1 + 1 = 2`。删去 2 → 4 后，只有在 3 结束前三站的路径能完成。
 
 ## 相邻题型与其他接口
 

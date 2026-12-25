@@ -86,7 +86,7 @@ front 和 back 返回引用。pop_front 删过期项，pop_back 删失去竞争�
 
 实现有固定容量的双端队列，支持两端插删和查询。
 
-[C34 设计循环双端队列](C34_设计循环双端队列/题目.md)　[题解](C34_设计循环双端队列/题解.md) · [C++](C34_设计循环双端队列/C34.cpp) · [力扣 641](https://leetcode.cn/problems/design-circular-deque/)
+[C34 设计循环双端队列](C34_设计循环双端队列/题目.md)　[题解](C34_设计循环双端队列/题解.md) · [C++](C34_设计循环双端队列/C34.cpp) · [力扣 641](https://leetcode.cn/problems/design-circular-deque/) · [放大原图](assets/C34.svg)
 
 **调用**　`d.push_front(value)、d.back()、d.pop_back()`。先用 isFull 或 isEmpty 检查操作能否进行。只在可行时修改队列。
 
@@ -116,6 +116,12 @@ isEmpty
 8
 0
 ```
+
+**看图前先想**　第三次插入失败后，再读取队尾，得到 2 还是 3？
+
+![设计循环双端队列 · 样例 1 的推演](assets/C34.svg)
+
+先判 `isFull()`，只有未满时才执行 `push_back`。试图插入 2 时容量已满，`back()` 仍为 3。删去队尾后还能从队首读到 8。
 
 **易错点**　容量 1 的队列已有 0，再插入应返回假。取出前 0 是合法值，空队列读取才返回 −1。
 
@@ -152,7 +158,7 @@ isEmpty
 
 有负数，求长度在 L 至 R 之间的连续段最大和。
 
-[C35 Maximum Subarray Sum II](C35_Maximum_Subarray_Sum_II/题目.md)　[题解](C35_Maximum_Subarray_Sum_II/题解.md) · [C++](C35_Maximum_Subarray_Sum_II/C35.cpp) · [CSES 1644](https://cses.fi/problemset/task/1644/)
+[C35 Maximum Subarray Sum II](C35_Maximum_Subarray_Sum_II/题目.md)　[题解](C35_Maximum_Subarray_Sum_II/题解.md) · [C++](C35_Maximum_Subarray_Sum_II/C35.cpp) · [CSES 1644](https://cses.fi/problemset/task/1644/) · [放大原图](assets/C35.svg)
 
 **调用**　`q.pop_front()、q.pop_back()、q.front()`。`P[0]=0`，r 从 L 开始。队列存下标，范围为 `[max(0,r-R),r-L]`，队首对应最小前缀，候选和为 `P[r]-P[q.front()]`。
 
@@ -169,6 +175,12 @@ isEmpty
 12
 ```
 
+**看图前先想**　当右端是第 6 项时，为什么可以减去前 2 项的和，却不能减去空前缀？
+
+![Maximum Subarray Sum II · 样例 1 的推演](assets/C35.svg)
+
+取 `j=2` 时长度为 4，减空前缀会超长。`q.front()` 指向合法前缀的最小值 −2，故 `P[6] - P[2] = 10 - (−2) = 12`。
+
 **易错点**　恰好 R 项的左端不能提前删，全负时答案也可能为负。
 
 ## 综合例题 · 改变出队理由
@@ -181,7 +193,7 @@ isEmpty
 
 有负数，找总和至少为K的最短非空连续段。
 
-[M11 和至少为 K 的最短子数组](M11_和至少为K的最短子数组/题目.md)　[题解](M11_和至少为K的最短子数组/题解.md) · [C++](M11_和至少为K的最短子数组/M11.cpp) · [力扣 862](https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/)
+[M11 和至少为 K 的最短子数组](M11_和至少为K的最短子数组/题目.md)　[题解](M11_和至少为K的最短子数组/题解.md) · [C++](M11_和至少为K的最短子数组/M11.cpp) · [力扣 862](https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/) · [放大原图](assets/M11.svg)
 
 **调用**　`candidates.pop_front()、candidates.pop_back()`。前缀和递增排列。队头达标就更新并反复弹出，队尾淘汰被支配的旧前缀。
 
@@ -197,6 +209,12 @@ isEmpty
 ```text
 3
 ```
+
+**看图前先想**　读到前缀和 −1 时，为什么能删去下标 1 和 0？
+
+![和至少为 K 的最短子数组 · 样例 1 的推演](assets/M11.svg)
+
+新下标 2 更晚，前缀和还更小。以后用它作左边界，区间更短、和更大。到 `r=5` 时与队首做差，`6 - (-1) = 7`，对应第 3 至 5 项，共 3 项。
 
 ### A36　到达角落需要移除障碍物的最小数目
 

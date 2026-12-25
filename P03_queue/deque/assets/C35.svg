@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="348" viewBox="0 0 744 348" role="img" aria-labelledby="C35t C35d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C35t">C35 · 长度限制 2 至 4 · 固定右端 6，应减去哪个前缀？</title>
+<desc id="C35d">前缀和 10 对应右端 6。可减的前缀为 −2、2、5，取最小值 −2，得到绿色区间 4、3、−1、6。</desc>
+<rect x="1" y="1" width="742" height="346" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C35</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">长度限制 2 至 4 · 固定右端 6，应减去哪个前缀？</text>
+<text x="26" y="83" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">前缀下标</text>
+<text x="164" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">0</text>
+<text x="240" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">1</text>
+<text x="316" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">2</text>
+<text x="392" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">3</text>
+<text x="468" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">4</text>
+<text x="544" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">5</text>
+<text x="620" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">6</text>
+<text x="696" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">7</text>
+<text x="26" y="126" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">前缀和 P</text>
+<rect x="129" y="102" width="70" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="164.0" y="126.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">0</text>
+<rect x="205" y="102" width="70" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="240.0" y="126.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">5</text>
+<rect x="281" y="102" width="70" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="316.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">-2</text>
+<rect x="357" y="102" width="70" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="392.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<rect x="433" y="102" width="70" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="468.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">5</text>
+<rect x="509" y="102" width="70" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="544.0" y="126.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">4</text>
+<rect x="585" y="102" width="70" height="36" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="620.0" y="126.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">10</text>
+<rect x="661" y="102" width="70" height="36" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="696.0" y="126.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">2</text>
+<path d="M281 147 V159 H503 V147" stroke="#15529a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="392" y="183" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">可选下标 2 至 4</text>
+<text x="26" y="223" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">原数列</text>
+<rect x="205" y="198" width="70" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="240.0" y="222.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">5</text>
+<rect x="281" y="198" width="70" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="316.0" y="222.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">-7</text>
+<rect x="357" y="198" width="70" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="392.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="433" y="198" width="70" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="468.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<rect x="509" y="198" width="70" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="544.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">-1</text>
+<rect x="585" y="198" width="70" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="620.0" y="222.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">6</text>
+<rect x="661" y="198" width="70" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="696.0" y="222.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">-8</text>
+<path d="M357 243 V255 H655 V243" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="506" y="279" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">第 3 至 6 项，长度 4</text>
+<rect x="16" y="291" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="318" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">从 10 减去合法前缀中的最小值 −2，得到 12。枚举其余右端也无法超过它。</text>
+</svg>

@@ -182,14 +182,13 @@ def check_origin(key, question, prompt, seen):
 def check_figure(key, directory, card, answer):
     """校验读者在接口课与题解中看到的是否为同一幅本题原图。"""
     figure = directory.parent / "assets" / (key + ".svg")
+    require(figure.is_file(), figure, f"{key} 缺少样例图")
     for page, text, prefix in ((directory.parent / "README.md", card, ""),
                                (directory / "题解.md", answer, "../")):
         images = re.findall(r"!\[[^\n]+?\]\(([^)\n]+\.svg)\)", text)
         links = re.findall(r"\[放大原图\]\(([^)\n]+)\)", text)
-        expected = [f"{prefix}assets/{key}.svg"] if figure.is_file() else []
+        expected = [f"{prefix}assets/{key}.svg"]
         require(images == links == expected, page, f"{key} 内嵌图或放大原图与题号不一致")
-    if not figure.is_file():
-        return
     try:
         svg = ET.fromstring(read(figure))
     except ET.ParseError as error:
@@ -237,7 +236,7 @@ def check_practice_tables(book, paths, references):
         if group:
             require(found == {key for key in paths if key.startswith(group)}, page, "题号范围有误")
         elif name == "样例推演.md":
-            require(found == illustrated and len(found) == 35, page, "样例推演目录应覆盖 35 幅图")
+            require(found == illustrated == set(paths), page, "样例推演目录必须逐题覆盖全部推演图")
         else:
             require(len(found) == 23, page, "图论与树应收录 23 道原题")
     return len(illustrated)
@@ -303,6 +302,9 @@ def check_material(root, bank, read_examples):
     for page in page_sets:
         check_outline(page, read(page))
     check_chapters(guide, (catalogue, classics), lessons)
+    lab_index = book / "接口实验.md"
+    lab_rows = [line for line in read(lab_index).splitlines() if line.startswith("| [")]
+    require(len(lab_rows) == len(lessons), lab_index, "接口实验目录应逐节列出实验")
     indices = {}
     for index, keys in ((catalogue, expected), (classics, {k for k in expected if k[0] == "C"})):
         content = read(index)
@@ -320,6 +322,12 @@ def check_material(root, bank, read_examples):
     references = {}
     for folder, doc in sorted(lessons.items()):
         page = folder / "README.md"
+        require((folder / "接口实验.cpp").is_file() and "[实验源码](接口实验.cpp)" in doc,
+                page, "缺少对应接口实验或源码链接")
+        lab = (folder / "接口实验.cpp").relative_to(root).as_posix()
+        rows = [line for line in lab_rows if f"](../{lab})" in line]
+        require(len(rows) == 1 and f"](../{page.relative_to(root).as_posix()})" in rows[0],
+                lab_index, f"{folder.name} 的接口与实验源码不匹配")
         for index in (guide, root / "README.md"):
             require(page.relative_to(root).as_posix() in read(index), index, f"未关联 {folder.name}")
         heads = re.findall(r"^## (接口起步|题型归纳|基础例题|进阶例题|综合例题)\b", doc, re.M)

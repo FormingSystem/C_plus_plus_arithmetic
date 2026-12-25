@@ -80,7 +80,7 @@ auto [cost, u, v] = e.front();
 
 按总分、语文成绩、学号排序，只输出前五名的学号和总分。
 
-[C50 【NOIP 2007 普及组】 奖学金](C50_奖学金/题目.md)　[题解](C50_奖学金/题解.md) · [C++](C50_奖学金/C50.cpp) · [洛谷 P1093](https://www.luogu.com.cn/problem/P1093)
+[C50 【NOIP 2007 普及组】 奖学金](C50_奖学金/题目.md)　[题解](C50_奖学金/题解.md) · [C++](C50_奖学金/C50.cpp) · [洛谷 P1093](https://www.luogu.com.cn/problem/P1093) · [放大原图](assets/C50.svg)
 
 **调用**　`rank.emplace_back(-total, -a, id)`。以输入次序作为学号，把两项降序键取负，按元组的默认升序排序。
 
@@ -106,6 +106,12 @@ auto [cost, u, v] = e.front();
 5 18
 ```
 
+**看图前先想**　1 号、2 号和 3 号都是 20 分，哪一列先打破平局？
+
+![【NOIP 2007 普及组】 奖学金 · 样例 1 的推演](assets/C50.svg)
+
+先比较语文，2 号和 3 号的 9 分都高于 1 号的 8 分。再比较学号，顺序是 2、3、1。元组按 `(-总分, -语文, 学号)` 升序排列。
+
 **易错点**　学号从 1 计数，无须从输入额外读取，前两项相等时学号较小者在前。
 
 ## 进阶例题 · 安排同刻事件
@@ -114,7 +120,7 @@ auto [cost, u, v] = e.front();
 
 入住和离店日均占用房间，给出最少房间数与房间分配。
 
-[C51 Room Allocation](C51_Room_Allocation/题目.md)　[题解](C51_Room_Allocation/题解.md) · [C++](C51_Room_Allocation/C51.cpp) · [CSES 1164](https://cses.fi/problemset/task/1164/)
+[C51 Room Allocation](C51_Room_Allocation/题目.md)　[题解](C51_Room_Allocation/题解.md) · [C++](C51_Room_Allocation/C51.cpp) · [CSES 1164](https://cses.fi/problemset/task/1164/) · [放大原图](assets/C51.svg)
 
 **调用**　`events.emplace_back(start, 0, i)、events.emplace_back(end, 1, i)`。按日期排序，同日先入住再退房。小根堆管理已空出的房号。
 
@@ -134,6 +140,12 @@ auto [cost, u, v] = e.front();
 3
 3 1 2 1
 ```
+
+**看图前先想**　第 3 天顾客 2 退房，能直接把房间给当天入住的顾客 1 吗？
+
+![Room Allocation · 样例 1 的推演](assets/C51.svg)
+
+图中两个实心端点都占房。同日先入住再退房，第 3 天须开 3 号房。第 5 天最小空房号已是 1，分给顾客 4。按原输入顺序读出房号 `3 1 2 1`。
 
 **易错点**　甲今天退房，乙今天入住，两个顾客不能共用一间房。
 

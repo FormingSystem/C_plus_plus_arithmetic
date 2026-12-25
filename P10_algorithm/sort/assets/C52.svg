@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="327" viewBox="0 0 744 327" role="img" aria-labelledby="C52t C52d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C52t">C52 · 去重后，容器大小在哪一步改变？</title>
+<desc id="C52d">排序后保留前缀 1、2、3，unique 返回待删尾段，erase 后大小从 6 变为 3。</desc>
+<rect x="1" y="1" width="742" height="325" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C52</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">去重后，容器大小在哪一步改变？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="270" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="297" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">问号表示尾段值不可依赖。erase 后逐行输出 1、2、3。</text>
+<text x="24" y="103" fill="#173550" font-size="17" font-weight="600" text-anchor="start">输入</text>
+<rect x="122.0" y="80.0" width="64" height="34" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="154" y="103" fill="#455f78" font-size="18" font-weight="500" text-anchor="middle">3</text>
+<rect x="192.0" y="80.0" width="64" height="34" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="224" y="103" fill="#455f78" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<rect x="262.0" y="80.0" width="64" height="34" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="294" y="103" fill="#455f78" font-size="18" font-weight="500" text-anchor="middle">3</text>
+<rect x="332.0" y="80.0" width="64" height="34" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="364" y="103" fill="#455f78" font-size="18" font-weight="500" text-anchor="middle">2</text>
+<rect x="402.0" y="80.0" width="64" height="34" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="434" y="103" fill="#455f78" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<rect x="472.0" y="80.0" width="64" height="34" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="504" y="103" fill="#455f78" font-size="18" font-weight="500" text-anchor="middle">3</text>
+<text x="568" y="103" fill="#173550" font-size="17" font-weight="600" text-anchor="start">size = 6</text>
+<text x="24" y="149" fill="#173550" font-size="17" font-weight="600" text-anchor="start">sort</text>
+<rect x="122.0" y="126.0" width="64" height="34" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="154" y="149" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="192.0" y="126.0" width="64" height="34" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="224" y="149" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="262.0" y="126.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="294" y="149" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">2</text>
+<rect x="332.0" y="126.0" width="64" height="34" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="364" y="149" fill="#9d4305" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="402.0" y="126.0" width="64" height="34" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="434" y="149" fill="#9d4305" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="472.0" y="126.0" width="64" height="34" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="504" y="149" fill="#9d4305" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<text x="568" y="149" fill="#173550" font-size="17" font-weight="600" text-anchor="start">size = 6</text>
+<text x="24" y="195" fill="#173550" font-size="17" font-weight="600" text-anchor="start">unique</text>
+<rect x="122.0" y="172.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="154" y="195" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="192.0" y="172.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="224" y="195" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">2</text>
+<rect x="262.0" y="172.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="294" y="195" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="332.0" y="172.0" width="64" height="34" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="364" y="195" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">?</text>
+<rect x="402.0" y="172.0" width="64" height="34" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="434" y="195" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">?</text>
+<rect x="472.0" y="172.0" width="64" height="34" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="504" y="195" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">?</text>
+<text x="568" y="195" fill="#173550" font-size="17" font-weight="600" text-anchor="start">size = 6</text>
+<text x="24" y="241" fill="#173550" font-size="17" font-weight="600" text-anchor="start">erase</text>
+<rect x="122.0" y="218.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="154" y="241" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="192.0" y="218.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="224" y="241" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">2</text>
+<rect x="262.0" y="218.0" width="64" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="294" y="241" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<text x="568" y="241" fill="#00695c" font-size="17" font-weight="600" text-anchor="start">size = 3</text>
+<path d="M329 165 L329 254" stroke="#9d4305" stroke-width="2" stroke-dasharray="5 5"/>
+</svg>

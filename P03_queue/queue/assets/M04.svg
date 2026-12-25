@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="397" viewBox="0 0 744 397" role="img" aria-labelledby="M04t M04d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="M04t">M04 · 同一格的两次到达，为什么都要保留？</title>
+<desc id="M04d">绿色数字表示一条 9 步路线，绕行到第 4 步仍未消障。第 8 步使用唯一的消障机会。</desc>
+<rect x="1" y="1" width="742" height="395" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">M04</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">同一格的两次到达，为什么都要保留？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="340" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="367" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">从 0 步起算。第 8 步穿过橙色障碍，第 9 步到达终点，共用一次消除机会。</text>
+<rect x="28.5" y="88.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="52" y="117" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">0</text>
+<rect x="93.5" y="88.0" width="47" height="44" rx="6" fill="#ffe8ec" stroke="#c9475b"/>
+<text x="117" y="117" fill="#ad2336" font-size="20" font-weight="650" text-anchor="middle">×</text>
+<rect x="158.5" y="88.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="182" y="117" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">4</text>
+<rect x="223.5" y="88.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="247" y="117" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">5</text>
+<rect x="288.5" y="88.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="312" y="117" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">6</text>
+<rect x="28.5" y="149.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="52" y="178" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">1</text>
+<rect x="93.5" y="149.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="117" y="178" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">2</text>
+<rect x="158.5" y="149.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="182" y="178" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">3</text>
+<rect x="223.5" y="149.0" width="47" height="44" rx="6" fill="#ffe8ec" stroke="#c9475b"/>
+<text x="247" y="178" fill="#ad2336" font-size="20" font-weight="650" text-anchor="middle">×</text>
+<rect x="288.5" y="149.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="312" y="178" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">7</text>
+<rect x="28.5" y="210.0" width="47" height="44" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="52" y="239" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">·</text>
+<rect x="93.5" y="210.0" width="47" height="44" rx="6" fill="#ffe8ec" stroke="#c9475b"/>
+<text x="117" y="239" fill="#ad2336" font-size="20" font-weight="650" text-anchor="middle">×</text>
+<rect x="158.5" y="210.0" width="47" height="44" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="182" y="239" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">·</text>
+<rect x="223.5" y="210.0" width="47" height="44" rx="6" fill="#ffe8ec" stroke="#c9475b"/>
+<text x="247" y="239" fill="#ad2336" font-size="20" font-weight="650" text-anchor="middle">×</text>
+<rect x="288.5" y="210.0" width="47" height="44" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="312" y="239" fill="#9d4305" font-size="20" font-weight="650" text-anchor="middle">8</text>
+<rect x="28.5" y="271.0" width="47" height="44" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="52" y="300" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">·</text>
+<rect x="93.5" y="271.0" width="47" height="44" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="117" y="300" fill="#173550" font-size="20" font-weight="650" text-anchor="middle">·</text>
+<rect x="158.5" y="271.0" width="47" height="44" rx="6" fill="#ffe8ec" stroke="#c9475b"/>
+<text x="182" y="300" fill="#ad2336" font-size="20" font-weight="650" text-anchor="middle">×</text>
+<rect x="223.5" y="271.0" width="47" height="44" rx="6" fill="#ffe8ec" stroke="#c9475b"/>
+<text x="247" y="300" fill="#ad2336" font-size="20" font-weight="650" text-anchor="middle">×</text>
+<rect x="288.5" y="271.0" width="47" height="44" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="312" y="300" fill="#00695c" font-size="20" font-weight="650" text-anchor="middle">9</text>
+<path d="M52 133 L52 148" stroke="#00695c" stroke-width="2"/>
+<path d="M52 148 l-5.00 -9.00 l10.00 -0.00 Z" fill="#00695c"/>
+<path d="M77 171 L92 171" stroke="#00695c" stroke-width="2"/>
+<path d="M92 171 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<path d="M142 171 L157 171" stroke="#00695c" stroke-width="2"/>
+<path d="M157 171 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<path d="M182 148 L182 133" stroke="#00695c" stroke-width="2"/>
+<path d="M182 133 l5.00 9.00 l-10.00 -0.00 Z" fill="#00695c"/>
+<path d="M207 110 L222 110" stroke="#00695c" stroke-width="2"/>
+<path d="M222 110 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<path d="M272 110 L287 110" stroke="#00695c" stroke-width="2"/>
+<path d="M287 110 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<path d="M312 133 L312 148" stroke="#00695c" stroke-width="2"/>
+<path d="M312 148 l-5.00 -9.00 l10.00 -0.00 Z" fill="#00695c"/>
+<path d="M312 194 L312 209" stroke="#00695c" stroke-width="2"/>
+<path d="M312 209 l-5.00 -9.00 l10.00 -0.00 Z" fill="#00695c"/>
+<path d="M312 255 L312 270" stroke="#00695c" stroke-width="2"/>
+<path d="M312 270 l-5.00 -9.00 l10.00 -0.00 Z" fill="#00695c"/>
+<text x="374" y="102" fill="#173550" font-size="18" font-weight="650" text-anchor="start">到达 (0,2) 的两种状态</text>
+<text x="374" y="133" fill="#173550" font-size="17" font-weight="500" text-anchor="start">坐标从 0 起算，格内数字是步数。</text>
+<text x="374" y="177" fill="#ad2336" font-size="18" font-weight="650" text-anchor="start">直接向右两步</text>
+<text x="374" y="208" fill="#173550" font-size="17" font-weight="500" text-anchor="start">必须穿过障碍，已无消除机会。</text>
+<text x="374" y="252" fill="#00695c" font-size="18" font-weight="650" text-anchor="start">下、右、右、上，绕行四步</text>
+<text x="374" y="283" fill="#173550" font-size="17" font-weight="500" text-anchor="start">仍有一次机会，留到 (2,4) 使用。</text>
+<text x="374" y="320" fill="#173550" font-size="16" font-weight="500" text-anchor="start">× 为未穿过的障碍，点号为空地。</text>
+</svg>

@@ -102,7 +102,7 @@ b
 
 返回两个数组中都出现过的值，每个值只保留一次。
 
-[C27 两个数组的交集](C27_两个数组的交集/题目.md) · [力扣 349](https://leetcode.cn/problems/intersection-of-two-arrays/) · [题解](C27_两个数组的交集/题解.md) · [C++](C27_两个数组的交集/C27.cpp)
+[C27 两个数组的交集](C27_两个数组的交集/题目.md) · [力扣 349](https://leetcode.cn/problems/intersection-of-two-arrays/) · [题解](C27_两个数组的交集/题解.md) · [C++](C27_两个数组的交集/C27.cpp) · [放大原图](assets/C27.svg)
 
 **调用**　`left.contains(x)、common.insert(x)`。第一张表只查存在性，第二张表负责去重。平台接受任意顺序，本地按升序输出。
 
@@ -120,13 +120,19 @@ b
 1 2 5
 ```
 
+**看图前先想**　第二组里有两个 5，为什么扫描到第二个时结果不变？
+
+![两个数组的交集 · 样例 1 的推演](assets/C27.svg)
+
+两次 `left.contains(5)` 都返回真，但第二次 `common.insert(5)` 没有新增键。7 在第一组查不到，最终只有 1、2、5。
+
 ## 综合例题 · 按值连接相邻段
 
 ### C28　最长连续序列
 
 求无序数组中最长连续整数序列的长度，要求线性时间。
 
-[C28 最长连续序列](C28_最长连续序列/题目.md) · [力扣 128](https://leetcode.cn/problems/longest-consecutive-sequence/) · [题解](C28_最长连续序列/题解.md) · [C++](C28_最长连续序列/C28.cpp)
+[C28 最长连续序列](C28_最长连续序列/题目.md) · [力扣 128](https://leetcode.cn/problems/longest-consecutive-sequence/) · [题解](C28_最长连续序列/题解.md) · [C++](C28_最长连续序列/C28.cpp) · [放大原图](assets/C28.svg)
 
 **调用**　`values.contains(x - 1)、values.contains(end + 1)`。用 unordered_set 去重。只从无前驱的数开始向右找，每个不同的数只属于一段。
 
@@ -142,6 +148,12 @@ b
 ```text
 4
 ```
+
+**看图前先想**　2 出现两次，怎样避免从同一段中间反复向右找？
+
+![最长连续序列 · 样例 1 的推演](assets/C28.svg)
+
+先用 `unordered_set` 去重，再查 `values.contains(x - 1)`。只有 1、100、200 没有前驱。从 1 连续查到 4，5 不存在，段长为 4。
 
 ## 相邻题型与其他接口
 

@@ -83,7 +83,7 @@ if (p != pos.end()) order.splice(order.begin(), order, p->second);
 
 多行独立输入，按 Home 和 End 的键盘操作还原各行文本。
 
-[C57 Broken Keyboard (a.k.a. Beiju Text)](C57_Broken_Keyboard/题目.md)　[题解](C57_Broken_Keyboard/题解.md) · [C++](C57_Broken_Keyboard/C57.cpp) · [UVa 11988](https://onlinejudge.org/external/119/11988.pdf)
+[C57 Broken Keyboard (a.k.a. Beiju Text)](C57_Broken_Keyboard/题目.md)　[题解](C57_Broken_Keyboard/题解.md) · [C++](C57_Broken_Keyboard/C57.cpp) · [UVa 11988](https://onlinejudge.org/external/119/11988.pdf) · [放大原图](assets/C57.svg)
 
 **调用**　`line.insert(cursor, c)`。光标常在行首和行尾间跳转，链表在已知位置前插入，无需整体搬移字符。
 
@@ -101,6 +101,12 @@ yzCDabx
 ab
 ```
 
+**看图前先想**　按下行首键后连续输入 C、D，为什么得到 CDab 而非 DCab？
+
+![Broken Keyboard (a.k.a. Beiju Text) · 样例 1 的推演](assets/C57.svg)
+
+光标指向右侧原有的 a。先在它前面插入 C，再在它前面插入 D，两个新字符按输入顺序保留。下一行重新建空链表，连续两次回到行首也不会沿用旧文本。
+
 **易错点**　`x[ab` 应得 `abx`。若把插入返回的迭代器赋给光标，下次会插在 a 前，得到 `bax`。
 
 ## 进阶例题 · 按值定位后增删
@@ -109,7 +115,7 @@ ab
 
 按指定值找到位置，在其后插入新值，或删除已存在的值。
 
-[C58 Insert or Erase](C58_Insert_or_Erase/题目.md)　[题解](C58_Insert_or_Erase/题解.md) · [C++](C58_Insert_or_Erase/C58.cpp) · [AtCoder ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en)
+[C58 Insert or Erase](C58_Insert_or_Erase/题目.md)　[题解](C58_Insert_or_Erase/题解.md) · [C++](C58_Insert_or_Erase/C58.cpp) · [AtCoder ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e?lang=en) · [放大原图](assets/C58.svg)
 
 **调用**　`line.insert(std::next(it->second), y)、line.erase(it->second)`。有序映射保存值到链表迭代器的对应关系，插入后记录新迭代器，删除后同步清理索引。
 
@@ -129,6 +135,12 @@ ab
 ```text
 4 3 5 2
 ```
+
+**看图前先想**　删除 9 之后，插入 3 之前，4 的右邻是谁？
+
+![Insert or Erase · 样例 1 的推演](assets/C58.svg)
+
+先把 5 插到 9 与 2 之间。删除 9 后，4 的右邻成为 5。对 4 的迭代器调用 `std::next`，在返回位置前插入 3，得到 `4 3 5 2`。
 
 **易错点**　`insert` 在指定位置之前插入，要在 x 之后插入，先取得 x 的下一个位置。
 

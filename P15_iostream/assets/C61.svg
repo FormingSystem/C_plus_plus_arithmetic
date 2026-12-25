@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="331" viewBox="0 0 744 331" role="img" aria-labelledby="C61t C61d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C61t">C61 · 两次读取都成功，才输出一行</title>
+<desc id="C61d">三组整数对依次得到 3、7、17。再读不满一组，循环退出。</desc>
+<rect x="1" y="1" width="742" height="329" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C61</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">两次读取都成功，才输出一行</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="274" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="301" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">第一行的 1 是加数。末组 8 和 9 只计算一次，文件结束后不再输出。</text>
+<text x="92" y="94" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">读取 a</text>
+<text x="273" y="94" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">读取 b</text>
+<text x="454" y="94" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">流状态</text>
+<text x="635" y="94" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">本轮输出</text>
+<rect x="37.0" y="111.0" width="110" height="32" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="92" y="133" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="218.0" y="111.0" width="110" height="32" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="273" y="133" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">2</text>
+<path d="M151 127 L212 127" stroke="#07569b" stroke-width="2"/>
+<path d="M212 127 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<path d="M332 127 L390 127" stroke="#07569b" stroke-width="2"/>
+<path d="M390 127 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="394.0" y="111.0" width="120" height="32" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="454" y="133" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">成功</text>
+<path d="M518 127 L572 127" stroke="#00695c" stroke-width="2"/>
+<path d="M572 127 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<rect x="579.0" y="111.0" width="112" height="32" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="635" y="133" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="37.0" y="152.0" width="110" height="32" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="92" y="174" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="218.0" y="152.0" width="110" height="32" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="273" y="174" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">4</text>
+<path d="M151 168 L212 168" stroke="#07569b" stroke-width="2"/>
+<path d="M212 168 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<path d="M332 168 L390 168" stroke="#07569b" stroke-width="2"/>
+<path d="M390 168 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="394.0" y="152.0" width="120" height="32" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="454" y="174" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">成功</text>
+<path d="M518 168 L572 168" stroke="#00695c" stroke-width="2"/>
+<path d="M572 168 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<rect x="579.0" y="152.0" width="112" height="32" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="635" y="174" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<rect x="37.0" y="193.0" width="110" height="32" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="92" y="215" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">8</text>
+<rect x="218.0" y="193.0" width="110" height="32" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="273" y="215" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">9</text>
+<path d="M151 209 L212 209" stroke="#07569b" stroke-width="2"/>
+<path d="M212 209 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<path d="M332 209 L390 209" stroke="#07569b" stroke-width="2"/>
+<path d="M390 209 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="394.0" y="193.0" width="120" height="32" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="454" y="215" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">成功</text>
+<path d="M518 209 L572 209" stroke="#00695c" stroke-width="2"/>
+<path d="M572 209 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<rect x="579.0" y="193.0" width="112" height="32" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="635" y="215" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">17</text>
+<rect x="37.0" y="234.0" width="110" height="32" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="92" y="256" fill="#9d4305" font-size="18" font-weight="650" text-anchor="middle">读不到</text>
+<rect x="218.0" y="234.0" width="110" height="32" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="273" y="256" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">未读入</text>
+<path d="M151 250 L212 250" stroke="#07569b" stroke-width="2"/>
+<path d="M212 250 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<path d="M332 250 L390 250" stroke="#07569b" stroke-width="2"/>
+<path d="M390 250 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="394.0" y="234.0" width="120" height="32" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="454" y="256" fill="#9d4305" font-size="18" font-weight="650" text-anchor="middle">失败</text>
+<path d="M518 250 L572 250" stroke="#9d4305" stroke-width="2"/>
+<path d="M572 250 l-9.00 5.00 l0.00 -10.00 Z" fill="#9d4305"/>
+<rect x="579.0" y="234.0" width="112" height="32" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="635" y="256" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">无</text>
+</svg>

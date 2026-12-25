@@ -73,7 +73,7 @@ int largest = *scores.rbegin();
 
 按预算拿走不超预算的最贵一张票。
 
-[C29 Concert Tickets](C29_Concert_Tickets/题目.md) · [CSES 1091](https://cses.fi/problemset/task/1091/) · [题解](C29_Concert_Tickets/题解.md) · [C++](C29_Concert_Tickets/C29.cpp)
+[C29 Concert Tickets](C29_Concert_Tickets/题目.md) · [CSES 1091](https://cses.fi/problemset/task/1091/) · [题解](C29_Concert_Tickets/题解.md) · [C++](C29_Concert_Tickets/C29.cpp) · [放大原图](assets/C29.svg)
 
 **调用**　`tickets.upper_bound(budget)、tickets.erase(it)`。查到的第一个严格超预算位置若为 begin()，就没有前驱。否则退一步并只删一张票。
 
@@ -95,13 +95,19 @@ int largest = *scores.rbegin();
 8
 ```
 
+**看图前先想**　两张票同为 5，第一位顾客付 5 后，第二位预算 6 的顾客还能买到吗？
+
+![Concert Tickets · 样例 1 的推演](assets/C29.svg)
+
+`upper_bound(5)` 停在 8，回退一步卖出一张 5。`erase(it)` 还会留下另一张 5。第四位顾客预算 5 时仅剩 8，找不到前驱，输出 −1。
+
 ## 进阶例题 · 在窗口内查值域
 
 ### C30　存在重复元素 III
 
 能否找到同时满足下标差和值差上限的一对元素？
 
-[C30 存在重复元素 III](C30_存在重复元素III/题目.md) · [力扣 220](https://leetcode.cn/problems/contains-duplicate-iii/) · [题解](C30_存在重复元素III/题解.md) · [C++](C30_存在重复元素III/C30.cpp)
+[C30 存在重复元素 III](C30_存在重复元素III/题目.md) · [力扣 220](https://leetcode.cn/problems/contains-duplicate-iii/) · [题解](C30_存在重复元素III/题解.md) · [C++](C30_存在重复元素III/C30.cpp) · [放大原图](assets/C30.svg)
 
 **调用**　`values.lower_bound(x - valueDiff)、values.erase(values.find(nums[i - indexDiff]))`。窗口保留下标距离合格的旧项。查第一个不小于下界的值，检查它是否仍在上界内。
 
@@ -117,6 +123,12 @@ int largest = *scores.rbegin();
 ```text
 YES
 ```
+
+**看图前先想**　查询下标 2 时，能不能先把下标 0 的值删掉？
+
+![存在重复元素 III · 样例 1 的推演](assets/C30.svg)
+
+下标差恰好为 2，旧值 2 仍合法。先在 `[2,4]` 内查找，`lower_bound(2)` 返回 2，数值差也满足，不必继续读后面的 9 来判断。
 
 ## 综合例题 · 动态维护中位数
 
@@ -149,7 +161,7 @@ YES
 
 ## 相邻题型与其他接口
 
-- [M02 将区间分为最少组数](../../P05_map/map/M02_将区间分为最少组数/题目.md)　闭区间分组，同组区间不能共享端点，求最少组数。 在 r+1 才释放区间。最大覆盖数是组数下界，按左端点放置可以达到这个下界。
+- [M02 将区间分为最少组数](../../P05_map/map/M02_将区间分为最少组数/题目.md)　把闭区间分成尽量少的组。同组区间不得相交，只有一个公共端点也算相交。 在 r+1 才释放区间。最大覆盖数是组数下界，按左端点放置可以达到这个下界。
 - [C27 两个数组的交集](../set/C27_两个数组的交集/题目.md)　返回两个数组中都出现过的值，每个值只保留一次。 第一张表只查存在性，第二张表负责去重。平台接受任意顺序，本地按升序输出。
 
 [04 映射与集合](../../周末算法备考/01_标准库/04_映射与集合.md) · [七章目录](../../周末算法备考/01_标准库/README.md) · [按题名找](../../周末算法备考/题库.md) · [图论与树](../../周末算法备考/图论.md) · [模拟卷](../../周末算法备考/03_模拟/README.md) · [仓库首页](../../README.md)

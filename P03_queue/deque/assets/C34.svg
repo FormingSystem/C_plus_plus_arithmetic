@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="417" viewBox="0 0 744 417" role="img" aria-labelledby="C34t C34d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C34t">C34 · 容量为 2 · 满队时尝试插入会改变队尾吗？</title>
+<desc id="C34d">八次调用后，前三次队列依次为仅 3、8 和 3、仍为 8 和 3。第三次插入失败，第六次删除后只剩 8。</desc>
+<rect x="1" y="1" width="742" height="415" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C34</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">容量为 2 · 满队时尝试插入会改变队尾吗？</text>
+<text x="125" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">调用</text>
+<text x="351" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">调用后 · 队首到队尾</text>
+<text x="585" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">返回值</text>
+<text x="125" y="111" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">insertLast(3)</text>
+<rect x="261" y="91" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="111.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">3</text>
+<rect x="541" y="91" width="88" height="28" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="585.0" y="111.0" text-anchor="middle" font-size="16" font-weight="400" fill="#13314b">1</text>
+<text x="125" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">insertFront(8)</text>
+<rect x="261" y="124" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="144.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="355" y="124" width="88" height="28" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="399.0" y="144.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15529a">3</text>
+<rect x="541" y="124" width="88" height="28" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="585.0" y="144.0" text-anchor="middle" font-size="16" font-weight="400" fill="#13314b">1</text>
+<text x="125" y="177" text-anchor="middle" font-size="16" font-weight="700" fill="#944700">insertLast(2)</text>
+<rect x="261" y="157" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="177.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="355" y="157" width="88" height="28" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="399.0" y="177.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15529a">3</text>
+<rect x="541" y="157" width="88" height="28" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="585.0" y="177.0" text-anchor="middle" font-size="16" font-weight="700" fill="#944700">0</text>
+<text x="645" y="177" text-anchor="start" font-size="16" font-weight="700" fill="#944700">已满</text>
+<text x="125" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">getRear()</text>
+<rect x="261" y="190" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="210.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="355" y="190" width="88" height="28" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="399.0" y="210.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15529a">3</text>
+<rect x="541" y="190" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="585.0" y="210.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">3</text>
+<text x="125" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">isFull()</text>
+<rect x="261" y="223" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="243.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="355" y="223" width="88" height="28" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="399.0" y="243.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15529a">3</text>
+<rect x="541" y="223" width="88" height="28" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="585.0" y="243.0" text-anchor="middle" font-size="16" font-weight="400" fill="#13314b">1</text>
+<text x="125" y="276" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">deleteLast()</text>
+<rect x="261" y="256" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="276.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="541" y="256" width="88" height="28" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="585.0" y="276.0" text-anchor="middle" font-size="16" font-weight="400" fill="#13314b">1</text>
+<text x="125" y="309" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">getFront()</text>
+<rect x="261" y="289" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="309.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="541" y="289" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="585.0" y="309.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<text x="125" y="342" text-anchor="middle" font-size="16" font-weight="700" fill="#13314b">isEmpty()</text>
+<rect x="261" y="322" width="88" height="28" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="305.0" y="342.0" text-anchor="middle" font-size="16" font-weight="700" fill="#005f51">8</text>
+<rect x="541" y="322" width="88" height="28" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="585.0" y="342.0" text-anchor="middle" font-size="16" font-weight="400" fill="#13314b">0</text>
+<rect x="16" y="360" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="387" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">第三次插入失败，内容仍为 8、3，尾值为 3。删除队尾后还剩 8，判空返回 0。</text>
+</svg>

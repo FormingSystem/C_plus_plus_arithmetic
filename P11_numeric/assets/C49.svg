@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="317" viewBox="0 0 744 317" role="img" aria-labelledby="C49t C49d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C49t">C49 · 每组张数相同，能把两种牌都分完吗？</title>
+<desc id="C49d">两张 4 和四张 9，每两张同牌面一组，共分成三组。</desc>
+<rect x="1" y="1" width="742" height="315" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C49</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">每组张数相同，能把两种牌都分完吗？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="260" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="287" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">组大小 X = 2，六张牌恰好分成三组，返回 true。</text>
+<text x="27" y="120" fill="#173550" font-size="18" font-weight="600" text-anchor="start">牌面 4</text>
+<rect x="107" y="80" width="124" height="68" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<rect x="119.5" y="88.5" width="43" height="51" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="141" y="121" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">4</text>
+<rect x="175.5" y="88.5" width="43" height="51" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="197" y="121" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">4</text>
+<text x="396" y="120" fill="#173550" font-size="17" font-weight="600" text-anchor="start">共 2 张</text>
+<path d="M470 114 L502 114" stroke="#00695c" stroke-width="2"/>
+<path d="M502 114 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<text x="512" y="121" fill="#00695c" font-size="19" font-weight="650" text-anchor="start">gcd(0, 2) = 2</text>
+<text x="27" y="206" fill="#173550" font-size="18" font-weight="600" text-anchor="start">牌面 9</text>
+<rect x="107" y="166" width="124" height="68" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<rect x="119.5" y="174.5" width="43" height="51" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="141" y="207" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">9</text>
+<rect x="175.5" y="174.5" width="43" height="51" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="197" y="207" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">9</text>
+<rect x="241" y="166" width="124" height="68" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<rect x="253.5" y="174.5" width="43" height="51" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="275" y="207" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">9</text>
+<rect x="309.5" y="174.5" width="43" height="51" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="331" y="207" fill="#455f78" font-size="21" font-weight="500" text-anchor="middle">9</text>
+<text x="396" y="206" fill="#173550" font-size="17" font-weight="600" text-anchor="start">共 4 张</text>
+<path d="M470 200 L502 200" stroke="#00695c" stroke-width="2"/>
+<path d="M502 200 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<text x="512" y="207" fill="#00695c" font-size="19" font-weight="650" text-anchor="start">gcd(2, 4) = 2</text>
+</svg>

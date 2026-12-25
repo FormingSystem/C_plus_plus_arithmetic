@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="388" viewBox="0 0 744 388" role="img" aria-labelledby="C31t C31d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C31t">C31 · 约瑟夫出圈 · 每轮从队首重新报 1</title>
+<desc id="C31d">队首两人移到队尾，首轮 3 离队，下一轮 6 离队。全部出圈顺序为 3、6、2、7、5、1、4。</desc>
+<rect x="1" y="1" width="742" height="386" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C31</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">约瑟夫出圈 · 每轮从队首重新报 1</text>
+<text x="25" y="84" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">起始队列</text>
+<rect x="172" y="60" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="206.5" y="84.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="247" y="60" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="281.5" y="84.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<rect x="322" y="60" width="69" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="356.5" y="84.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<rect x="397" y="60" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="431.5" y="84.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">4</text>
+<rect x="472" y="60" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="506.5" y="84.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">5</text>
+<rect x="547" y="60" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="581.5" y="84.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">6</text>
+<rect x="622" y="60" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="656.5" y="84.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">7</text>
+<text x="25" y="142" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">轮转两次</text>
+<rect x="172" y="118" width="69" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="206.5" y="142.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<rect x="247" y="118" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="281.5" y="142.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">4</text>
+<rect x="322" y="118" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="356.5" y="142.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">5</text>
+<rect x="397" y="118" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="431.5" y="142.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">6</text>
+<rect x="472" y="118" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="506.5" y="142.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">7</text>
+<rect x="547" y="118" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="581.5" y="142.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">1</text>
+<rect x="622" y="118" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="656.5" y="142.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<text x="25" y="200" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">3 出圈后</text>
+<rect x="172" y="176" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="206.5" y="200.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">4</text>
+<rect x="247" y="176" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="281.5" y="200.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">5</text>
+<rect x="322" y="176" width="69" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="356.5" y="200.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">6</text>
+<rect x="397" y="176" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="431.5" y="200.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">7</text>
+<rect x="472" y="176" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="506.5" y="200.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">1</text>
+<rect x="547" y="176" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="581.5" y="200.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">2</text>
+<text x="25" y="258" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">再轮转两次</text>
+<rect x="172" y="234" width="69" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="206.5" y="258.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">6</text>
+<rect x="247" y="234" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="281.5" y="258.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">7</text>
+<rect x="322" y="234" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="356.5" y="258.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">1</text>
+<rect x="397" y="234" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="431.5" y="258.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">2</text>
+<rect x="472" y="234" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="506.5" y="258.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">4</text>
+<rect x="547" y="234" width="69" height="36" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="581.5" y="258.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">5</text>
+<text x="25" y="310" text-anchor="start" font-size="17" font-weight="700" fill="#3f5a76">出圈顺序</text>
+<rect x="172" y="286" width="69" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="206.5" y="310.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">3</text>
+<rect x="247" y="286" width="69" height="36" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="281.5" y="310.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">6</text>
+<rect x="322" y="286" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="356.5" y="310.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">2</text>
+<rect x="397" y="286" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="431.5" y="310.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">7</text>
+<rect x="472" y="286" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="506.5" y="310.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">5</text>
+<rect x="547" y="286" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="581.5" y="310.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">1</text>
+<rect x="622" y="286" width="69" height="36" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="656.5" y="310.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">4</text>
+<rect x="16" y="331" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="358" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">m = 3。蓝色两人移到队尾，绿色一人出圈。只剩两人时，(3 − 1) % 2 = 0。</text>
+</svg>

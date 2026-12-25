@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="344" viewBox="0 0 744 344" role="img" aria-labelledby="C62t C62d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C62t">C62 · 每行长短不同，什么时候结算？</title>
+<desc id="C62d">按行计算 1 加 2 得 3，单个 7 得 7，最后一行 5、6、7、8 合计 26。</desc>
+<rect x="1" y="1" width="742" height="342" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C62</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">每行长短不同，什么时候结算？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="287" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="314" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">最后一行个位列和为 26，写下 6，向十位进 2。本地逐行输出 3、7、26。</text>
+<text x="26" y="94" fill="#173550" font-size="16" font-weight="600" text-anchor="start">getline 取一行</text>
+<text x="228" y="94" fill="#173550" font-size="16" font-weight="600" text-anchor="start">本行的整数</text>
+<text x="531" y="94" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">个位列和</text>
+<text x="644" y="94" fill="#173550" font-size="16" font-weight="600" text-anchor="start">输出</text>
+<rect x="25.0" y="112.0" width="142" height="38" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="96" y="137" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">1  2</text>
+<path d="M170 131 L199 131" stroke="#07569b" stroke-width="2"/>
+<path d="M199 131 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="205.0" y="112.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="231" y="137" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="263.0" y="112.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="289" y="137" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">2</text>
+<path d="M443 131 L487 131" stroke="#07569b" stroke-width="2"/>
+<path d="M487 131 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="494.5" y="112.0" width="75" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="532" y="137" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<path d="M574 131 L615 131" stroke="#00695c" stroke-width="2"/>
+<path d="M615 131 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<rect x="621.5" y="112.0" width="81" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="662" y="137" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="25.0" y="169.0" width="142" height="38" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="96" y="194" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<path d="M170 188 L199 188" stroke="#07569b" stroke-width="2"/>
+<path d="M199 188 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="205.0" y="169.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="231" y="194" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<path d="M443 188 L487 188" stroke="#07569b" stroke-width="2"/>
+<path d="M487 188 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="494.5" y="169.0" width="75" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="532" y="194" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<path d="M574 188 L615 188" stroke="#00695c" stroke-width="2"/>
+<path d="M615 188 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<rect x="621.5" y="169.0" width="81" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="662" y="194" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<rect x="25.0" y="226.0" width="142" height="38" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="96" y="251" fill="#173550" font-size="18" font-weight="650" text-anchor="middle">5  6  7  8</text>
+<path d="M170 245 L199 245" stroke="#07569b" stroke-width="2"/>
+<path d="M199 245 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="205.0" y="226.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="231" y="251" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">5</text>
+<rect x="263.0" y="226.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="289" y="251" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">6</text>
+<rect x="321.0" y="226.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="347" y="251" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<rect x="379.0" y="226.0" width="52" height="38" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="405" y="251" fill="#07569b" font-size="18" font-weight="650" text-anchor="middle">8</text>
+<path d="M443 245 L487 245" stroke="#07569b" stroke-width="2"/>
+<path d="M487 245 l-9.00 5.00 l0.00 -10.00 Z" fill="#07569b"/>
+<rect x="494.5" y="226.0" width="75" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="532" y="251" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">26</text>
+<path d="M574 245 L615 245" stroke="#00695c" stroke-width="2"/>
+<path d="M615 245 l-9.00 5.00 l0.00 -10.00 Z" fill="#00695c"/>
+<rect x="621.5" y="226.0" width="81" height="38" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="662" y="251" fill="#00695c" font-size="18" font-weight="650" text-anchor="middle">26</text>
+</svg>

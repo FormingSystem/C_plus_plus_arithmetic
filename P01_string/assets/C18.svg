@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="341" viewBox="0 0 740 341" role="img" aria-labelledby="C18t C18d" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+<title id="C18t">C18 · 原串接在自己后面，哪一个窗口对应左移？</title>
+<desc id="C18d">原串 aabc 拼接两次。下标 2 至 5 恰好为 bcaa，等于向左旋转两次的结果。</desc>
+<rect x="1" y="1" width="738" height="339" rx="13" fill="#fff" stroke="#b4c9db"/>
+<rect x="18" y="13" width="65" height="33" rx="5" fill="#163956" stroke="#163956"/>
+<text x="50.5" y="36.5" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">C18</text>
+<text x="98" y="36" text-anchor="start" font-size="20" fill="#203c54" font-weight="700">原串接在自己后面，哪一个窗口对应左移？</text>
+<path d="M19 57 L720 57" stroke="#d3e2eb" stroke-width="1.3" fill="none"/>
+<text x="23" y="109" text-anchor="start" font-size="17" fill="#203c54" font-weight="700">拼接下标</text>
+<rect x="138" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="171.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">0</text>
+<rect x="210" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="243.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">1</text>
+<rect x="282" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="315.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">2</text>
+<rect x="354" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="387.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">3</text>
+<rect x="426" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="459.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">4</text>
+<rect x="498" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="531.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">5</text>
+<rect x="570" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="603.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">6</text>
+<rect x="642" y="84" width="67" height="38" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="675.5" y="109" text-anchor="middle" font-size="18" fill="#40596c">7</text>
+<text x="23" y="167" text-anchor="start" font-size="17" fill="#203c54" font-weight="700">拼接串</text>
+<rect x="138" y="142" width="67" height="38" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="171.5" y="167" text-anchor="middle" font-size="18" fill="#203c54">a</text>
+<rect x="210" y="142" width="67" height="38" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="243.5" y="167" text-anchor="middle" font-size="18" fill="#203c54">a</text>
+<rect x="282" y="142" width="67" height="38" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="315.5" y="167" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">b</text>
+<rect x="354" y="142" width="67" height="38" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="387.5" y="167" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">c</text>
+<rect x="426" y="142" width="67" height="38" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="459.5" y="167" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">a</text>
+<rect x="498" y="142" width="67" height="38" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="531.5" y="167" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">a</text>
+<rect x="570" y="142" width="67" height="38" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="603.5" y="167" text-anchor="middle" font-size="18" fill="#203c54">b</text>
+<rect x="642" y="142" width="67" height="38" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="675.5" y="167" text-anchor="middle" font-size="18" fill="#203c54">c</text>
+<text x="23" y="225" text-anchor="start" font-size="17" fill="#203c54" font-weight="700">目标窗口</text>
+<rect x="282" y="200" width="67" height="38" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="315.5" y="225" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">b</text>
+<rect x="354" y="200" width="67" height="38" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="387.5" y="225" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">c</text>
+<rect x="426" y="200" width="67" height="38" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="459.5" y="225" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">a</text>
+<rect x="498" y="200" width="67" height="38" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="531.5" y="225" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">a</text>
+<path d="M423 72 L423 247" stroke="#944008" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<text x="370" y="272" text-anchor="middle" font-size="17" fill="#40596c">虚线左边取末尾 bc，右边接回开头 aa。目标长度和原串相同。</text>
+<rect x="17" y="287" width="706" height="39" rx="6" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="370" y="312.5" text-anchor="middle" font-size="16" fill="#00614f" font-weight="700">aabc 左移一次得到 abca，再左移一次得到 bcaa。首次命中下标 2，输出 YES。</text>
+</svg>

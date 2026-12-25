@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="365" viewBox="0 0 744 365" role="img" aria-labelledby="C51t C51d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C51t">C51 · 第 3 天有人退房，为什么还要开新房？</title>
+<desc id="C51d">第 3 天顾客 2、3、1 同时占房。第 5 天顾客 4 可复用房间 1。</desc>
+<rect x="1" y="1" width="742" height="363" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C51</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">第 3 天有人退房，为什么还要开新房？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="308" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="335" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">第 3 天占用达到峰值，至少需要 3 间。按顾客 1 至 4 的顺序输出 3 1 2 1。</text>
+<text x="192" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">1 日</text>
+<text x="284" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">2 日</text>
+<text x="376" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">3 日</text>
+<text x="468" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">4 日</text>
+<text x="560" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">5 日</text>
+<text x="652" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">6 日</text>
+<path d="M192 108 L192 291" stroke="#b3c8dc" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M284 108 L284 291" stroke="#b3c8dc" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M376 108 L376 291" stroke="#9d4305" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M468 108 L468 291" stroke="#b3c8dc" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M560 108 L560 291" stroke="#b3c8dc" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M652 108 L652 291" stroke="#b3c8dc" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="26" y="134" fill="#173550" font-size="17" font-weight="500" text-anchor="start">顾客 2</text>
+<rect x="182" y="111" width="204" height="34" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="284.0" y="134" fill="#07569b" font-size="17" font-weight="600" text-anchor="middle">1 号房</text>
+<text x="192" y="134" fill="#07569b" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="376" y="134" fill="#07569b" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="26" y="182" fill="#173550" font-size="17" font-weight="500" text-anchor="start">顾客 3</text>
+<rect x="274" y="159" width="204" height="34" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="376.0" y="182" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">2 号房</text>
+<text x="284" y="182" fill="#00695c" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="468" y="182" fill="#00695c" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="26" y="230" fill="#173550" font-size="17" font-weight="500" text-anchor="start">顾客 1</text>
+<rect x="366" y="207" width="204" height="34" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="468.0" y="230" fill="#9d4305" font-size="17" font-weight="600" text-anchor="middle">3 号房</text>
+<text x="376" y="230" fill="#9d4305" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="560" y="230" fill="#9d4305" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="26" y="278" fill="#173550" font-size="17" font-weight="500" text-anchor="start">顾客 4</text>
+<rect x="550" y="255" width="112" height="34" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="606.0" y="278" fill="#07569b" font-size="17" font-weight="600" text-anchor="middle">1 号房</text>
+<text x="560" y="278" fill="#07569b" font-size="16" font-weight="600" text-anchor="middle">●</text>
+<text x="652" y="278" fill="#07569b" font-size="16" font-weight="600" text-anchor="middle">●</text>
+</svg>

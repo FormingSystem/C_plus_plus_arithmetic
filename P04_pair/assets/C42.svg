@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="355" viewBox="0 0 744 355" role="img" aria-labelledby="C42t C42d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C42t">C42 · 闭区间刺点 · 箭落在气球的端点也算命中</title>
+<desc id="C42d">五个区间按右端排列。坐标 3 的箭穿过前三段，坐标 8 的箭穿过后两段，端点命中有效。</desc>
+<defs><marker id="C42o" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#944700"/></marker></defs>
+<rect x="1" y="1" width="742" height="353" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C42</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">闭区间刺点 · 箭落在气球的端点也算命中</text>
+<text x="168" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">1</text>
+<path d="M168 94 L168 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="225" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">2</text>
+<path d="M225 94 L225 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="282" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">3</text>
+<path d="M282 94 L282 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="339" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">4</text>
+<path d="M339 94 L339 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="396" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">5</text>
+<path d="M396 94 L396 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="453" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">6</text>
+<path d="M453 94 L453 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="510" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">7</text>
+<path d="M510 94 L510 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="567" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">8</text>
+<path d="M567 94 L567 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="624" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">9</text>
+<path d="M624 94 L624 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="681" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#3f5a76">10</text>
+<path d="M681 94 L681 277" stroke="#c7d8e9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 5"/>
+<text x="34" y="118" text-anchor="start" font-size="17" font-weight="700" fill="#005f51">[2, 3]</text>
+<path d="M225 112 L282 112" stroke="#005f51" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="225" cy="112" r="6" fill="#005f51"/>
+<circle cx="282" cy="112" r="6" fill="#005f51"/>
+<text x="34" y="154" text-anchor="start" font-size="17" font-weight="700" fill="#005f51">[1, 4]</text>
+<path d="M168 148 L339 148" stroke="#005f51" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="168" cy="148" r="6" fill="#005f51"/>
+<circle cx="339" cy="148" r="6" fill="#005f51"/>
+<text x="34" y="190" text-anchor="start" font-size="17" font-weight="700" fill="#005f51">[3, 7]</text>
+<path d="M282 184 L510 184" stroke="#005f51" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="282" cy="184" r="6" fill="#005f51"/>
+<circle cx="510" cy="184" r="6" fill="#005f51"/>
+<text x="34" y="226" text-anchor="start" font-size="17" font-weight="700" fill="#15529a">[6, 8]</text>
+<path d="M453 220 L567 220" stroke="#15529a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="453" cy="220" r="6" fill="#15529a"/>
+<circle cx="567" cy="220" r="6" fill="#15529a"/>
+<text x="34" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#15529a">[8, 10]</text>
+<path d="M567 256 L681 256" stroke="#15529a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="567" cy="256" r="6" fill="#15529a"/>
+<circle cx="681" cy="256" r="6" fill="#15529a"/>
+<path d="M282 280 L282 91" stroke="#944700" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C42o)"/>
+<path d="M567 280 L567 91" stroke="#944700" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C42o)"/>
+<rect x="16" y="298" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="325" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">按右端升序扫描。在 3 放一箭命中前三个区间，在 8 放一箭命中后两个，共 2 箭。</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="339" viewBox="0 0 740 339" role="img" aria-labelledby="C21t C21d" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+<title id="C21t">C21 · 顺序不同的两串，怎样核对每种字母的次数？</title>
+<desc id="C21d">第一串 aabbc 的 a、b、c 分别有 2、2、1 个，减去 bcaba 的次数后各项为零。</desc>
+<rect x="1" y="1" width="738" height="337" rx="13" fill="#fff" stroke="#b4c9db"/>
+<rect x="18" y="13" width="65" height="33" rx="5" fill="#163956" stroke="#163956"/>
+<text x="50.5" y="36.5" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">C21</text>
+<text x="98" y="36" text-anchor="start" font-size="20" fill="#203c54" font-weight="700">顺序不同的两串，怎样核对每种字母的次数？</text>
+<path d="M19 57 L720 57" stroke="#d3e2eb" stroke-width="1.3" fill="none"/>
+<text x="107" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">已处理</text>
+<text x="272" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">a</text>
+<text x="390" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">b</text>
+<text x="508" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">c</text>
+<text x="650" y="88" text-anchor="middle" font-size="17" fill="#40596c" font-weight="700">其余 23 项</text>
+<text x="25" y="131" text-anchor="start" font-size="17" fill="#203c54" font-weight="700">加完 aabbc</text>
+<rect x="215" y="104" width="113" height="42" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="271.5" y="131" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">2</text>
+<rect x="333" y="104" width="113" height="42" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="389.5" y="131" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">2</text>
+<rect x="451" y="104" width="113" height="42" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="507.5" y="131" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">1</text>
+<rect x="585" y="104" width="130" height="42" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="650" y="131" text-anchor="middle" font-size="18" fill="#40596c">0</text>
+<text x="25" y="186" text-anchor="start" font-size="17" fill="#203c54" font-weight="700">再减 bc</text>
+<rect x="215" y="159" width="113" height="42" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="271.5" y="186" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">2</text>
+<rect x="333" y="159" width="113" height="42" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="389.5" y="186" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">1</text>
+<rect x="451" y="159" width="113" height="42" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="507.5" y="186" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">0</text>
+<rect x="585" y="159" width="130" height="42" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="650" y="186" text-anchor="middle" font-size="18" fill="#40596c">0</text>
+<text x="25" y="241" text-anchor="start" font-size="17" fill="#203c54" font-weight="700">继续减 aba</text>
+<rect x="215" y="214" width="113" height="42" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="271.5" y="241" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">0</text>
+<rect x="333" y="214" width="113" height="42" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="389.5" y="241" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">0</text>
+<rect x="451" y="214" width="113" height="42" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="507.5" y="241" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">0</text>
+<rect x="585" y="214" width="130" height="42" rx="5" fill="#f1f5f9" stroke="#cad8e4"/>
+<text x="650" y="241" text-anchor="middle" font-size="18" fill="#40596c">0</text>
+<rect x="17" y="285" width="706" height="39" rx="6" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="370" y="310.5" text-anchor="middle" font-size="16" fill="#00614f" font-weight="700">26 格差值全为 0，输出 YES。只比较出现过哪些字母，不能核对重复次数。</text>
+</svg>

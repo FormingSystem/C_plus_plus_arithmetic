@@ -38,6 +38,24 @@ class MaterialTests(unittest.TestCase):
         page = ROOT / "周末算法备考" / "样例推演.md"
         self.reject(page, "assets/A04.svg", "assets/A07.svg", "A04 的接口或原图")
 
+    def test_all_figures_listed(self):
+        page = ROOT / "周末算法备考" / "样例推演.md"
+        row = next(line for line in 内容检查.read(page).splitlines() if "assets/C59.svg" in line)
+        self.reject(page, row, "", "样例推演目录必须逐题覆盖")
+
+    def test_new_figure_in_wrong_answer(self):
+        self.reject(self.folders["C59"] / "题解.md", "(../assets/C59.svg)",
+                    "(../assets/C60.svg)", "C59 内嵌图或放大原图")
+
+    def test_experiment_source(self):
+        self.reject(self.folders["A03"].parent / "README.md", "[实验源码](接口实验.cpp)",
+                    "[实验源码](实验.cpp)", "缺少对应接口实验")
+
+    def test_experiment_index(self):
+        page = ROOT / "周末算法备考" / "接口实验.md"
+        self.reject(page, "(../P01_string/README.md)", "(../P02_cctype/README.md)",
+                    "string 的接口与实验源码不匹配")
+
     def test_figure_metadata(self):
         page = self.folders["A04"].parent / "assets" / "A04.svg"
         self.reject(page, "A04 · ", "A07 · ", "SVG 题号")

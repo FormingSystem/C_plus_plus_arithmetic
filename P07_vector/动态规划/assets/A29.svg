@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="366" viewBox="0 0 740 366" role="img" aria-labelledby="A29t A29d" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+<title id="A29t">A29 · 相邻合并 · 第一步最便宜，最后也最省吗？</title>
+<desc id="A29d">先合并左右两对，花费 7 加 7 加 14 共 28。先合并中间的两个 3，至少需要 30。</desc>
+<rect x="1" y="1" width="738" height="364" rx="13" fill="#fff" stroke="#b4c9db"/>
+<rect x="18" y="13" width="65" height="33" rx="5" fill="#163956" stroke="#163956"/>
+<text x="50.5" y="36.5" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">A29</text>
+<text x="98" y="36" text-anchor="start" font-size="20" fill="#203c54" font-weight="700">相邻合并 · 第一步最便宜，最后也最省吗？</text>
+<path d="M19 57 L720 57" stroke="#d3e2eb" stroke-width="1.3" fill="none"/>
+<text x="180" y="89" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">从两侧分别合并</text>
+<rect x="35" y="106" width="69" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="69.5" y="130" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">4</text>
+<rect x="109" y="106" width="69" height="36" rx="5" fill="#e6f2ff" stroke="#4694d5"/>
+<text x="143.5" y="130" text-anchor="middle" font-size="18" fill="#0b538d" font-weight="700">3</text>
+<rect x="183" y="106" width="69" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="217.5" y="130" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">3</text>
+<rect x="257" y="106" width="69" height="36" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="291.5" y="130" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">4</text>
+<text x="539" y="89" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">先合中间两个 3</text>
+<rect x="394" y="106" width="69" height="36" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="428.5" y="130" text-anchor="middle" font-size="18" fill="#203c54">4</text>
+<rect x="468" y="106" width="69" height="36" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="502.5" y="130" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">3</text>
+<rect x="542" y="106" width="69" height="36" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="576.5" y="130" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">3</text>
+<rect x="616" y="106" width="69" height="36" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="650.5" y="130" text-anchor="middle" font-size="18" fill="#203c54">4</text>
+<path d="M370 77 L370 290" stroke="#c1d8e3" stroke-width="1" fill="none"/>
+<path d="M69 144 L91.4 173.2" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M95 178 l-2.9 -10.4 l-6.4 4.9 Z" fill="#00614f"/>
+<path d="M143 144 L122.5 173.1" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M119 178 l9.0 -5.9 l-6.5 -4.6 Z" fill="#00614f"/>
+<rect x="35" y="180" width="143" height="38" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="106.5" y="205" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">7</text>
+<path d="M217 144 L239.4 173.2" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M243 178 l-2.9 -10.4 l-6.4 4.9 Z" fill="#00614f"/>
+<path d="M291 144 L270.5 173.1" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M267 178 l9.0 -5.9 l-6.5 -4.6 Z" fill="#00614f"/>
+<rect x="183" y="180" width="143" height="38" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="254.5" y="205" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">7</text>
+<path d="M105 220 L174.5 248.7" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M180 251 l-7.7 -7.5 l-3.1 7.4 Z" fill="#00614f"/>
+<path d="M254 220 L185.5 248.7" stroke="#00614f" stroke-width="2" fill="none"/>
+<path d="M180 251 l10.8 -0.2 l-3.1 -7.4 Z" fill="#00614f"/>
+<rect x="98" y="253" width="168" height="37" rx="5" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="182" y="277.5" text-anchor="middle" font-size="18" fill="#00614f" font-weight="700">14</text>
+<path d="M502 143 L523.5 173.1" stroke="#944008" stroke-width="2" fill="none"/>
+<path d="M527 178 l-2.6 -10.5 l-6.5 4.6 Z" fill="#944008"/>
+<path d="M576 143 L549.9 173.4" stroke="#944008" stroke-width="2" fill="none"/>
+<path d="M546 178 l9.5 -5.0 l-6.1 -5.2 Z" fill="#944008"/>
+<rect x="394" y="180" width="93" height="36" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="440.5" y="204" text-anchor="middle" font-size="18" fill="#203c54">4</text>
+<rect x="492" y="180" width="93" height="36" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="538.5" y="204" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">6</text>
+<rect x="590" y="180" width="93" height="36" rx="5" fill="#fff" stroke="#b4c9db"/>
+<text x="636.5" y="204" text-anchor="middle" font-size="18" fill="#203c54">4</text>
+<path d="M432 217 L455.3 246.3" stroke="#944008" stroke-width="2" fill="none"/>
+<path d="M459 251 l-3.1 -10.3 l-6.3 5.0 Z" fill="#944008"/>
+<path d="M537 217 L482.2 248" stroke="#944008" stroke-width="2" fill="none"/>
+<path d="M477 251 l10.7 -1.5 l-3.9 -7.0 Z" fill="#944008"/>
+<rect x="394" y="253" width="147" height="37" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="467.5" y="277.5" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">10</text>
+<path d="M638 218 L645.4 244.2" stroke="#944008" stroke-width="2" fill="none"/>
+<path d="M647 250 l1.1 -10.7 l-7.7 2.2 Z" fill="#944008"/>
+<path d="M555 272 L598 272" stroke="#944008" stroke-width="2" fill="none"/>
+<path d="M604 272 l-10.0 -4.0 l-0.0 8.0 Z" fill="#944008"/>
+<rect x="609" y="253" width="77" height="37" rx="5" fill="#fff0dc" stroke="#d78026"/>
+<text x="647.5" y="277.5" text-anchor="middle" font-size="18" fill="#944008" font-weight="700">14</text>
+<rect x="17" y="312" width="706" height="39" rx="6" fill="#dbf6ec" stroke="#0b8a70"/>
+<text x="370" y="337.5" text-anchor="middle" font-size="16" fill="#00614f" font-weight="700">左边花费 7 + 7 + 14 = 28，右边花费 6 + 10 + 14 = 30。选较小的 28。</text>
+</svg>

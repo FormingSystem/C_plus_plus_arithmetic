@@ -72,7 +72,7 @@ for (unsigned char ch : std::string("A,a")) {
 
 单词是否满足长度、字符范围、元音和辅音四个条件？
 
-[C20 有效单词](C20_有效单词/题目.md) · [力扣 3136](https://leetcode.cn/problems/valid-word/) · [题解](C20_有效单词/题解.md) · [C++](C20_有效单词/C20.cpp)
+[C20 有效单词](C20_有效单词/题目.md) · [力扣 3136](https://leetcode.cn/problems/valid-word/) · [题解](C20_有效单词/题解.md) · [C++](C20_有效单词/C20.cpp) · [放大原图](assets/C20.svg)
 
 **调用**　`std::isdigit(ch)、std::isalpha(ch)`。数字只贡献长度。即使元音和辅音都已出现，也要检查余下字符是否合法。
 
@@ -88,13 +88,19 @@ A7b
 YES
 ```
 
+**看图前先想**　读到 A 和 7 时，元音、辅音两个条件满足了几个？
+
+![有效单词 · 样例 1 的推演](assets/C20.svg)
+
+`std::isdigit` 识别出 7 后跳过它。此时只有 A 提供元音，最后读到 b 才让辅音标志为真。若是 `A78`，长度合格仍会失败。
+
 ## 进阶例题 · 过滤再比较
 
 ### C19　验证回文串
 
 忽略标点、空格和大小写后是否为回文？
 
-[C19 验证回文串](C19_验证回文串/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) · [题解](C19_验证回文串/题解.md) · [C++](C19_验证回文串/C19.cpp)
+[C19 验证回文串](C19_验证回文串/题目.md) · [力扣 125](https://leetcode.cn/problems/valid-palindrome/) · [题解](C19_验证回文串/题解.md) · [C++](C19_验证回文串/C19.cpp) · [放大原图](assets/C19.svg)
 
 **调用**　`std::isalnum(ch)、std::tolower(ch)`。这是对整行做过滤，数字必须保留。清洗后为空也符合回文条件。
 
@@ -109,6 +115,12 @@ A1, b!1a
 ```text
 YES
 ```
+
+**看图前先想**　逗号和空格会跳过，数字 1 应该怎么办？
+
+![验证回文串 · 样例 1 的推演](assets/C19.svg)
+
+`std::isalnum` 保留数字与字母，`std::tolower` 把 A 转为 a，清洗后是 `a1b1a`。两对字符相同，中间一个 b 无需再比。
 
 ## 综合例题 · 保留分隔关系
 

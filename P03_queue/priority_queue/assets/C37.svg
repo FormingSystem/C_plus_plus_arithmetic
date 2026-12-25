@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="360" viewBox="0 0 744 360" role="img" aria-labelledby="C37t C37d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C37t">C37 · 数据流第 2 大 · 保留最大的两份成绩</title>
+<desc id="C37d">初始 −1 和 4。加入 4、2、6、5 时分别淘汰 −1、2、4、4。保留值中较小的一个依次为 4、4、4、5。</desc>
+<defs><marker id="C37g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#005f51"/></marker></defs>
+<rect x="1" y="1" width="742" height="358" rx="12" fill="#fff" stroke="#b7cee3"/>
+<rect x="18" y="16" width="64" height="32" rx="6" fill="#13314b" stroke="#13314b"/>
+<text x="50" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C37</text>
+<text x="96" y="39" text-anchor="start" font-size="20" font-weight="700" fill="#13314b">数据流第 2 大 · 保留最大的两份成绩</text>
+<text x="82" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">本次加入</text>
+<text x="224" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">淘汰最小项</text>
+<text x="408" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">保留的两份成绩</text>
+<text x="624" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a76">第 2 大</text>
+<rect x="26" y="93" width="111" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="81.5" y="116.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">初始</text>
+<rect x="174" y="93" width="99" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="223.5" y="116.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">—</text>
+<rect x="324" y="93" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="364.0" y="116.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">−1</text>
+<rect x="410" y="93" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="450.0" y="116.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">4</text>
+<rect x="577" y="93" width="94" height="34" rx="6" fill="#fff" stroke="#cedcea"/>
+<text x="624.0" y="116.0" text-anchor="middle" font-size="17" font-weight="400" fill="#3f5a76">—</text>
+<rect x="26" y="134" width="111" height="34" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="81.5" y="157.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">4</text>
+<rect x="174" y="134" width="99" height="34" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="223.5" y="157.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">−1</text>
+<rect x="324" y="134" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="364.0" y="157.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="410" y="134" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="450.0" y="157.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">4</text>
+<path d="M523 151 L561 151" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C37g)"/>
+<rect x="577" y="134" width="94" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="624.0" y="157.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="26" y="175" width="111" height="34" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="81.5" y="198.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">2</text>
+<rect x="174" y="175" width="99" height="34" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="223.5" y="198.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">2</text>
+<rect x="324" y="175" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="364.0" y="198.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="410" y="175" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="450.0" y="198.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">4</text>
+<path d="M523 192 L561 192" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C37g)"/>
+<rect x="577" y="175" width="94" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="624.0" y="198.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="26" y="216" width="111" height="34" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="81.5" y="239.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">6</text>
+<rect x="174" y="216" width="99" height="34" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="223.5" y="239.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">4</text>
+<rect x="324" y="216" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="364.0" y="239.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="410" y="216" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="450.0" y="239.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">6</text>
+<path d="M523 233 L561 233" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C37g)"/>
+<rect x="577" y="216" width="94" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="624.0" y="239.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">4</text>
+<rect x="26" y="257" width="111" height="34" rx="6" fill="#e4efff" stroke="#3a83ca"/>
+<text x="81.5" y="280.0" text-anchor="middle" font-size="17" font-weight="700" fill="#15529a">5</text>
+<rect x="174" y="257" width="99" height="34" rx="6" fill="#fff1db" stroke="#d77b18"/>
+<text x="223.5" y="280.0" text-anchor="middle" font-size="17" font-weight="700" fill="#944700">4</text>
+<rect x="324" y="257" width="80" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="364.0" y="280.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="410" y="257" width="80" height="34" rx="6" fill="#f2f6fb" stroke="#b5c9df"/>
+<text x="450.0" y="280.0" text-anchor="middle" font-size="17" font-weight="400" fill="#13314b">6</text>
+<path d="M523 274 L561 274" stroke="#005f51" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#C37g)"/>
+<rect x="577" y="257" width="94" height="34" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="624.0" y="280.0" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">5</text>
+<rect x="16" y="303" width="712" height="42" rx="6" fill="#d9f6ed" stroke="#008371"/>
+<text x="372" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#005f51">堆内值按升序展示。绿色表示保留项中的最小值，四次 add 依次返回 4、4、4、5。</text>
+</svg>

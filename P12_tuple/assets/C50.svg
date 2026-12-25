@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="365" viewBox="0 0 744 365" role="img" aria-labelledby="C50t C50d" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="C50t">C50 · 总分并列，再看哪两列？</title>
+<desc id="C50d">总分同为 20 的三人中，2 号、3 号语文同为 9，按学号先后排在 1 号之前。</desc>
+<rect x="1" y="1" width="742" height="363" rx="12" fill="#ffffff" stroke="#b3c8dc"/>
+<rect x="23.0" y="17.0" width="68" height="32" rx="6" fill="#102e48" stroke="#102e48"/>
+<text x="57" y="39" fill="#ffffff" font-size="18" font-weight="650" text-anchor="middle">C50</text>
+<text x="106" y="40" fill="#173550" font-size="20" font-weight="700" text-anchor="start">总分并列，再看哪两列？</text>
+<path d="M23 61 L721 61" stroke="#b3c8dc" stroke-width="1"/>
+<rect x="18" y="308" width="708" height="42" rx="6" fill="#dcf6ed" stroke="none"/>
+<text x="372" y="335" fill="#00695c" font-size="17" font-weight="600" text-anchor="middle">只输出前五名，每行打印学号与总分。第 6 名不输出。</text>
+<text x="60" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">名次</text>
+<text x="142" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">学号</text>
+<text x="224" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">总分</text>
+<text x="306" y="93" fill="#173550" font-size="16" font-weight="500" text-anchor="middle">语文</text>
+<text x="60" y="124" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">1</text>
+<rect x="104.0" y="103.5" width="76" height="29" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="142" y="124" fill="#455f78" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<rect x="186.0" y="103.5" width="76" height="29" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="224" y="124" fill="#455f78" font-size="17" font-weight="500" text-anchor="middle">22</text>
+<rect x="268.0" y="103.5" width="76" height="29" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="306" y="124" fill="#455f78" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="60" y="157" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">2</text>
+<rect x="104.0" y="136.5" width="76" height="29" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="142" y="157" fill="#00695c" font-size="17" font-weight="650" text-anchor="middle">2</text>
+<rect x="186.0" y="136.5" width="76" height="29" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="224" y="157" fill="#07569b" font-size="17" font-weight="650" text-anchor="middle">20</text>
+<rect x="268.0" y="136.5" width="76" height="29" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="306" y="157" fill="#00695c" font-size="17" font-weight="650" text-anchor="middle">9</text>
+<text x="60" y="190" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">3</text>
+<rect x="104.0" y="169.5" width="76" height="29" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="142" y="190" fill="#00695c" font-size="17" font-weight="650" text-anchor="middle">3</text>
+<rect x="186.0" y="169.5" width="76" height="29" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="224" y="190" fill="#07569b" font-size="17" font-weight="650" text-anchor="middle">20</text>
+<rect x="268.0" y="169.5" width="76" height="29" rx="6" fill="#dcf6ed" stroke="#139179"/>
+<text x="306" y="190" fill="#00695c" font-size="17" font-weight="650" text-anchor="middle">9</text>
+<text x="60" y="223" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">4</text>
+<rect x="104.0" y="202.5" width="76" height="29" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="142" y="223" fill="#9d4305" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="186.0" y="202.5" width="76" height="29" rx="6" fill="#e4f1ff" stroke="#458ed1"/>
+<text x="224" y="223" fill="#07569b" font-size="17" font-weight="650" text-anchor="middle">20</text>
+<rect x="268.0" y="202.5" width="76" height="29" rx="6" fill="#fff0d4" stroke="#d78021"/>
+<text x="306" y="223" fill="#9d4305" font-size="17" font-weight="650" text-anchor="middle">8</text>
+<text x="60" y="256" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">5</text>
+<rect x="104.0" y="235.5" width="76" height="29" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="142" y="256" fill="#455f78" font-size="17" font-weight="500" text-anchor="middle">5</text>
+<rect x="186.0" y="235.5" width="76" height="29" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="224" y="256" fill="#455f78" font-size="17" font-weight="500" text-anchor="middle">18</text>
+<rect x="268.0" y="235.5" width="76" height="29" rx="6" fill="#ffffff" stroke="#b3c8dc"/>
+<text x="306" y="256" fill="#455f78" font-size="17" font-weight="500" text-anchor="middle">10</text>
+<text x="60" y="289" fill="#173550" font-size="16" font-weight="600" text-anchor="middle">6</text>
+<rect x="104.0" y="268.5" width="76" height="29" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="142" y="289" fill="#173550" font-size="17" font-weight="650" text-anchor="middle">6</text>
+<rect x="186.0" y="268.5" width="76" height="29" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="224" y="289" fill="#173550" font-size="17" font-weight="650" text-anchor="middle">6</text>
+<rect x="268.0" y="268.5" width="76" height="29" rx="6" fill="#f1f5fa" stroke="#9ab3cd"/>
+<text x="306" y="289" fill="#173550" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<path d="M25 265 L338 265" stroke="#9d4305" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="373" y="107" fill="#07569b" font-size="18" font-weight="650" text-anchor="start">① 总分降序</text>
+<text x="373" y="136" fill="#173550" font-size="17" font-weight="500" text-anchor="start">4 号以 22 分排第一。</text>
+<text x="373" y="179" fill="#00695c" font-size="18" font-weight="650" text-anchor="start">② 语文降序</text>
+<text x="373" y="208" fill="#173550" font-size="17" font-weight="500" text-anchor="start">9 分的两人排在 8 分之前。</text>
+<text x="373" y="251" fill="#9d4305" font-size="18" font-weight="650" text-anchor="start">③ 学号升序</text>
+<text x="373" y="280" fill="#173550" font-size="17" font-weight="500" text-anchor="start">总分、语文都相同，2 号排在 3 号前。</text>
+</svg>
