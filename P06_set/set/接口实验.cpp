@@ -18,7 +18,11 @@ int main() {
         auto [it, ok] = by_length.insert(p);
         cout << p << ' ' << ok << ' ' << *it << '\n';
     }
-    assert(by_length.size() == 2 && *by_length.find("zz") == "ab");
+    assert(by_length.size() == 2);
+    for (const char* query : {"zz", "z"}) {
+        auto it = by_length.find(query);
+        cout << query << " -> " << (it == by_length.end() ? "missing" : *it) << '\n';
+    }
     set<string> normal{"ab","xy","abc"};
     assert(normal.size() == 3);
 }

@@ -9,6 +9,8 @@ using namespace std;
 
 int main() {
     vector<double> parts{0.75, 0.75, 0.75};
+    assert(accumulate(parts.begin(), parts.end(), 0) == 0);
+    assert(accumulate(parts.begin(), parts.end(), 0.0) == 2.25);
     cout << "int=" << accumulate(parts.begin(), parts.end(), 0)
          << " double=" << accumulate(parts.begin(), parts.end(), 0.0) << '\n';
     vector<long long> ids(3);

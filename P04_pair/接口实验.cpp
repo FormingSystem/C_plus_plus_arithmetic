@@ -19,5 +19,9 @@ int main() {
     z += 1;
     cout << "copy=" << y << " original=" << v[0].second << '\n';
     assert(v[0].second == 2 && y == 11);
-    cout << "object=" << sizeof(pair<int, string>) << " long-name=" << string(80,'x').size() << '\n';
+    pair<int, string> p{1, "x"};
+    cout << "object=" << sizeof(p) << " length=" << p.second.size() << '\n';
+    p.second.assign(80, 'x');
+    cout << "object=" << sizeof(p) << " length=" << p.second.size() << '\n';
+    assert(p.first == 1 && p.second.size() == 80);
 }

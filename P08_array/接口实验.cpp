@@ -14,6 +14,15 @@ int main() {
     try { (void)counters.at(counters.size()); }
     catch (const out_of_range&) { cout << "range error\n"; }
     array<int, 26> letters{};
+    // 本机使用 ASCII 兼容编码，a..z 连续。
+    for (char c : {'z', '{'}) {
+        if (c < 'a' || c > 'z') {
+            cout << c << " skipped\n";
+            continue;
+        }
+        ++letters.at(c - 'a');
+        cout << c << " index=" << (c - 'a') << '\n';
+    }
     array<int, 256> bytes{};
     cout << "26=" << sizeof(letters) << " 256=" << sizeof(bytes) << '\n';
 }

@@ -9,6 +9,8 @@ using namespace std;
 
 int main() {
     map<int, string> names{{2, "blue"}};
+    if (auto found = names.find(2); found != names.end())
+        cout << "found=" << found->second << '\n';
     cout << "missing=" << !names.contains(1) << " size=" << names.size() << '\n';
     auto& empty = names[1];  // 插入值初始化的 string。
     cout << "len=" << empty.size() << " size=" << names.size() << '\n';

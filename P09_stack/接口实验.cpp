@@ -9,7 +9,10 @@
 using namespace std;
 
 int main() {
-    for (string s : {"()()()", "((()))", "())(()"}) {
+    struct Case { string input; size_t expected_peak; bool expected_valid; };
+    const Case cases[] = {{"()()()", 1, true}, {"((()))", 3, true},
+                          {"())(()", 1, false}, {"(()", 2, false}};
+    for (const auto& [s, expected_peak, expected_valid] : cases) {
         stack<char, vector<char>> opens;
         size_t peak = 0;
         bool valid = true;
@@ -20,5 +23,6 @@ int main() {
             peak = max(peak, opens.size());
         }
         cout << s << " peak=" << peak << " ok=" << (valid && opens.empty()) << '\n';
+        assert(peak == expected_peak && (valid && opens.empty()) == expected_valid);
     }
 }

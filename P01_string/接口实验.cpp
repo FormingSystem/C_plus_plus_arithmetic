@@ -35,6 +35,21 @@ int main() {
         if (n == old_cap) assert(s.capacity() > old_cap);
         cout << '\n';
     }
+    string direct(16, 'x'), grown(15, 'x'), spare;
+    grown.push_back('x');
+    spare.reserve(80);
+    spare.assign(16, 'x');
+    assert(direct == grown && grown == spare);
+    auto append_one = [](const char* label, string& s) {
+        show(label, s);
+        auto before = address(s);
+        s.push_back('y');
+        cout << " +1 cap=" << s.capacity() << " relocated=" << (before != address(s)) << '\n';
+    };
+    append_one("direct", direct);
+    append_one("grown", grown);
+    append_one("spare", spare);
+    assert(direct == grown && grown == spare && spare.size() == 17);
     for (int n : {14, 15, 16, 64}) {
         string word(n, 'x');
         word.append("yz");

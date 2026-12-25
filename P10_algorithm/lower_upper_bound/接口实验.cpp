@@ -23,7 +23,7 @@ struct Cursor {
 };
 
 int main() {
-    for (int n : {16, 1024}) {
+    for (int n : {2, 16, 1024}) {
         set<int> values;
         for (int i=0; i<n; ++i) values.insert(2*i);
         int steps=0, tests=0;
@@ -31,7 +31,8 @@ int main() {
         auto found = lower_bound(b, e, n+1, [&](int x, int y) { ++tests; return x < y; });
         auto direct = values.lower_bound(n+1);
         assert(found.it == direct);
-        cout << "n=" << n << " comparisons=" << tests << " increments=" << steps
-             << " value=" << *direct << '\n';
+        cout << "n=" << n << " comparisons=" << tests << " increments=" << steps;
+        if (direct == values.end()) cout << " end\n";
+        else cout << " value=" << *direct << '\n';
     }
 }
