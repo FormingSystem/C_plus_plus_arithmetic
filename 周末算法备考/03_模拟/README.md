@@ -11,7 +11,7 @@
 | 题目与原题 | 作答目标 | 分值 | 建议用时 |
 |---|---|---:|---:|
 | [M01 第一个出现两次的字母](../../P06_set/set/M01_第一个出现两次的字母/题目.md) · [力扣 2351](https://leetcode.cn/problems/first-letter-to-appear-twice/) | 找出最先第二次出现的小写字母。 | 15 | 10 分钟 |
-| [M02 将区间分为最少组数](../../P05_map/map/M02_将区间分为最少组数/题目.md) · [力扣 2406](https://leetcode.cn/problems/divide-intervals-into-minimum-number-of-groups/) | 闭区间分组，同组区间不能共享端点，求最少组数。 | 20 | 15 分钟 |
+| [M02 将区间分为最少组数](../../P05_map/map/M02_将区间分为最少组数/题目.md) · [力扣 2406](https://leetcode.cn/problems/divide-intervals-into-minimum-number-of-groups/) | 把闭区间分成尽量少的组。同组区间不得相交，只有一个公共端点也算相交。 | 20 | 15 分钟 |
 | [M03 逛画展](../../P05_map/map/M03_逛画展/题目.md) · [洛谷 P1638](https://www.luogu.com.cn/problem/P1638) | 求包含全部画家的最短连续画段，同长取最左。 | 30 | 22 分钟 |
 | [M04 网格中的最短路径](../../P03_queue/queue/M04_网格中的最短路径/题目.md) · [力扣 1293](https://leetcode.cn/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | 网格中最多消除 k 个障碍，四向走到终点至少需要几步？ | 35 | 30 分钟 |
 
